@@ -63,6 +63,12 @@ const blog = defineCollection({
 			// Optional fine print, like "These views are my own", in small text below the tags.
 			// Separate paragraphs with a blank line.
 			disclaimer: z.string().trim().min(1).optional(),
+			tldr: z.array(z.object({
+				label: z.string().trim().min(1),
+				href: z.string().regex(/^#[a-zA-Z0-9_-]+$/),
+				text: z.string().trim().min(1),
+				tone: z.enum(['negative', 'positive']).optional(),
+			})).min(1).optional(),
 		}),
 });
 

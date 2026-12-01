@@ -248,6 +248,29 @@ use an image or category color; videos keep their existing Watch link instead of
 a player.
 No cover image is required to publish a post.
 
+### TL;DR summaries
+
+Add optional `tldr` rows to a post's frontmatter to show a compact summary above
+the article body:
+
+```yaml
+tldr:
+  - label: "Gripes"
+    href: "#gripes"
+    tone: "negative"
+    text: "The main frustrations, in a sentence or two."
+  - label: "Praises"
+    href: "#praises"
+    tone: "positive"
+    text: "The main benefits, in a sentence or two."
+```
+
+Each `href` must be a fragment linking to an existing heading in the post.
+Omit `tone` for a lavender label, or use `negative` / `positive` for rose / green.
+[BlogTldr.astro](./src/components/BlogTldr.astro) uses the existing typewriter
+piece and pause/play control, including still text for reduced motion or no JavaScript.
+Posts without `tldr` are unchanged.
+
 ### Numbered list posts
 
 For a list post, such as

@@ -1,0 +1,134 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import tagline from '../ascii/tagline';
+import AsciiToggle from './AsciiToggle.astro';
+
+interface Props {
+  items: NonNullable<CollectionEntry<'blog'>['data']['tldr']>;
+}
+
+const { items } = Astro.props;
+const phrases = ['TL;DR'];
+const still = tagline({ phrases })(0);
+---
+
+<section class="blog-tldr not-prose" aria-labelledby="tldr-title" data-ascii-group>
+  <header class="tldr-header">
+    <h2 id="tldr-title">
+      <span class="sr-only">TL;DR</span>
+      <span
+        class="tldr-typewriter"
+        data-ascii-piece="tagline"
+        data-ascii-options={JSON.stringify({ phrases })}
+        aria-hidden="true"
+      >{still}</span>
+    </h2>
+    <AsciiToggle />
+  </header>
+  {items.map((item) => (
+    <div class="tldr-row">
+      <a class="tldr-label" href={item.href} data-tone={item.tone}>
+        {item.label}<span aria-hidden="true">&rarr;</span>
+      </a>
+      <p>{item.text}</p>
+    </div>
+  ))}
+</section>
+
+<style>
+  .blog-tldr {
+    --tldr-border: #e4def2;
+    --tldr-muted: #656273;
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--tldr-border);
+    border-left: 4px solid var(--color-accent-400);
+    border-radius: .25rem 1rem 1rem .25rem;
+    background: white;
+    font-size: .875rem;
+    line-height: 1.65;
+  }
+
+  :global(.dark) .blog-tldr {
+    --tldr-border: #3d3657;
+    --tldr-muted: #b6b3c5;
+    background: #191f2e;
+  }
+
+  .tldr-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .tldr-header h2, .tldr-row p {
+    margin: 0;
+  }
+
+  .tldr-typewriter {
+    display: block;
+    width: 7ch;
+    min-height: 1.25em;
+    color: var(--color-accent-700);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -.04em;
+    white-space: pre;
+    font-variant-ligatures: none;
+  }
+
+  :global(.dark) .tldr-typewriter {
+    color: var(--color-accent-300);
+  }
+
+  .tldr-row {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--tldr-border);
+  }
+
+  .tldr-label {
+    display: inline-flex;
+    align-items: center;
+    align-self: start;
+    gap: .5rem;
+    padding-top: .1rem;
+    color: var(--color-accent-700);
+    font-size: .8125rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .tldr-label[data-tone="negative"] { color: #9b435c; }
+  .tldr-label[data-tone="positive"] { color: #327365; }
+  :global(.dark) .tldr-label { color: var(--color-accent-300); }
+  :global(.dark) .tldr-label[data-tone="negative"] { color: #eea8be; }
+  :global(.dark) .tldr-label[data-tone="positive"] { color: #98d3bc; }
+
+  .tldr-label:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tldr-label:focus-visible {
+    outline: 2px solid var(--color-accent-500);
+    outline-offset: 4px;
+  }
+
+  .tldr-row p {
+    color: var(--tldr-muted);
+    font-size: .8125rem;
+  }
+
+  @media (max-width: 540px) {
+    .blog-tldr { padding: 1.25rem; }
+    .tldr-row { grid-template-columns: 1fr; gap: .4rem; }
+  }
+</style>

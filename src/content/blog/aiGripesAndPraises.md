@@ -5,6 +5,15 @@ pubDate: "2026-11-13"
 category: "tech"
 tags: ["ai", "perspective", "pro/con"]
 sectionNav: "h2"
+tldr:
+  - label: "Gripes"
+    href: "#gripes"
+    tone: "negative"
+    text: "Ship-more pressure and context switching. Culture and rewards falling behind. More reviews, less ownership, and forced-fit AI."
+  - label: "Praises"
+    href: "#praises"
+    tone: "positive"
+    text: "Much faster idea-to-code turnaround. Fewer mundane tasks. New possibilities in healthcare, math, and beyond."
 disclaimer: |
   These views are my own and don't represent my employer. Please also note that I am sharing my personal experience so other devs experiencing similar things feel less alone. I am not intending to blashpheme my employer, as many of these issues are industry-wide currently and an unavoidable side-affect of an innovation wave.
 

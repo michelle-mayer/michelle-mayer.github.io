@@ -14,6 +14,9 @@ const BLOG_TEMPLATE_DIGEST = (() => {
     'src/data/techTerms.ts',
     'src/plugins/rehype-tech-tooltips.mjs',
     'src/components/SectionNav.astro',
+    'src/components/BlogTldr.astro',
+    'src/components/AsciiToggle.astro',
+    'src/ascii/tagline.ts',
     'src/scripts/section-nav.ts',
     'src/scripts/tech-tooltips.ts',
     'src/scripts/mermaid-zoom.ts',
@@ -66,6 +69,7 @@ export function computeBlogCacheKey(
   hash.update(post.data.heroImage ? JSON.stringify(post.data.heroImage) : '');
   hash.update(post.data.heroImageAlt || '');
   hash.update(post.data.disclaimer || '');
+  hash.update(JSON.stringify(post.data.tldr ?? null));
   hash.update(
     JSON.stringify([
       post.data.showSections ?? null,
