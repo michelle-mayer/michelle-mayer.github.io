@@ -21,22 +21,26 @@ I wanted to share my experiences with the positive and negative ways that AI has
 ## Gripes
 
 ### The "move faster or fall behind" pressure
+![A hamster running as fast as it can on a wheel](../../images/hamsterWheel.gif "[How it feels trying to keep up with expectations in an AI world]")
 
 The message I keep hearing is the same: use AI, ship more, or you will fall behind. Employees who can't get on the train will, frankly, be let go... I do appreciate the managers who give realistic advice to prevent people from being blindsided with negative performance reviews and job eliminations... Unfortunately, individual devs and lower-level managers have no control over broad company strategy. Even C-suite employees have to answer to the board who demands ROI from the *insane* amount of AI buildout expenditure. However, ==simply demanding a certain level of ROI doesn't automatically mean these new AI tools enable it.==
 
 It's true that agentic coding has significantly increased the rate at which developers can churn out code (site github article). But, a few questions remain. Firstly, does the increased output directly correlate to improved business outcomes-- meaning, the new features delivered are quality, maintainable, profitable, and *desired by customers*. Secondly, how is this increased output pressure affecting employees?
 
 The days when a developer was expected to simultaneously prioritize one or two core deliverables are over. I usually have at least 5 repositories open in VSCode at all times during the workday. And within them, numerous Github Copilot agents churning away at my prompts, burning through tokens like a wildfire. The output is insane. BUT the **constant** context switching is mentally overwhelming. "Hey Michelle can I have an update on this task?" Oh which osdfsdfsdf.....
-It can be an act of "bravery" to simply admit as a dev these days that you feel like you're drowning.
 
-![A hamster running as fast as it can on a wheel](../../images/hamsterWheel.gif "[How it feels trying to keep up with expectations in an AI world]")
+
+And when the message from the top is "keep up or fall behind," it takes bravery to admit that you're drowning. which is exactly why I'm writing this.
+
+![A triangle with Quality, Speed, and Work-life Balance at its three corners, and "Choose Two" in the middle.](../../images/graphics/quality-speed-balance.svg "[Caption]")
 
 ### Death of workplace culture
 In response to this pressure, employees are discarding anything that is a hindrance to direct productivity. Asking someone how their day is going when pinging them in Teams used to be common courtesy, but now people are often too mentally overwhelmed or output-focused to participate in politeness. 
 
-Employees haven't become this way of their own accord, this behavior is in direct (albeit probably subconscious) response to top-down deprioritization of workplace culture. The past few years of layoffs have rid of many of the local campus leaders that previously led employee morale events, community volunteering events, and Employee Resource Groups. When I joined Microsoft, there was a section on our bi-annual performance writeups where employees were asked to list their contributions toward building a more diverse and inclusive Microsoft.  
+Employees haven't become this way of their own accord, this behavior is in direct (albeit probably subconscious) response to top-down deprioritization of workplace culture. The past few years of layoffs have rid of many of the local campus leaders that previously led employee morale events, community volunteering events, and Employee Resource Groups. When I joined Microsoft, there was a section on our bi-annual performance reviews where employees were asked to list their contributions toward building a more diverse and inclusive Microsoft. D&I fear-mongers might say this section was "promoting an agenda", but in practice, this section served as the place employees could list any volunteering, leadership, or soft-skills that differentiate their value outside of technical KPIs. The question, "how have you contributed to the success of others?" was also removed. Removing these sections (publicaly-available information), in my opinion, made a statement that in this "new era", anything not focused directly on tangible business ROI is not valued. Now, as to how many of these strategic priority changes can be correlated to AI, we will ever directly know...
 
-Triangle of quality, speed, work life balance
+But why should executives care? There is a plethora of research that shows mental wellbeing is correlated to improved business outcomes. It goes without saying that employees that are energized and typically happy at work are less likely to need sick leave, vacation, rage quit, etc. Of course, research also shows that a little pressure can be a motivator. But our bodies literally did not evolve to sustain the constant stress and anxiety 
+
 
 > [!QUOTE]
 > Even if companies are solely acting of a "bottom line" mindset, they should care about the mental wellbeing of their employees-- because stressed and burnt-out employees are less productive. [We Can't Automate Our Way Out of Burnout](/blog/humancapitalintech/).

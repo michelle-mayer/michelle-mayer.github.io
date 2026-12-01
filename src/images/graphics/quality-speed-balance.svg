@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="qsb-triangle" viewBox="0 0 480 340">
+  <style>
+    .qsb-triangle { --ink: #654bad; --fill-top: #efecff; --fill-bottom: #e0daff; --edge: #b1a2f2; max-width: 480px; margin-inline: auto; font-family: ui-sans-serif, system-ui, sans-serif; }
+    :where(.dark) .qsb-triangle { --ink: #b1a2f2; --fill-top: rgb(156 137 230 / .1); --fill-bottom: rgb(156 137 230 / .24); --edge: #654bad; }
+    .qsb-triangle .face { fill: url(#qsb-triangle-fill); stroke: var(--edge); stroke-width: 3; stroke-linejoin: round; }
+    .qsb-triangle .top { stop-color: var(--fill-top); }
+    .qsb-triangle .bottom { stop-color: var(--fill-bottom); }
+    .qsb-triangle text { fill: var(--ink); text-anchor: middle; }
+    .qsb-triangle .label { font-size: 17px; font-weight: 600; }
+    .qsb-triangle .pick { font-size: 26px; font-weight: 400; }
+    .qsb-triangle .pick-count { font-weight: 800; }
+  </style>
+  <defs>
+    <linearGradient id="qsb-triangle-fill" x1="0" y1="52" x2="0" y2="294" gradientUnits="userSpaceOnUse">
+      <stop offset="0" class="top"/>
+      <stop offset="1" class="bottom"/>
+    </linearGradient>
+  </defs>
+  <path class="face" d="M 240 52 L 380 294 L 100 294 Z"/>
+  <text class="label" x="240" y="34">Quality</text>
+  <text class="label" x="100" y="324">Speed</text>
+  <text class="label" x="380" y="324">Work-life Balance</text>
+  <text class="pick" x="240" y="228">Choose <tspan class="pick-count">Two</tspan></text>
+</svg>

@@ -1,0 +1,297 @@
+---
+import { getEntry, render } from 'astro:content';
+import typewriter from 'ascii.rest/pieces/typewriter';
+import BlogPost from '../../layouts/BlogPost.astro';
+import { getReadingTime } from '../../utils/readingTime';
+
+// Design experiments are available locally, but generate no production routes.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { preview: 'tldr' } }] : [];
+}
+
+const post = await getEntry('blog', 'aigripesandpraises');
+if (!post) throw new Error('The TL;DR preview requires the AI gripes and praises article.');
+const { Content, headings } = await render(post);
+const still = typewriter({ prefix: '', phrases: ['TL;DR'] })(0).trim();
+const options = [
+  { id: '1', name: 'Editorial split', description: 'A soft lavender card. Equal space for the friction and the upside, with a takeaway underneath.' },
+  { id: '2', name: 'Reading note', description: 'A compact reading note. Just the key gripes and praises, without the extra preamble.' },
+  { id: '3', name: 'Developer brief', description: 'A little more playful. A terminal-inspired field note, with an inline verdict.' },
+];
+const gripes = [
+  { lead: 'The pressure to ship more.', detail: 'Constant context switching and a pace that is hard to sustain.' },
+  { lead: 'The human side gets sidelined.', detail: 'Workplace culture and rewards are not keeping pace with expectations.' },
+  { lead: 'The work changes, not just the speed.', detail: 'More code review, less ownership, and AI where it does not belong.' },
+];
+const praises = [
+  { lead: 'Ideas become real, faster.', detail: 'The idea-to-implementation turnaround is genuinely impressive.' },
+  { lead: 'Less of the tedious stuff.', detail: 'Repetitive, mundane tasks are easier to hand off.' },
+  { lead: 'New possibilities.', detail: 'Real potential for breakthroughs in healthcare, math, and beyond.' },
+];
+const takeaway = "I'm excited about what AI makes possible. I'm not sold on the pressure to do more, faster, at any cost.";
+---
+
+<BlogPost
+  {...post.data}
+  id={post.id}
+  readingTime={getReadingTime(post.body)}
+  headings={headings}
+  comments={false}
+  hasMermaid={false}
+  hasYouTube={false}
+>
+  <div class="tldr-preview not-prose">
+    <div class="preview-controls" aria-label="TL;DR design preview controls">
+      <div class="preview-label">
+        <span>DESIGN PREVIEW</span>
+        <button type="button" data-preview-motion aria-label="Pause title animation">Pause title</button>
+      </div>
+      <div class="preview-options" role="group" aria-label="Choose a design">
+        {options.map((option) => (
+          <button type="button" data-preview-option={option.id} aria-pressed={option.id === '1'} aria-controls={`tldr-option-${option.id}`}>
+            <span class="option-number">0{option.id}</span> {option.name}
+          </button>
+        ))}
+      </div>
+      <p data-preview-description>{options[0].description}</p>
+      {options.map((option) => <template data-option-description={option.id}>{option.description}</template>)}
+    </div>
+
+    <section id="tldr-option-1" data-preview-panel="1" class="summary-card editorial" aria-labelledby="editorial-title">
+      <header class="tile-header">
+        <div>
+          <h2 id="editorial-title" class="sr-only">TL;DR</h2>
+          <span class="typewriter-title" data-preview-typewriter aria-hidden="true">{still}</span>
+          <p class="tile-subtitle">The friction. The upside. The bigger picture.</p>
+        </div>
+        <span class="time-note">THE SHORT VERSION</span>
+      </header>
+      <div class="editorial-columns">
+        {[{ label: 'Gripes', href: '#gripes', items: gripes, kind: 'gripes' }, { label: 'Praises', href: '#praises', items: praises, kind: 'praises' }].map((group) => (
+          <div class:list={['editorial-column', group.kind]}>
+            <a class="group-heading" href={group.href}>{group.label}<span aria-hidden="true">&rarr;</span></a>
+            <ul>
+              {group.items.map((item) => <li><strong>{item.lead}</strong><span>{item.detail}</span></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="editorial-takeaway">
+        <span class="eyebrow">MY TAKE</span>
+        <p>{takeaway}</p>
+      </div>
+    </section>
+
+    <section id="tldr-option-2" data-preview-panel="2" class="summary-card reading-note" aria-labelledby="note-title" hidden>
+      <header class="note-header">
+        <h2 id="note-title" class="sr-only">TL;DR</h2>
+        <span class="typewriter-title" data-preview-typewriter aria-hidden="true">{still}</span>
+      </header>
+      <div class="note-row gripes">
+        <a class="group-heading" href="#gripes">Gripes<span aria-hidden="true">&rarr;</span></a>
+        <p>Ship-more pressure and context switching. Culture and rewards falling behind. More reviews, less ownership, and forced-fit AI.</p>
+      </div>
+      <div class="note-row praises">
+        <a class="group-heading" href="#praises">Praises<span aria-hidden="true">&rarr;</span></a>
+        <p>Much faster idea-to-code turnaround. Fewer mundane tasks. New possibilities in healthcare, math, and beyond.</p>
+      </div>
+    </section>
+
+    <section id="tldr-option-3" data-preview-panel="3" class="summary-card developer-brief" aria-labelledby="brief-title" hidden>
+      <div class="terminal-bar">
+        <div class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span>ai-perspective.txt</span>
+        <span class="terminal-state">personal field notes</span>
+      </div>
+      <div class="terminal-body">
+        <header class="terminal-title">
+          <span aria-hidden="true">&gt;</span>
+          <h2 id="brief-title" class="sr-only">TL;DR</h2>
+          <span class="typewriter-title" data-preview-typewriter aria-hidden="true">{still}</span>
+        </header>
+        <div class="terminal-section gripes">
+          <a class="group-heading" href="#gripes">[ gripes ]<span aria-hidden="true">&rarr;</span></a>
+          <ul>
+            <li>More output pressure. More context switching.</li>
+            <li>Culture and rewards lag behind expectations.</li>
+            <li>More reviews. Less ownership. Forced-fit AI.</li>
+          </ul>
+        </div>
+        <div class="terminal-section praises">
+          <a class="group-heading" href="#praises">[ praises ]<span aria-hidden="true">&rarr;</span></a>
+          <ul>
+            <li>Ideas turn into working code, fast.</li>
+            <li>Mundane tasks are easier to hand off.</li>
+            <li>New possibilities in healthcare, math, and beyond.</li>
+          </ul>
+        </div>
+        <div class="terminal-verdict">
+          <span class="eyebrow">verdict:</span>
+          <p>{takeaway}</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <Content />
+</BlogPost>
+
+<script>
+  import { mount, type Piece } from 'ascii.rest';
+  import typewriter, { meta } from 'ascii.rest/pieces/typewriter';
+
+  const root = document.querySelector<HTMLElement>('.tldr-preview');
+  if (root) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-preview-option]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-preview-panel]')];
+    const description = root.querySelector<HTMLElement>('[data-preview-description]');
+    const motionButton = root.querySelector<HTMLButtonElement>('[data-preview-motion]');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const frame = typewriter({ prefix: '', phrases: ['TL;DR'] });
+    // The library draws a padded 44 x 3 canvas; this title only needs its text line.
+    const piece: Piece = {
+      meta: { ...meta, cols: 6, rows: 1 },
+      default: () => (t) => frame(t).trim(),
+    };
+    let stop: (() => void) | undefined;
+    let choice: 'play' | 'pause' | undefined;
+
+    const syncMotion = () => {
+      stop?.();
+      stop = undefined;
+      const title = panels.find((panel) => !panel.hidden)?.querySelector<HTMLElement>('[data-preview-typewriter]');
+      const playing = choice === 'play' || (choice !== 'pause' && !reducedMotion.matches);
+      if (title) {
+        if (playing) stop = mount(title, piece, { motion: true });
+        else title.textContent = frame(0).trim();
+      }
+      if (motionButton) {
+        motionButton.textContent = playing ? 'Pause title' : 'Play title';
+        motionButton.setAttribute('aria-label', playing ? 'Pause title animation' : 'Play title animation');
+      }
+    };
+
+    const select = (id: string) => {
+      for (const panel of panels) panel.hidden = panel.dataset.previewPanel !== id;
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.previewOption === id));
+      const copy = root.querySelector<HTMLTemplateElement>(`[data-option-description="${id}"]`);
+      if (description && copy) description.textContent = copy.content.textContent;
+      syncMotion();
+    };
+
+    for (const button of buttons) {
+      const id = button.dataset.previewOption;
+      if (!id) throw new Error('A TL;DR preview button is missing its design ID.');
+      button.addEventListener('click', () => {
+        select(id);
+        const url = new URL(location.href);
+        url.searchParams.set('option', id);
+        history.replaceState(null, '', url);
+      });
+    }
+    motionButton?.addEventListener('click', () => {
+      choice = stop ? 'pause' : 'play';
+      syncMotion();
+    });
+    reducedMotion.addEventListener('change', syncMotion);
+    const initial = new URL(location.href).searchParams.get('option');
+    select(buttons.find((button) => button.dataset.previewOption === initial)?.dataset.previewOption ?? '1');
+  }
+</script>
+
+<style>
+  .tldr-preview {
+    --tile-bg: #fff;
+    --tile-soft: var(--color-accent-50);
+    --tile-ink: #252333;
+    --tile-muted: #656273;
+    --tile-border: #e4def2;
+    --gripe-ink: #9b435c;
+    --praise-ink: #327365;
+    margin-bottom: 2.5rem;
+    color: var(--tile-ink);
+  }
+  :global(.dark) .tldr-preview {
+    --tile-bg: #191f2e;
+    --tile-soft: #222436;
+    --tile-ink: #f2eefb;
+    --tile-muted: #b6b3c5;
+    --tile-border: #3d3657;
+    --gripe-ink: #eea8be;
+    --praise-ink: #98d3bc;
+  }
+  .preview-controls { margin-bottom: 1.25rem; }
+  .preview-label { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .65rem; }
+  .preview-label > span, .eyebrow, .time-note { font-size: .625rem; font-weight: 650; letter-spacing: .12em; }
+  .preview-label > span { color: var(--tile-muted); }
+  .preview-label button { font-size: .75rem; color: var(--tile-muted); padding: .15rem .4rem; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--color-accent-500); outline-offset: 4px; }
+  .preview-options { display: flex; gap: .375rem; padding: .375rem; border: 1px solid var(--tile-border); border-radius: .875rem; background: var(--tile-bg); }
+  .preview-options button { flex: 1; padding: .55rem .4rem; border-radius: .55rem; color: var(--tile-muted); font-size: .75rem; line-height: 1.4; }
+  .preview-options button[aria-pressed="true"] { background: var(--tile-soft); color: var(--tile-ink); font-weight: 600; }
+  .option-number { color: var(--color-accent-600); margin-right: .25rem; font-size: .65rem; }
+  :global(.dark) .option-number { color: var(--color-accent-400); }
+  .preview-controls > p { margin: .6rem 0 0; min-height: 2.6em; font-size: .75rem; line-height: 1.6; color: var(--tile-muted); }
+  .summary-card { border: 1px solid var(--tile-border); border-radius: 1.25rem; overflow: hidden; font-size: .875rem; line-height: 1.65; }
+  .summary-card[hidden] { display: none; }
+  .summary-card p, .summary-card h2, .summary-card ul { margin: 0; }
+  .typewriter-title { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.5rem; font-weight: 600; line-height: 1.25; letter-spacing: -.04em; width: 7ch; min-height: 1.25em; white-space: pre; color: var(--color-accent-700); }
+  :global(.dark) .typewriter-title { color: var(--color-accent-300); }
+  .tile-header { padding: 1.5rem 1.5rem 1.25rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .tile-subtitle { margin-top: .45rem !important; color: var(--tile-muted); font-size: .75rem; }
+  .time-note { color: var(--tile-muted); padding-top: .35rem; white-space: nowrap; }
+  .editorial { background: var(--tile-soft); }
+  .editorial-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 0 1.5rem; }
+  .editorial-column { border-top: 1px solid var(--tile-border); padding-top: 1rem; }
+  .group-heading { display: inline-flex; align-items: center; gap: .5rem; font-weight: 650; font-size: .8125rem; text-decoration: none; }
+  .group-heading:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .gripes .group-heading { color: var(--gripe-ink); }
+  .praises .group-heading { color: var(--praise-ink); }
+  .summary-card ul { list-style: none; padding: 0; }
+  .editorial-column ul { margin-top: .8rem; display: grid; gap: 1rem; }
+  .editorial-column li { font-size: .8125rem; line-height: 1.6; }
+  .editorial-column strong { display: block; margin-bottom: .2rem; font-weight: 600; }
+  .editorial-column li > span { color: var(--tile-muted); }
+  .editorial-takeaway { margin: 1.4rem 1.5rem 0; padding: 1rem 0 1.4rem; border-top: 1px solid var(--tile-border); }
+  .eyebrow { color: var(--color-accent-700); }
+  :global(.dark) .eyebrow { color: var(--color-accent-300); }
+  .editorial-takeaway p { margin-top: .35rem; }
+  .reading-note { background: var(--tile-bg); border-radius: .25rem 1rem 1rem .25rem; border-left: 4px solid var(--color-accent-400); padding: 1.5rem; }
+  .note-header { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+  .note-header .typewriter-title { font-size: 1.125rem; }
+  .note-row { display: grid; grid-template-columns: 5rem 1fr; gap: 1rem; border-top: 1px solid var(--tile-border); padding-top: 1rem; margin-top: 1rem; }
+  .note-row .group-heading { align-self: start; padding-top: .1rem; }
+  .note-row p { color: var(--tile-muted); font-size: .8125rem; }
+  .developer-brief { background: var(--tile-bg); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; border-radius: .875rem; }
+  .terminal-bar { display: flex; align-items: center; gap: .75rem; padding: .75rem 1.25rem; background: var(--tile-soft); border-bottom: 1px solid var(--tile-border); color: var(--tile-muted); font-size: .625rem; }
+  .terminal-dots { display: flex; gap: .3rem; }
+  .terminal-dots i { width: .4rem; height: .4rem; border-radius: 50%; background: var(--color-accent-300); }
+  .terminal-dots i:nth-child(2) { opacity: .65; }
+  .terminal-dots i:nth-child(3) { opacity: .35; }
+  .terminal-state { margin-left: auto; }
+  .terminal-body { padding: 1.4rem; }
+  .terminal-title { display: flex; align-items: center; gap: .6rem; color: var(--color-accent-500); }
+  .terminal-title .typewriter-title { font-size: 1.25rem; }
+  .terminal-section { margin-top: 1.25rem; }
+  .terminal-section .group-heading { font-size: .75rem; }
+  .terminal-section ul { margin-top: .5rem; display: grid; gap: .35rem; color: var(--tile-muted); font-size: .75rem; line-height: 1.7; }
+  .terminal-section li { padding-left: 1.1rem; position: relative; }
+  .terminal-section li::before { content: '-'; position: absolute; left: 0; color: var(--color-accent-400); }
+  .terminal-verdict { border-top: 1px dashed var(--tile-border); margin-top: 1.3rem; padding-top: 1rem; }
+  .terminal-verdict .eyebrow { font-size: .75rem; letter-spacing: 0; }
+  .terminal-verdict p { margin-top: .4rem; font-size: .8125rem; }
+  @media (max-width: 540px) {
+    .preview-options button { font-size: .6875rem; }
+    .option-number { display: block; margin: 0 0 .2rem; }
+    .tile-header, .note-header { flex-wrap: wrap; gap: .5rem; }
+    .tile-header { padding: 1.25rem; }
+    .time-note { font-size: .5625rem; }
+    .editorial-columns { grid-template-columns: 1fr; gap: 1.25rem; padding: 0 1.25rem; }
+    .editorial-column ul { gap: .75rem; }
+    .editorial-takeaway { margin-inline: 1.25rem; }
+    .reading-note, .terminal-body { padding: 1.25rem; }
+    .note-row { grid-template-columns: 1fr; gap: .4rem; }
+    .terminal-state { display: none; }
+  }
+</style>
