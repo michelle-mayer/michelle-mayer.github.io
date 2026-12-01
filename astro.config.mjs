@@ -340,6 +340,10 @@ export default defineConfig({
       excludeLangs: ['mermaid'],
     },
     processor: unified({
+      remarkRehype: {
+        footnoteLabel: 'References',
+        footnoteLabelProperties: { className: [] },
+      },
       remarkPlugins: [
         [remarkAlerts, { version: 'v3-pull-quote' }],
         [remarkHighlight, { version: 'v1' }],

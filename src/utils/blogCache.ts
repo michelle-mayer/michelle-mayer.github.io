@@ -6,6 +6,7 @@ import { INLINE_SVG_DIGEST } from '../plugins/remark-inline-svg.mjs';
 const BLOG_TEMPLATE_DIGEST = (() => {
   const h = crypto.createHash('sha256');
   for (const p of [
+    'astro.config.mjs',
     'src/layouts/BlogPost.astro',
     'src/layouts/BaseLayout.astro',
     'src/components/Footer.astro',
@@ -19,6 +20,7 @@ const BLOG_TEMPLATE_DIGEST = (() => {
     'src/ascii/tagline.ts',
     'src/scripts/section-nav.ts',
     'src/scripts/tech-tooltips.ts',
+    'src/scripts/citation-previews.ts',
     'src/scripts/mermaid-zoom.ts',
     'src/styles/global.css',
     'src/plugins/remark-alerts.mjs',
@@ -27,6 +29,7 @@ const BLOG_TEMPLATE_DIGEST = (() => {
     'src/plugins/remark-inline-svg.mjs',
     'src/plugins/rehype-mermaid-a11y.mjs',
     'src/components/scripts/TechTooltipsScript.astro',
+    'src/components/scripts/CitationPreviewsScript.astro',
     'src/components/scripts/MermaidZoomScript.astro',
     'src/components/scripts/YouTubeEmbedScript.astro',
   ]) {

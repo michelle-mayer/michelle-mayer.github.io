@@ -34,7 +34,7 @@ I wanted to share my experiences with the positive and negative ways that AI has
 
 The message I keep hearing is the same: use AI, ship more, or you will fall behind. Employees who can't get on the train will, frankly, be let go... I do appreciate the managers who give realistic advice to prevent people from being blindsided with negative performance reviews and job eliminations... Unfortunately, individual devs and lower-level managers have no control over broad company strategy. Even C-suite employees have to answer to the board who demands ROI from the *insane* amount of AI buildout expenditure. However, ==simply demanding a certain level of ROI doesn't automatically mean these new AI tools enable it.==
 
-It's true that agentic coding has significantly increased the rate at which developers can churn out code (site github article). But, a few questions remain. Firstly, does the increased output directly correlate to improved business outcomes-- meaning, the new features delivered are quality, maintainable, profitable, and *desired by customers*. Secondly, how is this increased output pressure affecting employees?
+It's true that agentic coding has significantly increased the rate at which developers can churn out code.[^github-study] But, a few questions remain. Firstly, does the increased output directly correlate to improved business outcomes-- meaning, the new features delivered are quality, maintainable, profitable, and *desired by customers*. Secondly, how is this increased output pressure affecting employees?
 
 The days when a developer was expected to simultaneously prioritize one or two core deliverables are over. I usually have at least 5 repositories open in VSCode at all times during the workday. And within them, numerous Github Copilot agents churning away at my prompts, burning through tokens like a wildfire. The output is insane. BUT the **constant** context switching is mentally overwhelming. "Hey Michelle can I have an update on this task?" Oh which osdfsdfsdf.....
 
@@ -95,16 +95,15 @@ Okay, now that I sound like a "negative Nancy", let's turn the tables and talk a
 ### I mean... the rate which we can build stuff is truly impeccable
 Probably the biggest pro of all and why the AI adoption will continue whether we like it or not -- the idea to implementation turnaround time is truly unprecedented.
 
-<gif-- me prompting my agent while watching my fav show>
+<!-- gif: me prompting my agent while watching my fav show -->
 
-<gif-- me prompting the agent then doing my laundry>
+<!-- gif: me prompting the agent then doing my laundry -->
 
 ### Mundane tasks are mostly no-more!
 
 ### Unprecedented innovation
 Healthcare, mathematics, etc
 
----
-
 Hopefully this was food for thought. Drop your experiences below! 👇
 
+[^github-study]: **Test placeholder - replace before publishing.** [GitHub article title goes here](https://example.com). Add author/publisher, year, and an optional note about what this source supports.

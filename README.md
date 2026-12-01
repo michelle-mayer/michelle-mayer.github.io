@@ -288,6 +288,35 @@ links to an item keep working. Every `##` heading gets a number, so end the post
 with plain paragraphs rather than another `##` section, and use `###` for
 subheadings inside an item.
 
+### Citations and references
+
+Use Markdown footnotes for sources in blog posts:
+
+```md
+A claim supported by a source.[^study]
+
+Another mention of the same source.[^study]
+
+[^study]: Publisher, 2026. [Source title](https://example.com). Optional note explaining what it supports.
+```
+
+Readers see small superscript `[1]` links, numbered automatically in order of
+first use. Use descriptive labels such as `[^study]`; reusing a label reuses its
+number. Put definitions at the end of the Markdown file. Do not add a separate
+`## References` heading: the renderer creates the section automatically, after
+the post's tags and disclaimers and before the discussion. It stays unnumbered
+in numbered-list posts.
+
+Hover over a citation or focus it with the keyboard to preview its reference;
+press Escape to dismiss the preview. Clicking the citation (or tapping on a
+phone) jumps to the reference, where return arrows link back to each mention.
+Source links live in the References section; previews are read-only. Add a
+publisher/author, year, descriptive linked title, and optional short note to
+each definition. The full reference is also shown in its preview.
+
+References, source links, numbering, and return links work without JavaScript;
+only the previews require it.
+
 ### Images in posts
 
 Save an image (GIFs work too) in [src/images/](./src/images/) and add it to a
