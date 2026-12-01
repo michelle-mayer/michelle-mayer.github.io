@@ -54,6 +54,17 @@ But why should executives care? There is a plethora of research that shows menta
 > [!QUOTE]
 > Even if companies are solely acting of a "bottom line" mindset, they should care about the mental wellbeing of their employees-- because stressed and burnt-out employees are less productive. [We Can't Automate Our Way Out of Burnout](/blog/humancapitalintech/).
 
+> [!NOTE]
+> **A few things that could help**
+>
+> None of these replaces realistic workloads or leadership valuing something beyond output. But there are ways to make work feel a little more human:
+>
+> - **Check in without needing anything.** When almost every Teams ping means another request or status update, even the notification sound starts to feel stressful. Occasionally reach out just to see how someone is doing, not as a warm-up to asking for a favor.
+> - **Invest in time together.** For distributed teams, fund occasional, purposeful travel so people can build relationships beyond their profile pictures. Connection deserves a budget, not just encouragement.
+> - **Allow flexibility around RTO.** Make office time worthwhile through opportunities to collaborate and connect, while leaving room for individual circumstances. Attendance alone isn't culture.
+> - **Make taking time off visibly acceptable.** Offering "holistic health" days means less if nobody feels comfortable using them. Managers can help by taking that time themselves and respecting it when others do, without anyone needing to disclose personal details.
+> - **Create low-pressure ways to connect.** I set up a Power Automate workflow that posts an icebreaker in Teams every Wednesday for an asynchronous "Watercooler Wednesday." So far, people have shared pictures, hobbies, and little glimpses of their lives outside work. It's small, optional, and gives us something to talk about besides deliverables.
+
 ### Delayed financial gratification 
 And finally, with all of the back-breaking work developers are doing to keep a company from becoming impotent in this AI era, it is too early for the developers to see any of the profits trickle down. The output you're expecting from devs is say, 5x, but the incentive is a 1% annual merit increase that doesn't even match inflation. OKAY... 
 
