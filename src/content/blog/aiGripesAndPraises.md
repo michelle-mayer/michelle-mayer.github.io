@@ -34,7 +34,7 @@ I wanted to share my experiences with the positive and negative ways that AI has
 
 The message I keep hearing is the same: use AI, ship more, or you will fall behind. Employees who can't get on the train will, frankly, be let go... I do appreciate the managers who give realistic advice to prevent people from being blindsided with negative performance reviews and job eliminations... Unfortunately, individual devs and lower-level managers have no control over broad company strategy. Even C-suite employees have to answer to the board who demands ROI from the *insane* amount of AI buildout expenditure. However, ==simply demanding a certain level of ROI doesn't automatically mean these new AI tools enable it.==
 
-It's true that agentic coding has significantly increased the rate at which developers can churn out code.[^github-study] But, a few questions remain. Firstly, does the increased output directly correlate to improved business outcomes-- meaning, the new features delivered are quality, maintainable, profitable, and *desired by customers*. Secondly, how is this increased output pressure affecting employees?
+It's true that agentic coding has significantly increased the rate at which developers can churn out code.[^github-study] But, a few questions remain. ==Firstly, does the increased output directly correlate to improved business outcomes-- meaning, the new features delivered are quality, maintainable, profitable, and *desired by customers*. Secondly, how is this increased output pressure affecting employees?==
 
 The days when a developer was expected to simultaneously prioritize one or two core deliverables are over. I usually have at least 5 repositories open in VSCode at all times during the workday. And within them, numerous Github Copilot agents churning away at my prompts, burning through tokens like a wildfire. The output is insane. BUT the **constant** context switching is mentally overwhelming. "Hey Michelle can I have an update on this task?" Oh which osdfsdfsdf.....
 
@@ -60,16 +60,13 @@ But why should executives care? There is a plethora of research that shows menta
 > None of these replaces realistic workloads or leadership valuing something beyond output. But there are ways to make work feel a little more human:
 >
 > - **Check in without needing anything.** When almost every Teams ping means another request or status update, even the notification sound starts to feel stressful. Occasionally reach out just to see how someone is doing, not as a warm-up to asking for a favor.
+> - **Model healthy boundaries, not constant availability.** Offering unlimited time off or mental health days means less if nobody feels comfortable using them. Managers can set the example by acknowledging their own limits, taking time off, and actually disconnecting—while respecting employees’ privacy when they do the same.
+> - **Create low-pressure ways to connect.** I set up a Power Automate workflow that posts an icebreaker in Teams every Wednesday for an asynchronous "Watercooler Wednesday." So far, people have shared pictures, hobbies, and little glimpses of their lives outside work. It's small, optional, and gives us something to talk about besides deliverables.
 > - **Invest in time together.** For distributed teams, fund occasional, purposeful travel so people can build relationships beyond their profile pictures. Connection deserves a budget, not just encouragement.
 > - **Allow flexibility around RTO.** Make office time worthwhile through opportunities to collaborate and connect, while leaving room for individual circumstances. Attendance alone isn't culture.
-> - **Make taking time off visibly acceptable.** Offering "holistic health" days means less if nobody feels comfortable using them. Managers can help by taking that time themselves and respecting it when others do, without anyone needing to disclose personal details.
-> - **Create low-pressure ways to connect.** I set up a Power Automate workflow that posts an icebreaker in Teams every Wednesday for an asynchronous "Watercooler Wednesday." So far, people have shared pictures, hobbies, and little glimpses of their lives outside work. It's small, optional, and gives us something to talk about besides deliverables.
 
 ### Delayed financial gratification 
 And finally, with all of the back-breaking work developers are doing to keep a company from becoming impotent in this AI era, it is too early for the developers to see any of the profits trickle down. The output you're expecting from devs is say, 5x, but the incentive is a 1% annual merit increase that doesn't even match inflation. OKAY... 
-
-
-
 
 ### Fitting a square peg into a round hole
 Along with the pressure to deliver faster with AI is the general pressure to integrate it into any feature possible. You see it with many businesses-- AI becoming a marketing buzzword in places where it doesn't add actual value. As a developer, we are continually brainstorming ways to modernize flows for better customer experience and value. However, SOME FEATURES SIMPLY DON'T NEED AI 😂.
