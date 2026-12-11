@@ -75,7 +75,7 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
   <div class="storefront-wrap">
     <section class="storefront" aria-labelledby="bookshelf-title" style={windowStyle}>
       <header class="shop-sign">
-        <div class="shop-sign-swing">
+        <div class="shop-sign-swing" data-sign-swing>
           <div class="shop-sign-board">
             <h1 id="bookshelf-title">
               {signTitle ? <><em>{signFirstWord}</em> {signTitle}</> : signFirstWord}
@@ -211,6 +211,20 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
   for (const glass of document.querySelectorAll<HTMLElement>('[data-shop-window]')) {
     // On phones the window scrolls sideways; start at the bookcase rather than the painted window.
     if (getComputedStyle(glass).overflowX !== 'hidden') glass.scrollLeft = (glass.scrollWidth * 200) / 1536;
+
+    // Touch screens can't hover the sign, and it lets swipes through to the shelves, so a tap on it
+    // lands on the window instead. Give the sign a push from here.
+    const swing = glass.parentElement?.querySelector<HTMLElement>('[data-sign-swing]');
+    if (swing) {
+      swing.addEventListener('animationend', (event) => {
+        if (event.target === swing) swing.classList.remove('is-swinging');
+      });
+      glass.addEventListener('click', (event) => {
+        const sign = swing.firstElementChild!.getBoundingClientRect();
+        const { clientX: x, clientY: y } = event;
+        if (x >= sign.left && x <= sign.right && y >= sign.top && y <= sign.bottom) swing.classList.add('is-swinging');
+      });
+    }
 
     // With a mouse, the light catching the glass follows the pointer.
     const sheen = glass.querySelector<HTMLElement>('[data-window-sheen]');
@@ -865,7 +879,8 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     transform-origin: 50% 0;
   }
 
-  .shop-sign-swing:hover {
+  .shop-sign-swing:hover,
+  .shop-sign-swing.is-swinging {
     animation: sign-nudge 1.8s ease-out;
   }
 
@@ -1098,8 +1113,6 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
 
     .shop-sign-board {
       padding: 0.8em 1.7em 0.9em;
-      /* Lets a swipe that starts on the sign still pan the shelves. */
-      pointer-events: none;
     }
 
     .shop-sign-sub {
@@ -1111,6 +1124,14 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     .shop-sign-sub::before,
     .shop-sign-sub::after {
       display: none;
+    }
+  }
+
+  /* Touch screens can't hover, so the sign lets swipes through to the shelves; the script swings it
+     when it's tapped. */
+  @media (hover: none) {
+    .shop-sign-board {
+      pointer-events: none;
     }
   }
 
@@ -1196,7 +1217,8 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     }
 
     .shop-sign,
-    .shop-sign-swing:hover {
+    .shop-sign-swing:hover,
+    .shop-sign-swing.is-swinging {
       animation: none;
     }
 
