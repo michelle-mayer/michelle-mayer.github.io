@@ -349,6 +349,12 @@ graphic's own `<style>` can switch colors with the site's dark mode, e.g.
 [microsoft-levels.svg](./src/images/graphics/microsoft-levels.svg) for an
 example. Restart `npm run dev` after editing a graphic to see the change.
 
+For hand-lettered text, copy the `Caveat ASCII` font from the end of
+[count-from-satya.svg](./src/images/graphics/count-from-satya.svg) into your
+graphic and use `font-family: "Caveat ASCII", cursive; font-weight: 700`. It's
+Caveat Bold cut down to plain English characters and stored inside the file, so
+the text looks the same in the post, in VS Code's preview, and on GitHub.
+
 ### Highlights and pull quotes
 
 To make a key phrase stand out, wrap it in double equals signs. It gets a
