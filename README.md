@@ -235,6 +235,11 @@ Every blog post needs one `category`: `tech`, `research`, or `personal`. Keep
 tags. Category filters live on `/blog/`, with shareable category pages such as
 `/blog/category/tech/`. The homepage continues to mix all categories by date.
 
+Blog source files can live in subfolders for internal organization, such as
+[microsof/](./src/content/blog/microsof/). When moving an existing post, preserve
+its public URL with `slug: "existing-post-id"` in its frontmatter, and update
+relative image paths for the new location.
+
 Cover images are optional. Save your image under `src/images/` and add its path
 relative to the post, plus descriptive alt text, to the Markdown frontmatter:
 
@@ -278,7 +283,7 @@ Posts without `tldr` are unchanged.
 ### Numbered list posts
 
 For a list post, such as
-[lessonsFromMicrosoft.md](./src/content/blog/lessonsFromMicrosoft.md), write each
+[lessonsFromMicrosoft.md](./src/content/blog/microsof/lessonsFromMicrosoft.md), write each
 item as a `##` heading followed by its description, and add to the frontmatter:
 
 ```yaml

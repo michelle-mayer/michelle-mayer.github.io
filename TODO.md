@@ -24,7 +24,9 @@ Repo-wide task tracker. Check items off with `[x]`. Move done items to **Done** 
 
 - [ ] Finish "[Draft] Cat products I swear by" (`catProductRecommendations.md`).
 - [ ] Finish "[Draft] We Can't Automate Our Way Out of Burnout" (`humanCapitalInTech.md`).
-- [ ] Finish "[Draft] Lessons I learned at Microsoft" (`lessonsFromMicrosoft.md`).
+- [ ] Finish "[Draft] Looking back on my time at Microsoft" ([lessonsFromMicrosoft.md](./src/content/blog/microsof/lessonsFromMicrosoft.md)).
+- [ ] Finish "[Draft] Funny parts of working at Microsoft" ([funnyPartsOfMicrosoft.md](./src/content/blog/microsof/funnyPartsOfMicrosoft.md)).
+- [ ] Finish "[Draft] Hot takes from my time at Microsoft" ([microsoftHotTakes.md](./src/content/blog/microsof/microsoftHotTakes.md)).
 - [ ] Finish "[Draft] Words of Wisdom from a Zillennial in Tech" (`wisdomForNewGrads.md`).
 - [ ] Finish "[Draft] A Software Engineer's Perspective: AI Gripes and Praises" (`aiGripesAndPraises.md`).
 - [ ] Finish "[Draft] Tips for people pleasers in tech" (`peoplePleasersInTech.md`).
@@ -42,4 +44,3 @@ Repo-wide task tracker. Check items off with `[x]`. Move done items to **Done** 
 
 - [x] Approved the analytics plan.
 - [x] Set up Giscus comments (Discussions enabled, app installed, IDs configured).
-

@@ -5,7 +5,7 @@ intro:
   heading: "Michelle Mayer"
   taglines:
     - "Software engineer"
-    - "Creative soul"
+    - "Ethical tech advocate"
     - "Cat lady"
   lead: "Explore my writing on tech, AI safety, and life beyond the keyboard."
   ctaLabel: "About me"
