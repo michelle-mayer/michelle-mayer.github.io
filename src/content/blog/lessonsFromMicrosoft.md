@@ -1,5 +1,5 @@
 ---
-title: "[Draft] Lessons I learned at Microsoft"
+title: "[Draft] Looking back on my time at Microsoft"
 description: "The lessons that shaped how I work, from fielding my relatives' Outlook questions to remembering that it's not me, it's we."
 pubDate: "2026-11-12"
 category: "tech"
@@ -7,21 +7,26 @@ tags: ["career", "bigTech", "teamCulture", "advice"]
 sectionNav: "h2"
 numberedHeadings: true
 ---
+I joined Microsoft in 2022 as a Software Engineer, fresh out of undergrad. I spent a total of 4.5 years at the company and recently accepted the voluntary exit offer (VEO).
 
-I joined Microsoft in 2022 as a software engineer. I've learned plenty of technical
-things since then, but the lessons that changed how I work the most weren't in any
-onboarding doc. They were about people: how we handle change, how we share the
-load, and how we show up for each other.
+Curious about what it's like to work at Microsoft? Here's some stories, takeaways, and advice from my time at good ole MSFT-- from the humorous to the insightful.
 
-These are the ones I keep coming back to.
-
-[Intro: Add a line about why you're writing this now and who it's for: new grads,
-your past self, or anyone starting out in tech.]
 ## Your relatives will text you about all things Microsoft
 < image here of relative texting about outage>
 Starting the list off on a humorous note, one of the funniest things about working for a company as big as Microsoft is the feedback from friends and family. Any issue with Outlook, payments, Windows login, etc are routed to me with excitement that they "know someone on the inside". When in reality, I am the size of an ant compared to the ~200k employees needed to maintain an ecosystem as large as Microsoft. I'm flattered that they think I can help. If they have a question about the niche internal app my team develops, I'm the girl! Otherwise, ummm have you tried the 1800 support number? :) It's also funny the shade they throw during outages. Like "did you know Teams is broken for all customers"? Yes in fact, I was aware the world is burning down and thank goodness I'm not the on-call dev for that team.
 
-## Getting into a company like Microsoft is a combination of luck and talent
+## Linux lovers will judge you
+A hilarious and true story from my senior year at university. I've just accepted my Microsoft job offer, and I'm attending one of my lectures. The professor, let's call him Tim, is showing an example of messy and verbose code-- "Whoever wrote this code could get a job at Microsoft!" he says... 💀 Tim had some sort of personal grievance against Microsoft. He gave a presentation one day where the title slide had an image of the Microsoft logo behind bars in jail with the caption-- "United States v. Microsoft Corporation" 🤣 I liked Tim and never told him that I "sold my soul to the devil" and took a job at Microsoft.
+
+That's an extreme example, 
+
+It'll always be hilarious when people think you'll be ride-or-die for every parts of your company. One of my favorite interactions was when volunteering with Microsoft at a local middle school. We were helping them with block coding exercises  
+
+## Getting into a prestigious company like Microsoft is a combination of luck and talent
+I remember being so nervous for my Microsoft interview, definitely experiencing some imposter syndrome. I never saw myself working at a huge tech company, but I heard good things about Microsoft culture (in 2022) and figured I might as well apply. If there was a time in my life to really grind at a high-pace prestigious role, this would be it. I left the interview thinking there was no way I'm getting the job. I didn't code all questions perfectly and didn't feel I presented myself competent enough to excel in the role. But to my surprise, I got the call that evening that I was being offered the job. 
+
+
+
 When I started working at Microsoft, I was surprised the amount of cold pings I got in teams from individuals asking for referrals to certain Microsoft jobs. 
 
 ## Working at a diverse global company is awesome
@@ -30,6 +35,11 @@ A little personal context - I grew up in a small town in South Carolina where th
 One thing I think Microsoft (at least historically) does really well is its emphasis on accommodating disabilities. For example, large employee meetings almost always have an ESL interpreter signing for deaf employees. 
 
 As an employee, there are numerous learning opportunities when surrounded by individuals with extremely different backgrounds than yourself. Educating yourself on different cultures allows you to show up better as a coworker and friend. For example, avoiding booking important team lunches during Ramadan. Or making sure events/potlucks have plenty of non-beef, vegetarian, and vegan food options for Hindu colleagues. It has helped me examine my own privileges, many that might have gone unnoticed I was surrounded by a more homogenous circle.
+
+## Culture isn't stagnant 
+
+
+Amazon vs msft
 
 ## Quality vs speed is a pendulum (along with many other tech trends)
 One piece of wisdom that many of my mentors have passed along is how most business trends will eventually swing back and forth like pendulums. It may take years, but over time, there will be a correction back towards the other direction. For example, organization depth versus breadth. Post covid, Microsoft did tons of hiring, and this led to deeper org charts with more layers between low-level employees and the CEO. However, in the past few years, the company has been restructuring to reduce hierarchy, cutting lots of "middle management". The "count from Sataya" is often a verbiage myself and colleagues jokingly use to describe how "high up" we are. Though, it is more a reflection of organizational shape trends than actual power :) 

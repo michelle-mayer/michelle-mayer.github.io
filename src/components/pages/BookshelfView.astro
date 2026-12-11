@@ -1,15 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import AmbientGlow from '../AmbientGlow.astro';
 import SectionNav from '../SectionNav.astro';
 import { getEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
+import '@fontsource/caveat/latin-700.css';
+import '@fontsource/fraunces/latin-500-italic.css';
+import '@fontsource/fraunces/latin-600.css';
 import nookDay from '../../images/bookshelf/nook-day.webp';
 import nookNight from '../../images/bookshelf/nook-night.webp';
 import { books, podcasts } from '../../data/bookshelf';
 import { bookCover, bookLink, linkLabel, podcastArtwork } from '../../utils/bookshelf';
 
 const page = (await getEntry('pages', 'bookshelf'))!.data;
+// The shop sign sets the heading's first word in italic: "*Michelle’s* Bookshelf".
+const [signFirstWord, ...signRest] = (page.heading ?? 'Bookshelf').split(' ');
+const signTitle = signRest.join(' ');
 
 // Where things sit in the painted scene, in pixels of the 1536×1024 artwork. The day and night
 // paintings share one layout; re-measure these if the artwork changes.
@@ -22,6 +27,11 @@ const CATS = [
   { name: 'Chester', where: 'the top shelf', box: [1018, 278, 1262, 392], zzz: '8%' },
   { name: 'Milo', where: 'the bottom shelf', box: [243, 650, 465, 748], zzz: '80%' },
 ];
+// The shop window shows the painting from the top of the bookcase to its base, and never less than
+// `minWidth` of it, so the whole bookcase always shows. The hanging sign comes down to just above
+// the tallest books (a little higher on phones, which show the painting's full height).
+const WINDOW = { top: 30, bottom: 870, minWidth: 1200, signBottom: 188, signBottomPhone: 166 };
+const windowStyle = `--win-top:${WINDOW.top};--win-bottom:${WINDOW.bottom};--win-min-w:${WINDOW.minWidth};--sign-y:${WINDOW.signBottom};--sign-y-phone:${WINDOW.signBottomPhone}`;
 const TILTS = [-4, 3, -2, 4, -3, 2];
 
 const [day, night] = await Promise.all(
@@ -62,19 +72,28 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
 >
   <SectionNav slot="breadcrumb-extra" />
 
-  <section class="relative isolate overflow-hidden py-24 sm:py-32">
-    <AmbientGlow preset="bookshelf" />
+  <div class="storefront-wrap">
+    <section class="storefront" aria-labelledby="bookshelf-title" style={windowStyle}>
+      <header class="shop-sign">
+        <div class="shop-sign-swing">
+          <div class="shop-sign-board">
+            <h1 id="bookshelf-title">
+              {signTitle ? <><em>{signFirstWord}</em> {signTitle}</> : signFirstWord}
+            </h1>
+            {page.subtitle && <p class="shop-sign-sub">{page.subtitle}</p>}
+          </div>
+        </div>
+      </header>
 
-    <div class="mx-auto max-w-7xl px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <p class="text-base/7 font-semibold text-accent-700 dark:text-accent-500">{page.eyebrow ?? 'Bookshelf'}</p>
-        <h1 class="mt-2 text-4xl font-semibold tracking-tight text-pretty text-gray-900 dark:text-white sm:text-5xl">
-          {page.heading ?? 'Bookshelf'}
-        </h1>
-        {page.subtitle && <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">{page.subtitle}</p>}
+      <div class="shop-sill">
+        <p class="shop-plaque">
+          <span class="hint-hover">Hover a cover to read my note</span>
+          <span class="hint-touch">Tap a cover to read my note</span>
+          <span class="hint-swipe">Swipe to browse · tap a cover</span>
+        </p>
       </div>
 
-      <div class="bookshelf-frame mt-12" data-bookshelf-frame>
+      <div class="shop-window" data-shop-window>
         <div class="bookshelf-scene" style={`--day:url("${day.src}");--night:url("${night.src}")`}>
           {shelfBooks.length > 0 && (
             <section class="shelf shelf-books" aria-labelledby="shelf-books" style={shelfStyle(SHELVES.books, bookSize)}>
@@ -89,7 +108,6 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
                         width={book.image.width}
                         height={book.image.height}
                         alt=""
-                        loading="lazy"
                         decoding="async"
                       />
                     ) : (
@@ -126,7 +144,6 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
                           width={podcast.image.width}
                           height={podcast.image.height}
                           alt=""
-                          loading="lazy"
                           decoding="async"
                         />
                       ) : (
@@ -168,40 +185,135 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
             </span>
           ))}
         </div>
+
+        <button class="open-sign" type="button" data-theme-toggle aria-label="Switch between day and night">
+          <svg class="open-sign-string" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M14 30 L50 3 L86 30" fill="none" stroke="#5b4636" stroke-width="1.3" vector-effect="non-scaling-stroke" />
+            <circle cx="50" cy="3" r="2.6" fill="#c9a55d" />
+          </svg>
+          <span class="open-sign-card" aria-hidden="true">
+            <span class="open-sign-face">Come in, we’re<b>OPEN</b></span>
+            <span class="open-sign-face open-sign-back">Sorry, we’re<b>CLOSED</b><small>the cats are napping</small></span>
+          </span>
+        </button>
+        <span class="window-sheen" data-window-sheen aria-hidden="true"></span>
       </div>
-      <p class="mt-4 text-center text-sm text-gray-500 dark:text-gray-400 min-[808px]:hidden">
-        Swipe sideways to see the whole shelf.
-      </p>
-    </div>
-  </section>
+
+      <div class="facade facade-left" aria-hidden="true"><span class="sconce"><span class="sconce-glow"></span></span></div>
+      <div class="facade facade-right" aria-hidden="true"><span class="sconce"><span class="sconce-glow"></span></span></div>
+      <div class="window-frame" aria-hidden="true"></div>
+      <div class="awning" aria-hidden="true"></div>
+    </section>
+  </div>
 </BaseLayout>
 
 <script>
-  // On narrow screens the scene scrolls sideways; start at the bookcase rather than the window.
-  for (const frame of document.querySelectorAll<HTMLElement>('[data-bookshelf-frame]')) {
-    if (frame.scrollWidth > frame.clientWidth) frame.scrollLeft = (frame.scrollWidth * 200) / 1536;
+  for (const glass of document.querySelectorAll<HTMLElement>('[data-shop-window]')) {
+    // On phones the window scrolls sideways; start at the bookcase rather than the painted window.
+    if (getComputedStyle(glass).overflowX !== 'hidden') glass.scrollLeft = (glass.scrollWidth * 200) / 1536;
+
+    // With a mouse, the light catching the glass follows the pointer.
+    const sheen = glass.querySelector<HTMLElement>('[data-window-sheen]');
+    if (!sheen || !matchMedia('(hover: hover)').matches) continue;
+    let box = glass.getBoundingClientRect();
+    glass.addEventListener('pointerenter', () => (box = glass.getBoundingClientRect()));
+    glass.addEventListener('pointermove', (event) => {
+      sheen.style.setProperty('--sheen-x', `${20 + (60 * (event.clientX - box.left)) / box.width}%`);
+    });
   }
 </script>
 
 <style>
-  .bookshelf-frame {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    border-radius: 1.75rem;
-    box-shadow: 0 24px 60px -24px rgb(60 30 10 / 0.55);
-    scrollbar-width: thin;
+  /* The page is a little bookshop: the painting fills a shop window under a striped awning, with
+     the title on a sign hanging from it. The painting is scaled so the `WINDOW` rows fill the glass,
+     but never so far that less than `minWidth` of it shows; --px is one painting pixel at that
+     scale. Width left over becomes shopfront on either side. */
+  .storefront-wrap {
+    container-type: inline-size;
+  }
+
+  .storefront {
+    /* The shop's colours. At night they dim toward near-black. */
+    --shop: #5a1f2b;
+    --shop-trim: #7a2c3c;
+    --shop-sill: #7d3140;
+    --shop-sill-shadow: #4a1620;
+    --shop-accent: #7f2d3e;
+    --awning-canvas: #fff7ee;
+    --dim: 100%;
+    --facade: color-mix(in oklab, var(--shop) var(--dim), #0c0a10);
+    --frame-color: color-mix(in oklab, var(--shop-trim) calc(var(--dim) + 5%), #0c0a10);
+    --sill-top: color-mix(in oklab, var(--shop-sill) var(--dim), #0c0a10);
+    --sill-bottom: color-mix(in oklab, var(--shop-sill-shadow) var(--dim), #0c0a10);
+    --awning: 26px;
+    --sill: 34px;
+    --frame: 14px;
+    --glass-h: calc(100cqh - var(--awning) - var(--sill));
+    --px: min(var(--glass-h) / (var(--win-bottom) - var(--win-top)), (100cqw - 2 * var(--frame)) / var(--win-min-w));
+    --sw: calc(var(--px) * 1536);
+    --glass-w: min(var(--sw), 100cqw - 2 * var(--frame));
+    container: storefront / size;
+    position: relative;
+    /* Fills the screen below the site header (h-16 and its border), or shrinks so a narrow window
+       still shows the whole bookcase. */
+    height: max(30rem, min(100svh - 65px, var(--awning) + var(--sill) + (100cqw - 2 * var(--frame)) * (1024 - var(--win-top)) / var(--win-min-w)));
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgb(20 10 5 / 0.18), transparent 22%),
+      repeating-linear-gradient(90deg, transparent 0 23px, rgb(255 255 255 / 0.05) 23px 24px),
+      var(--facade);
+  }
+
+  :global(.dark) .storefront {
+    --dim: 50%;
+  }
+
+  .shop-window {
+    position: absolute;
+    z-index: 1;
+    top: var(--awning);
+    left: 50%;
+    width: var(--glass-w);
+    height: var(--glass-h);
+    translate: -50% 0;
+    overflow: hidden;
+    background: #8a5a32;
   }
 
   .bookshelf-scene {
-    position: relative;
-    min-width: 760px;
+    position: absolute;
+    top: calc(var(--px) * var(--win-top) * -1);
+    left: 50%;
+    width: var(--sw);
     aspect-ratio: 3 / 2;
+    translate: -50% 0;
     container-type: inline-size;
     background: var(--day) center / cover no-repeat;
   }
 
   :global(.dark) .bookshelf-scene {
     background-image: var(--night);
+  }
+
+  /* Light catching the glass; the script moves it with the pointer. */
+  .window-sheen {
+    --sheen-x: 38%;
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      108deg,
+      transparent calc(var(--sheen-x) - 14%),
+      rgb(255 255 255 / 0.12) var(--sheen-x),
+      transparent calc(var(--sheen-x) + 9%) calc(var(--sheen-x) + 13%),
+      rgb(255 255 255 / 0.07) calc(var(--sheen-x) + 17%),
+      transparent calc(var(--sheen-x) + 21%)
+    );
+  }
+
+  :global(.dark) .window-sheen {
+    opacity: 0.45;
   }
 
   /* A shelf row stands on a painted shelf; positions are fractions of the 1536×1024 artwork. */
@@ -237,7 +349,7 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
       #2e3832;
     box-shadow: 0.35cqw 0.25cqw 0.6cqw rgb(35 18 6 / 0.5), inset 0 0 0.6cqw rgb(0 0 0 / 0.4);
     color: #f4efe6;
-    font: 700 max(11px, 1.15cqw) / 1 'Chalkboard SE', 'Segoe Print', 'Bradley Hand', cursive;
+    font: 700 max(14px, 1.65cqw) / 1 Caveat, 'Segoe Print', 'Bradley Hand', cursive;
   }
 
   .shelf-items {
@@ -578,6 +690,480 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     translate: -50% 0;
   }
 
+  /* Shopfront either side of the window, with a brass lamp when there's room for one. */
+  .facade {
+    position: absolute;
+    top: var(--awning);
+    width: max(0px, (100cqw - var(--glass-w)) / 2 - var(--frame));
+    height: var(--glass-h);
+    container-type: inline-size;
+  }
+
+  .facade-left {
+    left: 0;
+  }
+
+  .facade-right {
+    right: 0;
+  }
+
+  .sconce {
+    position: absolute;
+    top: 16%;
+    left: 50%;
+    width: 22px;
+    height: 36px;
+    translate: -50% 0;
+  }
+
+  @container (width < 56px) {
+    .sconce {
+      display: none;
+    }
+  }
+
+  .sconce::before,
+  .sconce::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .sconce::before {
+    top: 0;
+    width: 8px;
+    height: 28px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #8a6a2c, #e6c77f 50%, #8a6a2c);
+  }
+
+  .sconce::after {
+    top: 12px;
+    width: 18px;
+    height: 22px;
+    border-radius: 4px 4px 9px 9px;
+    background: radial-gradient(circle at 50% 60%, #fff6d6, #f3c76d 55%, #b8862b);
+    box-shadow: 0 0 0 1.5px #6e5221;
+  }
+
+  .sconce-glow {
+    position: absolute;
+    top: 23px;
+    left: 50%;
+    width: 220px;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, rgb(255 205 130 / 0.55), transparent);
+    opacity: 0.22;
+    transition: opacity 0.6s;
+  }
+
+  :global(.dark) .sconce-glow {
+    opacity: 1;
+  }
+
+  .window-frame {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 50%;
+    width: calc(var(--glass-w) + 2 * var(--frame));
+    height: calc(var(--awning) + var(--glass-h));
+    translate: -50% 0;
+    border: 0 solid var(--frame-color);
+    border-width: 0 var(--frame);
+    box-shadow: inset 6px 0 14px rgb(0 0 0 / 0.22), inset -6px 0 14px rgb(0 0 0 / 0.22), 0 0 18px rgb(20 10 5 / 0.3);
+    pointer-events: none;
+  }
+
+  /* Striped awning with a scalloped valance, centred so a stripe sits over the sign. */
+  .awning {
+    position: absolute;
+    z-index: 5;
+    inset: 0 0 auto;
+    height: var(--awning);
+    background:
+      linear-gradient(180deg, rgb(30 15 10 / 0.28), transparent 55%, rgb(30 15 10 / 0.12)),
+      linear-gradient(90deg, var(--shop-accent) 50%, var(--awning-canvas) 50%) calc(50% + 24px) 0 / 96px 100%;
+    filter: drop-shadow(0 7px 5px rgb(30 15 5 / 0.32));
+    pointer-events: none;
+  }
+
+  .awning::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 12px;
+    background: linear-gradient(90deg, color-mix(in oklab, var(--shop-accent) 90%, #000) 50%, color-mix(in oklab, var(--awning-canvas) 94%, #000) 50%) calc(50% + 24px) 0 / 96px 100%;
+    -webkit-mask: radial-gradient(circle at 24px -12px, #000 23.5px, transparent 24px) 50% 0 / 48px 12px repeat-x;
+    mask: radial-gradient(circle at 24px -12px, #000 23.5px, transparent 24px) 50% 0 / 48px 12px repeat-x;
+  }
+
+  :global(.dark) .awning {
+    filter: brightness(0.58) saturate(0.9) drop-shadow(0 7px 5px rgb(0 0 0 / 0.5));
+  }
+
+  .shop-sill {
+    position: absolute;
+    z-index: 5;
+    inset: auto 0 0;
+    display: grid;
+    place-items: center;
+    height: var(--sill);
+    background: linear-gradient(var(--sill-top), var(--sill-bottom));
+    box-shadow: 0 -6px 14px rgb(20 10 5 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  }
+
+  /* A brass plaque on the sill says how to read the reviews. */
+  .shop-plaque {
+    padding: 3px 12px;
+    border-radius: 3px;
+    background: linear-gradient(#f3dc9c, #c99f4e 55%, #e7c97f);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 1px 2px rgb(0 0 0 / 0.45);
+    color: #3b2a12;
+    font: 700 10.5px / 1.4 ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .hint-touch,
+  .hint-swipe {
+    display: none;
+  }
+
+  @media (hover: none) {
+    .hint-hover {
+      display: none;
+    }
+
+    .hint-touch {
+      display: inline;
+    }
+  }
+
+  /* The page title, on a walnut sign hanging from the awning by brass chains. It swings into place
+     when the page loads, and sways when hovered. */
+  .shop-sign {
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    left: 50%;
+    height: calc(var(--awning) + (var(--sign-y) - var(--win-top)) * var(--px));
+    font-size: calc(var(--sw) / 100);
+    translate: -50% 0;
+    transform-origin: 50% 0;
+    pointer-events: none;
+    animation: sign-settle 2.8s cubic-bezier(0.25, 0.6, 0.35, 1) both;
+  }
+
+  .shop-sign-swing {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    transform-origin: 50% 0;
+  }
+
+  .shop-sign-swing:hover {
+    animation: sign-nudge 1.8s ease-out;
+  }
+
+  .shop-sign-board {
+    position: relative;
+    padding: 0.8em 2.6em 0.95em;
+    border-radius: 0.8em;
+    outline: 0.12em solid #d9b66d;
+    outline-offset: -0.5em;
+    background:
+      radial-gradient(circle at 14% 0.62em, #f1d79c 0 0.13em, #8a6a2c 0.14em 0.21em, transparent 0.22em),
+      radial-gradient(circle at 86% 0.62em, #f1d79c 0 0.13em, #8a6a2c 0.14em 0.21em, transparent 0.22em),
+      repeating-linear-gradient(172deg, rgb(255 222 175 / 0.05) 0 0.25em, transparent 0.25em 0.7em, rgb(0 0 0 / 0.18) 0.7em 0.8em, transparent 0.8em 1.4em),
+      radial-gradient(ellipse 30% 40% at 70% 60%, rgb(0 0 0 / 0.2), transparent),
+      linear-gradient(180deg, #4a2b16, #2b170a 85%);
+    box-shadow:
+      inset 0 0.12em 0 rgb(255 255 255 / 0.12),
+      inset 0 -0.25em 0.5em rgb(0 0 0 / 0.25),
+      0 1.1em 1.6em -0.4em rgb(30 15 5 / 0.55);
+    color: #ecd29a;
+    text-align: center;
+    pointer-events: auto;
+  }
+
+  :global(.dark) .shop-sign-board {
+    box-shadow:
+      inset 0 0.12em 0 rgb(255 255 255 / 0.12),
+      inset 0 -0.25em 0.5em rgb(0 0 0 / 0.25),
+      0 1.1em 1.6em -0.4em rgb(0 0 0 / 0.6),
+      0 0 4em 1.2em rgb(255 196 120 / 0.2);
+  }
+
+  .shop-sign-board::before,
+  .shop-sign-board::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    bottom: calc(100% - 0.75em);
+    width: 0.62em;
+    height: 100vh;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='28' viewBox='0 0 12 28'%3E%3Crect x='2.2' y='1' width='7.6' height='13' rx='3.8' fill='none' stroke='%23d8b56a' stroke-width='2'/%3E%3Crect x='5' y='10' width='2' height='19' rx='1' fill='%23a8833f'/%3E%3C/svg%3E")
+      center bottom / 0.62em 1.45em repeat-y;
+    filter: drop-shadow(0 0.06em 0.05em rgb(0 0 0 / 0.35));
+    pointer-events: none;
+  }
+
+  .shop-sign-board::before {
+    left: calc(14% - 0.31em);
+  }
+
+  .shop-sign-board::after {
+    right: calc(14% - 0.31em);
+  }
+
+  /* Gold leaf. */
+  .shop-sign h1 {
+    background: linear-gradient(180deg, #fff4c8 10%, #e9c15c 45%, #b8862d 62%, #f3d57f 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font: 600 3.3em / 1.04 Fraunces, 'Iowan Old Style', Georgia, serif;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    filter: drop-shadow(0 0.04em 0.03em rgb(0 0 0 / 0.6));
+  }
+
+  .shop-sign em {
+    font-weight: 500;
+  }
+
+  .shop-sign-sub {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7em;
+    margin-top: 0.35em;
+    font-size: 0.95em;
+    font-weight: 650;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .shop-sign-sub::before,
+  .shop-sign-sub::after {
+    content: '';
+    width: 1.8em;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  /* An OPEN sign hangs in the window. At night it reads CLOSED, and clicking it switches day and
+     night (the site's theme toggle picks up `data-theme-toggle`). */
+  .open-sign {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--px) * 60);
+    left: max(12px, 50% - var(--sw) / 2 + var(--px) * 30);
+    width: 9.4em;
+    height: 5.2em;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: calc(var(--sw) / 100);
+    perspective: 40em;
+    cursor: pointer;
+  }
+
+  .open-sign:focus-visible {
+    outline: none;
+  }
+
+  .open-sign:focus-visible .open-sign-card {
+    border-radius: 0.55em;
+    outline: 3px solid var(--color-accent-400);
+    outline-offset: 3px;
+  }
+
+  .open-sign-string {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    height: 2.8em;
+    overflow: visible;
+  }
+
+  .open-sign-card {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: rotate 0.9s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  :global(.dark) .open-sign-card {
+    rotate: y 180deg;
+  }
+
+  .open-sign-face {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 0.15em;
+    border: 0.22em solid var(--shop-accent);
+    border-radius: 0.55em;
+    background: #fffaf2;
+    box-shadow: 0.2em 0.35em 0.6em rgb(30 15 5 / 0.35);
+    color: var(--shop-accent);
+    font: 600 0.95em / 1.1 ui-sans-serif, system-ui, sans-serif;
+    text-align: center;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .open-sign-face b {
+    font: 600 2.3em / 1 Fraunces, Georgia, serif;
+    letter-spacing: 0.06em;
+  }
+
+  .open-sign-back {
+    rotate: y 180deg;
+    border-color: #d4ad62;
+    background: color-mix(in oklab, var(--shop-trim) 55%, #0c0a10);
+    color: #f3e9dc;
+  }
+
+  .open-sign-back b {
+    color: #f0cf8a;
+    font-size: 1.8em;
+  }
+
+  .open-sign-face small {
+    font-size: 0.8em;
+    opacity: 0.8;
+  }
+
+  /* Hidden once the window crops off the painted window it hangs in. */
+  @container storefront (aspect-ratio < 1.6) {
+    .open-sign {
+      display: none;
+    }
+  }
+
+  /* Phones, and tablets held upright, keep the painting's full height and pan it sideways. */
+  @media (max-width: 767px), (orientation: portrait) and (pointer: coarse) {
+    .storefront {
+      --frame: 6px;
+      --sill: 30px;
+      height: max(30rem, 100svh - 65px);
+    }
+
+    .shop-window {
+      inset: var(--awning) var(--frame) var(--sill);
+      width: auto;
+      height: auto;
+      translate: none;
+      overflow: auto hidden;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgb(255 240 220 / 0.5) transparent;
+    }
+
+    .bookshelf-scene {
+      position: relative;
+      top: 0;
+      left: 0;
+      width: auto;
+      height: 100%;
+      translate: none;
+    }
+
+    .window-frame {
+      inset: 0 0 var(--sill);
+      width: auto;
+      height: auto;
+      translate: none;
+    }
+
+    .facade,
+    .open-sign,
+    .window-sheen {
+      display: none;
+    }
+
+    .shop-sign {
+      height: calc(var(--awning) + (100cqh - var(--awning) - var(--sill)) * var(--sign-y-phone) / 1024);
+      font-size: min(100cqw / 44, (100cqh - var(--awning) - var(--sill)) * 0.015);
+    }
+
+    .shop-sign-board {
+      padding: 0.8em 1.7em 0.9em;
+      /* Lets a swipe that starts on the sign still pan the shelves. */
+      pointer-events: none;
+    }
+
+    .shop-sign-sub {
+      font-size: 0.8em;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+
+    .shop-sign-sub::before,
+    .shop-sign-sub::after {
+      display: none;
+    }
+  }
+
+  @media (hover: none) and (max-width: 767px), (orientation: portrait) and (pointer: coarse) {
+    .hint-hover,
+    .hint-touch {
+      display: none;
+    }
+
+    .hint-swipe {
+      display: inline;
+    }
+  }
+
+  @keyframes sign-settle {
+    0% {
+      rotate: 6deg;
+    }
+    18% {
+      rotate: -4deg;
+    }
+    36% {
+      rotate: 2.4deg;
+    }
+    54% {
+      rotate: -1.2deg;
+    }
+    72% {
+      rotate: 0.5deg;
+    }
+    88% {
+      rotate: -0.15deg;
+    }
+    100% {
+      rotate: 0deg;
+    }
+  }
+
+  @keyframes sign-nudge {
+    15% {
+      rotate: 1.4deg;
+    }
+    35% {
+      rotate: -1deg;
+    }
+    55% {
+      rotate: 0.5deg;
+    }
+    75% {
+      rotate: -0.2deg;
+    }
+  }
+
   @keyframes spin {
     to {
       rotate: 360deg;
@@ -607,6 +1193,15 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     .cat-z {
       animation: none;
       opacity: 0.8;
+    }
+
+    .shop-sign,
+    .shop-sign-swing:hover {
+      animation: none;
+    }
+
+    .open-sign-card {
+      transition: none;
     }
   }
 </style>

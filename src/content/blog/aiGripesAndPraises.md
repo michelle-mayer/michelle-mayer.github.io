@@ -62,8 +62,7 @@ But why should executives care? There is a plethora of research that shows menta
 > - **Check in without needing anything.** When almost every Teams ping means another request or status update, even the notification sound starts to feel stressful. Occasionally reach out just to see how someone is doing, not as a warm-up to asking for a favor.
 > - **Model healthy boundaries, not constant availability.** Offering unlimited time off or mental health days means less if nobody feels comfortable using them. Managers can set the example by acknowledging their own limits, taking time off, and actually disconnecting—while respecting employees’ privacy when they do the same.
 > - **Create low-pressure ways to connect.** I set up a Power Automate workflow that posts an icebreaker in Teams every Wednesday for an asynchronous "Watercooler Wednesday." So far, people have shared pictures, hobbies, and little glimpses of their lives outside work. It's small, optional, and gives us something to talk about besides deliverables.
-> - **Invest in time together.** For distributed teams, fund occasional, purposeful travel so people can build relationships beyond their profile pictures. Connection deserves a budget, not just encouragement.
-> - **Allow flexibility around RTO.** Make office time worthwhile through opportunities to collaborate and connect, while leaving room for individual circumstances. Attendance alone isn't culture.
+> - **Celebrate wins** 
 
 ### Delayed financial gratification 
 And finally, with all of the back-breaking work developers are doing to keep a company from becoming impotent in this AI era, it is too early for the developers to see any of the profits trickle down. The output you're expecting from devs is say, 5x, but the incentive is a 1% annual merit increase that doesn't even match inflation. OKAY... 
@@ -73,6 +72,8 @@ Along with the pressure to deliver faster with AI is the general pressure to int
 
 ### Public sentiment surrounding AI is *SO* different from inside big companies
 Working in tech right now feels like you spend all day with people telling you the skies are blue, and the minute you leave work, everyone is saying that the skies are gray. All day, employees are informed that we must adopt AI or face employment consequences. Yet right outside those tech offices are citizens protesting the harmful affects of AI. Executives at Microsoft tell us that our datacenters partner with local communities to create thousands of new jobs
+
+That disconnect isn't just something I'm imagining. The TL;DR of Stanford HAI's 2026 AI Index Report highlights a striking divide: **73% of AI experts expect AI to have a positive impact on how people do their jobs, compared with just 23% of the public.** That's a 50-percentage-point gap. Similar divides show up in expectations for the economy and medical care.[^ai-index-sentiment] That doesn't tell us who's right, but it helps explain why AI can feel like an obvious next step inside tech and a much harder sell outside it.
 
 - boycotts
 - Water usage
@@ -104,3 +105,5 @@ Healthcare, mathematics, etc
 Hopefully this was food for thought. Drop your experiences below! 👇
 
 [^github-study]: **Test placeholder - replace before publishing.** [GitHub article title goes here](https://example.com). Add author/publisher, year, and an optional note about what this source supports.
+
+[^ai-index-sentiment]: Stanford HAI, [*The 2026 AI Index Report*](https://hai.stanford.edu/ai-index/2026-ai-index-report), TL;DR, item 10. The report summary compares AI experts' and the public's expectations for AI's impact on jobs, the economy, and medical care; 2026 refers to the report's publication year, not necessarily the underlying survey year.

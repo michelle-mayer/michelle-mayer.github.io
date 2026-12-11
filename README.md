@@ -115,10 +115,11 @@ the current role. An empty `experiences` array hides the timeline.
 
 ### Bookshelf
 
-The [/bookshelf/](./src/pages/bookshelf.astro) page shows books and podcasts you
-recommend on a painted bookcase, with Chester and Milo napping on the shelves.
-Visitors hover over or tap a book or record to read your review. Add picks, in
-shelf order, to [bookshelf.ts](./src/data/bookshelf.ts):
+The [/bookshelf/](./src/pages/bookshelf.astro) page is a little bookshop: the
+painted bookcase, with Chester and Milo napping on the shelves, fills a shop
+window under a striped awning, and the page title hangs from the awning on a
+sign. Visitors hover over or tap a book or record to read your review. Add picks,
+in shelf order, to [bookshelf.ts](./src/data/bookshelf.ts):
 
 ```ts
 // in `books`
@@ -148,15 +149,18 @@ and draws a plain stand-in cover.
 
 Covers shrink as a shelf fills up; the build warns when a shelf gets crowded.
 The day and night paintings in [src/images/bookshelf/](./src/images/bookshelf/)
-switch with the site theme. If you replace them, update the shelf and cat
-positions at the top of
+switch with the site theme, and so does the OPEN sign in the window: at night it
+reads CLOSED, and clicking it switches between day and night. On phones the
+window keeps the painting's full height and pans sideways. If you replace the
+paintings, update the shelf, cat, and window positions at the top of
 [BookshelfView.astro](./src/components/pages/BookshelfView.astro), which are in
-pixels of the 1536×1024 artwork.
+pixels of the 1536×1024 artwork. The shop's colors are custom properties at the
+top of the `.storefront` styles there.
 
-Edit the heading and subtitle in
-[bookshelf.md](./src/content/pages/bookshelf.md), and set `enabled: false` on the
-Bookshelf item in [src/theme.config.ts](./src/theme.config.ts) to remove it from
-the menu.
+Edit the sign's `heading` and `subtitle` in
+[bookshelf.md](./src/content/pages/bookshelf.md); the sign sets the heading's
+first word in italic. Set `enabled: false` on the Bookshelf item in
+[src/theme.config.ts](./src/theme.config.ts) to remove it from the menu.
 
 ### Homepage introduction and animations
 
