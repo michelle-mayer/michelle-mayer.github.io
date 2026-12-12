@@ -71,9 +71,15 @@
   text-align: center;
 }
 
-/* Captioned images, from `remark-image-captions.mjs`. Small images (like most GIFs) are centered. */
-.image-figure img {
+/* Inline photos share responsive sizing; framed media keeps its own layout. */
+.responsive-photo,
+.prose :where(img):not(:where(.not-prose, .not-prose *)) {
+  display: block;
   margin-inline: auto;
+  width: auto;
+  height: auto;
+  max-width: min(100%, clamp(200px, 50vw, 300px));
+  max-height: clamp(200px, 50vw, 300px);
 }
 
 /* ==========================================================================

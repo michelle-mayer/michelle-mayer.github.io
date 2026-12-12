@@ -19,86 +19,107 @@ recommendations, not a universal must-buy list.
 
 **Link disclosure:** [Add any affiliate-link or gifted-product disclosure, if applicable.]
 
-## The litter-box MVP: [Product name]
+The photos below come from the linked product listings, rather than my own
+setup.
 
-[One or two sentences about why this makes the less-glamorous part of cat
-ownership easier. What earns it a spot on your "I'd buy this again" list?]
+## The litter-box MVP: Litter-Robot 4
 
-- **Shop:** [Add the product name and shopping link.]
-- **Price:** [Amount, size or model, and month/year checked. Include recurring costs if relevant.]
-- **How I use it:** [Your setup, routine, and any tricks that make it work better.]
-- **What I love:** [Two or three specific pros, such as cleanup, odor control, or tracking.]
-- **What I don't love:** [The trade-offs: dust, bulk, upkeep, noise, or cost.]
-- **Caveat:** [Who this might not suit; note space needs, compatibility, or a cat's preferences.]
-- **Photo:** [Add a photo of your actual setup, descriptive alt text, and a caption explaining what we're looking at.]
+![Black Litter-Robot 4 with a black-and-white cat standing in the opening.](../../images/cat-products/litter-robot-4.webp "Litter-Robot 4. Product photo from the Whisker listing.")
+
+[Why this self-cleaning litter box earns its place in your home.]
+
+- **Shop:** [Litter-Robot 4 at Whisker](https://www.whisker.com/litter-robot-4)
+- **Price:** [What you paid and when; include any recurring supplies or accessories.]
+- **How I use it:** [Your setup, litter choice, and cleaning routine.]
+- **What I love:** [The specific day-to-day improvements you've noticed.]
+- **What I don't love:** [Your experience with upkeep, noise, space, or cost.]
+- **Caveat:** [Who you'd recommend it to, who should skip it, and any setup or compatibility considerations.]
 
 **My verdict:** [Worth it for ___; I'd skip it if ___.]
 
-## The hydration helper: [Product name]
+## The tracking sidekick: Pieviev double-layer litter mat
 
-[Why this bowl, fountain, or other drinking setup is a favorite. Keep any claims
-grounded in what you've actually observed.]
+![Gray Pieviev litter mat with its honeycomb top layer lifted to show trapped litter underneath, beside a litter box.](../../images/cat-products/pieviev-litter-mat.webp "Pieviev double-layer litter mat. Product photo from the Amazon listing.")
 
-- **Shop:** [Add the product name and shopping link.]
-- **Price:** [Amount and month/year checked, plus replacement filters or other ongoing costs.]
-- **How I use it:** [Where it lives, how you refill it, and your cleaning routine.]
-- **What I love:** [The details that matter day to day: ease of cleaning, capacity, or noise level.]
-- **What I don't love:** [Awkward parts to wash, splashing, cords, or maintenance.]
-- **Caveat:** [Cats who may prefer something else, plus any upkeep a buyer should know about.]
-- **Photo:** [Add a photo showing placement or the parts you clean, with alt text and a caption.]
+[Why this mat is part of your litter-box setup.]
 
-**My verdict:** [The reason this stays in my routine is ___.]
+- **Shop:** [Pieviev double-layer litter mat on Amazon](https://www.amazon.com/dp/B07NJ5SR5G)
+- **Size and color:** 24" x 15", gray.
+- **Price:** [What you paid and when.]
+- **How I use it:** [Where you place it and how you empty or wash it.]
+- **What I love:** [Your experience with catching litter and keeping the floor clean.]
+- **What I don't love:** [Any cleanup, durability, or placement frustrations.]
+- **Caveat:** [Size considerations, litter types, and whether your cats like walking on it.]
 
-## The toy that earns its keep: [Product name]
+**My verdict:** [This helps with ___, but don't expect ___.]
 
-[What makes this more than another toy abandoned under the couch? Add a real
-example of how your cat interacts with it.]
+## The travel prep: FELIWAY Classic calming spray
 
-- **Shop:** [Add the product name and shopping link.]
-- **Price:** [Amount and month/year checked; note any replacement pieces.]
-- **How I use it:** [Your play routine, storage, and whether you rotate it with other toys.]
-- **What I love:** [Your cat's response, durability, or how easy it is to use.]
-- **What I don't love:** [Wear and tear, noise, mess, or how quickly the novelty wears off.]
-- **Caveat:** [Supervision needs, loose pieces, and whether it suits your cat's play style.]
-- **Photo:** [Add an action shot, descriptive alt text, and a caption about how you use it.]
+![FELIWAY Classic 60 ml spray bottle beside its purple-and-pink box.](../../images/cat-products/feliway-classic-spray.webp "FELIWAY Classic calming spray. Product photo from the Amazon listing.")
 
-**My verdict:** [A hit for cats who ___; probably not for cats who ___.]
+[When you reach for this spray and what you've actually observed with your cats.]
 
-## The grooming or cleanup lifesaver: [Product name]
+- **Shop:** [FELIWAY Classic calming spray on Amazon](https://www.amazon.com/dp/B018BVZFG8)
+- **Size:** 60 ml.
+- **Price:** [What you paid and when; how long a bottle lasts in your routine.]
+- **How I use it:** [Where and when you apply it, following the product's directions.]
+- **What I love:** [The specific situations where you've found it helpful.]
+- **What I don't love:** [Any limitations, inconvenience, or cost.]
+- **Caveat:** [How your cats' responses differ, application precautions, and when you seek veterinary advice instead.]
 
-[Introduce the brush, lint remover, vacuum attachment, or other tool you reach
-for most. What problem does it solve in your home?]
+**My verdict:** [I reach for this when ___; it isn't a substitute for ___.]
 
-- **Shop:** [Add the product name and shopping link.]
-- **Price:** [Amount and month/year checked; include refill costs if applicable.]
-- **How I use it:** [Your routine and the coat type or household surfaces you use it on.]
-- **What I love:** [Specific results, ease of use, or how simple it is to clean.]
-- **What I don't love:** [Limitations, effort required, or materials it doesn't work well on.]
-- **Caveat:** [Distinguish pet-grooming tools from household-cleaning tools; note suitable coats or surfaces.]
-- **Photo:** [Add a photo showing the tool in use, with alt text and a caption explaining the result.]
+## The carrier: Amazon Basics two-door top-load carrier
+
+![Gray-and-blue Amazon Basics hard-sided pet carrier with a metal front door, top-entry door, and carrying handle.](../../images/cat-products/amazon-basics-top-load-carrier.webp "Amazon Basics two-door top-load carrier. Product photo from the Amazon listing.")
+
+[Why this carrier works for your cats and your trips.]
+
+- **Shop:** [Amazon Basics two-door top-load carrier on Amazon](https://www.amazon.com/dp/B00OP6SVJW)
+- **Size and color:** 22.8" L x 15" W x 13" H, gray and blue.
+- **Price:** [What you paid and when.]
+- **How I use it:** [How you get your cats in, prepare it for trips, and clean it afterward.]
+- **What I love:** [Your experience with the top and front doors, handling, and cleaning.]
+- **What I don't love:** [Any bulk, assembly, latch, or storage frustrations.]
+- **Caveat:** [Your cats' sizes, fit and weight limits, and any travel requirements to check.]
+
+**My verdict:** [I'd recommend this for ___; I'd choose something else for ___.]
+
+## The nail-trimming helper: Wrist-worn cat lick mat
+
+![Purple cat-shaped silicone lick mat attached to a white wrist strap, beside its grooming-product box.](../../images/cat-products/wrist-worn-lick-mat.webp "Wrist-worn cat lick mat. Product photo from the Amazon listing.")
+
+[How this fits into nail trimming or grooming with your cats.]
+
+- **Shop:** [Handheld, wrist-worn cat lick mat on Amazon](https://www.amazon.com/dp/B0H41YHWKB)
+- **Price:** [What you paid and when.]
+- **How I use it:** [Which treats you use, how you position it, and how you wash it.]
+- **What I love:** [What you've noticed during grooming or nail-trimming sessions.]
+- **What I don't love:** [Any mess, fit, cleaning, or coordination issues.]
+- **Caveat:** [Supervision, treat suitability, and when you stop a grooming session rather than push through.]
+
+**My verdict:** [Helpful for ___; not the right fit if ___.]
+
+## The fur cleanup: BISSELL PowerClean FurGuard
+
+![Black BISSELL PowerClean FurGuard cordless vacuum shown as a stick vacuum and handheld cleaner, with its attachments.](../../images/cat-products/bissell-powerclean-furguard.webp "BISSELL PowerClean FurGuard. Product photo from the Amazon listing.")
+
+[Why this is the vacuum you reach for in a cat household.]
+
+- **Shop:** [BISSELL PowerClean FurGuard pet cordless stick vacuum on Amazon](https://www.amazon.com/dp/B0DQLLPYGM)
+- **Price:** [What you paid and when; include replacement parts or batteries if relevant.]
+- **How I use it:** [The floors, furniture, and attachments you use it on.]
+- **What I love:** [Your actual experience with fur pickup, handling, and convenience.]
+- **What I don't love:** [Battery life in your routine, bin emptying, maintenance, or other limitations.]
+- **Caveat:** [Floor and upholstery compatibility, household size, and what still needs another cleaning tool.]
 
 **My verdict:** [This saves me ___, but it won't ___.]
-
-## The scratch, nap, or perch favorite: [Product name]
-
-[Introduce the scratcher, bed, tree, or perch that deserves its floor space.
-Describe how your cat actually uses it.]
-
-- **Shop:** [Add the product name and shopping link.]
-- **Price:** [Amount, size or model, and month/year checked.]
-- **How I use it:** [Placement, assembly, and any adjustments you've made.]
-- **What I love:** [Stability, washable parts, durability, or how often it gets used.]
-- **What I don't love:** [The footprint, assembly, shedding material, or replacement costs.]
-- **Caveat:** [Size or weight limits, mounting requirements, and whether it suits your cat's mobility.]
-- **Photo:** [Add a photo with your cat for scale, descriptive alt text, and a caption about placement.]
-
-**My verdict:** [I'd recommend this to ___, especially if ___.]
 
 ## If I were starting with just one
 
 [Pick your top recommendation and explain why it would come first. Is it the
 biggest quality-of-life improvement, the best value, or the thing you use most?]
 
-Prices above are a snapshot, not a promise; check the linked listing for the
-current price, size, and availability. My experience is with my own cats, so
-their preferences may not be your cats' preferences.
+Check the linked listings for current prices, sizes, and availability. My
+experience is with my own cats, so their preferences may not be your cats'
+preferences.

@@ -338,6 +338,15 @@ optional quoted text after the path becomes a caption under the image:
 
 The build optimizes images when it publishes the site; GIFs stay animated.
 
+Inline photos automatically use the shared responsive sizing in
+[global.css](./src/styles/global.css): centered, uncropped, and capped at
+200-300px as the screen grows (or smaller when their container requires it).
+This applies with or without a caption; no post-specific wrapper is needed.
+
+For the same behavior in an Astro template, add `class="responsive-photo"` to
+an existing `Image`, `Picture`, or `img`. Galleries, hero images, covers, avatars,
+and content inside `not-prose` keep their own responsive layouts.
+
 ### Graphics in posts
 
 Save an SVG graphic in [src/images/graphics/](./src/images/graphics/) and add it
