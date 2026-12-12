@@ -83,6 +83,24 @@
   max-height: clamp(200px, 50vw, 300px);
 }
 
+/* Give the image its own paper backdrop, even inside an isolated article. */
+.paper-blend {
+  isolation: isolate;
+  background-color: var(--color-paper, var(--color-white));
+}
+
+.paper-blend img {
+  mix-blend-mode: multiply;
+}
+
+:where(.dark, .dark *) .paper-blend {
+  background-color: transparent;
+}
+
+:where(.dark, .dark *) .paper-blend img {
+  mix-blend-mode: normal;
+}
+
 /* ==========================================================================
    Ambient Atmospheric Glows (AmbientGlow.astro)
    ========================================================================== */

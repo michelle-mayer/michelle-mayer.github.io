@@ -357,6 +357,22 @@ For the same behavior in an Astro template, add `class="responsive-photo"` to
 an existing `Image`, `Picture`, or `img`. Galleries, hero images, covers, avatars,
 and content inside `not-prose` keep their own responsive layouts.
 
+For a white-background product photo, opt into light-mode paper blending:
+
+```md
+<div class="paper-blend">
+
+![Describe the product.](../../images/product.webp "Optional caption")
+
+</div>
+```
+
+The same wrapper works around `Image` or `Picture` in Astro templates. It uses
+`--color-paper` (or the standard white when no paper color is configured), with
+the palette preview publishing the same token. Blending slightly warms product
+colors without editing the source image; dark mode shows the original colors.
+Use this selectively, not for ordinary photographs or already-transparent art.
+
 ### Graphics in posts
 
 Save an SVG graphic in [src/images/graphics/](./src/images/graphics/) and add it

@@ -39,7 +39,11 @@ setup.
 
 ## The tracking sidekick: Pieviev double-layer litter mat
 
+<div class="paper-blend">
+
 ![Gray Pieviev litter mat with its honeycomb top layer lifted to show trapped litter underneath, beside a litter box.](../../images/cat-products/pieviev-litter-mat.webp "Pieviev double-layer litter mat. Product photo from the Amazon listing.")
+
+</div>
 
 [Why this mat is part of your litter-box setup.]
 
@@ -55,7 +59,11 @@ setup.
 
 ## The travel prep: FELIWAY Classic calming spray
 
+<div class="paper-blend">
+
 ![FELIWAY Classic 60 ml spray bottle beside its purple-and-pink box.](../../images/cat-products/feliway-classic-spray.webp "FELIWAY Classic calming spray. Product photo from the Amazon listing.")
+
+</div>
 
 [When you reach for this spray and what you've actually observed with your cats.]
 
@@ -71,7 +79,11 @@ setup.
 
 ## The carrier: Amazon Basics two-door top-load carrier
 
+<div class="paper-blend">
+
 ![Gray-and-blue Amazon Basics hard-sided pet carrier with a metal front door, top-entry door, and carrying handle.](../../images/cat-products/amazon-basics-top-load-carrier.webp "Amazon Basics two-door top-load carrier. Product photo from the Amazon listing.")
+
+</div>
 
 [Why this carrier works for your cats and your trips.]
 
@@ -87,7 +99,11 @@ setup.
 
 ## The nail-trimming helper: Wrist-worn cat lick mat
 
+<div class="paper-blend">
+
 ![Purple cat-shaped silicone lick mat attached to a white wrist strap, beside its grooming-product box.](../../images/cat-products/wrist-worn-lick-mat.webp "Wrist-worn cat lick mat. Product photo from the Amazon listing.")
+
+</div>
 
 [How this fits into nail trimming or grooming with your cats.]
 
@@ -102,7 +118,11 @@ setup.
 
 ## The fur cleanup: BISSELL PowerClean FurGuard
 
+<div class="paper-blend">
+
 ![Black BISSELL PowerClean FurGuard cordless vacuum shown as a stick vacuum and handheld cleaner, with its attachments.](../../images/cat-products/bissell-powerclean-furguard.webp "BISSELL PowerClean FurGuard. Product photo from the Amazon listing.")
+
+</div>
 
 [Why this is the vacuum you reach for in a cat household.]
 

@@ -271,7 +271,7 @@ export function buildPalette(settings: PaletteSettings): Palette {
   // Light mode only: dark mode uses the dark grays as backgrounds and white for text.
   const lightVars = [
     ...(brownText ? [...BROWN_TEXT.map((color, i) => `--color-gray-${STOPS[i + 5]}: ${color};`), `--color-slate-900: ${BROWN_TEXT[4]};`] : []),
-    ...(paper ? [`--color-white: ${paper.surface};`] : []),
+    ...(paper ? [`--color-white: ${paper.surface};`, `--color-paper: ${paper.page};`] : []),
   ];
   // Theme variables live in `@layer theme`, so these unlayered rules win. Rules that replace
   // component styles use `:root` or `!important` to outrank the originals.
