@@ -1,9 +1,10 @@
-/* Scan only `src/` templates/scripts for class names (skip Markdown content & static data). */
+/* Scan only `src/` templates/scripts for class names (skip Markdown content, static data & dev-only tools). */
 @import "tailwindcss" source("../");
 @source not "../content/blog";
 @source not "../content/log";
 @source not "../content/photography";
 @source not "../data";
+@source not "../dev";
 @plugin '@tailwindcss/typography';
 
 @custom-variant dark (&:where(.dark, .dark *));

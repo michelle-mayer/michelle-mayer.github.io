@@ -17,6 +17,7 @@ import { rehypeTechTooltips, TECH_TOOLTIPS_DIGEST } from './src/plugins/rehype-t
 import { getImagesForUrl, getLastModForUrl } from './src/utils/sitemap-images.mjs';
 import { themeConfig } from './src/theme.config.ts';
 import { isFeatureEnabled, isUrlEnabled } from './src/utils/features.ts';
+import { palettePreview } from './src/dev/palette-preview/integration.mjs';
 import rehypeMermaid from 'rehype-mermaid';
 
 /**
@@ -417,6 +418,7 @@ export default defineConfig({
     }),
     sitemapAlias(),
     youtubeThumbnails(),
+    palettePreview(),
     postBuildHtml()
   ],
   prefetch: {

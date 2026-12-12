@@ -78,6 +78,16 @@ Update them to match a new accent:
 - Sitemap styles: [sitemap-style.xsl.ts](./src/pages/sitemap-style.xsl.ts)
 - Card hover border: `.border-beam-card::before` in [global.css](./src/styles/global.css)
 
+To try a palette before editing these, run the dev server and open **Palette
+preview** in the Astro dev toolbar. It retints the accent, glows, and category
+covers on every page, in your browser only. It can also warm the grays and, in
+light mode, switch to cream paper and brown text, and it shows the contrast of
+links and muted text. The dev site starts on the palette in `DEFAULT_SETTINGS`
+in `palettes.ts`, not the live colors: **Compare** shows the live ones, and
+**Reset** returns to the default. **Copy CSS** gives the values to paste in. The
+tool lives in [src/dev/palette-preview/](./src/dev/palette-preview/) and isn't
+part of production builds.
+
 ### About interests and career timeline
 
 The About image is selected by `author.aboutImage` in
