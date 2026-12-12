@@ -226,8 +226,6 @@ const pages = defineCollection({
 		locationLabel: z.string().optional(),
 		locationSubtext: z.string().optional(),
 		responseLabel: z.string().optional(),
-		responseValue: z.string().optional(),
-		socialsHeading: z.string().optional(),
 		formTitle: z.string().optional(),
 		formSubtitle: z.string().optional(),
 	}),
