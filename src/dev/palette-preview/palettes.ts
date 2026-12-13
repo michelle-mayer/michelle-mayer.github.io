@@ -97,6 +97,14 @@ const BROWN_TEXT_OKLCH: readonly Oklch[] = [
   [0.255, 0.04, 50],
 ];
 
+/** Tailwind's pastels behind the About page's interest chips (AboutView.astro). */
+const CHIP_PASTELS = {
+  rose: 'oklch(96.9% 0.015 12.422)',
+  sky: 'oklch(97.7% 0.013 236.62)',
+  emerald: 'oklch(97.9% 0.021 166.113)',
+  violet: 'oklch(96.9% 0.016 293.756)',
+};
+
 /** AmbientGlow.astro `TINTS`, with each color's OKLCH lightness and chroma. */
 const GLOW_TINTS = [
   { name: 'lavender', light: '167, 139, 250', dark: '139, 92, 246', lightLc: [0.709, 0.159], darkLc: [0.606, 0.219] },
@@ -173,12 +181,24 @@ function contrast(a: string, b: string) {
 const WARM_GRAY = GRAY_L.map((l, i) => toHex([l, WARM_GRAY_CHROMA[i], WARM_GRAY_HUE]));
 const BROWN_TEXT = BROWN_TEXT_OKLCH.map(toHex);
 
+const paperOklch = (creaminess: number): Oklch => [0.985 - 0.042 * creaminess, 0.008 + 0.036 * creaminess, 80];
+
 /** Light-mode paper: `page` for the body, header, and footer, and `surface` for cards. */
 export function paperColors(creaminess: number) {
   return {
-    page: toHex([0.985 - 0.042 * creaminess, 0.008 + 0.036 * creaminess, 80]),
+    page: toHex(paperOklch(creaminess)),
     surface: toHex([0.996 - 0.012 * creaminess, 0.004 + 0.012 * creaminess, 85]),
   };
+}
+
+/**
+ * Light-mode gray-50 to gray-300 for cream paper: fills, hovers, and borders. Tailwind's grays
+ * step down from white, so on cream they'd be lighter than the page and read as stark white.
+ * These keep the same steps below the page that the originals sit below white.
+ */
+function paperGrays(creaminess: number) {
+  const [l, c, h] = paperOklch(creaminess);
+  return [0.015, 0.033, 0.072, 0.128].map((step, i) => toHex([l - step, c + 0.004 * (i + 1), h - 3 * i]));
 }
 
 export const presetById = (id: string) => ACCENT_PRESETS.find((preset) => preset.id === id) ?? ACCENT_PRESETS[0];
@@ -241,8 +261,9 @@ export function buildPalette(settings: PaletteSettings): Palette {
   const liveAccent = accent.every((color, i) => color === LAVENDER[i]);
   const warm = neutrals === 'warm';
   const baseGray = warm ? WARM_GRAY : TAILWIND_GRAY;
-  const gray = brownText ? [...baseGray.slice(0, 5), ...BROWN_TEXT] : baseGray;
   const paper = cream ? paperColors(creaminess) : null;
+  const paperFills = cream ? paperGrays(creaminess) : null;
+  const gray = [...(paperFills ?? baseGray.slice(0, 4)), baseGray[4], ...(brownText ? BROWN_TEXT : baseGray.slice(5))];
   const page = paper?.page ?? '#ffffff';
   const checks = [
     { label: 'Links', ratio: contrast(accent[7], page) },
@@ -269,8 +290,13 @@ export function buildPalette(settings: PaletteSettings): Palette {
     ...(warm ? [...baseGray.map((color, i) => `--color-gray-${STOPS[i]}: ${color};`), `--color-slate-900: ${baseGray[9]};`] : []),
   ];
   // Light mode only: dark mode uses the dark grays as backgrounds and white for text.
+  const lightGrays = [...(paperFills ? paperFills.map((color, i) => [i, color] as const) : []), ...(brownText ? BROWN_TEXT.map((color, i) => [i + 5, color] as const) : [])];
+  // On cream, the pastel chips blend into the paper so they don't sit lighter than the page.
+  const chipVars = paperFills ? Object.entries(CHIP_PASTELS).map(([name, color]) => `--color-${name}-50: color-mix(in oklab, ${color} 55%, ${paperFills[1]});`) : [];
   const lightVars = [
-    ...(brownText ? [...BROWN_TEXT.map((color, i) => `--color-gray-${STOPS[i + 5]}: ${color};`), `--color-slate-900: ${BROWN_TEXT[4]};`] : []),
+    ...lightGrays.map(([i, color]) => `--color-gray-${STOPS[i]}: ${color};`),
+    ...chipVars,
+    ...(brownText ? [`--color-slate-900: ${BROWN_TEXT[4]};`] : []),
     ...(paper ? [`--color-white: ${paper.surface};`, `--color-paper: ${paper.page};`] : []),
   ];
   // Theme variables live in `@layer theme`, so these unlayered rules win. Rules that replace
@@ -331,8 +357,15 @@ export function buildPalette(settings: PaletteSettings): Palette {
         ]
       : []),
     '}',
-    ...(brownText
-      ? ['', '/* Brown text in light mode. Dark mode keeps its usual grays. */', ':root:not(.dark) {', ...BROWN_TEXT.map((color, i) => `  --color-gray-${STOPS[i + 5]}: ${color};`), '}']
+    ...(lightGrays.length
+      ? [
+          '',
+          `/* Light mode: ${[paperFills && 'cream fills and borders for gray-50 to gray-300 and the About interest chips', brownText && 'brown text for gray-500 to gray-950'].filter(Boolean).join(', and ')}. Dark mode keeps its usual grays. */`,
+          ':root:not(.dark) {',
+          ...lightGrays.map(([i, color]) => `  --color-gray-${STOPS[i]}: ${color};`),
+          ...chipVars.map((line) => `  ${line}`),
+          '}',
+        ]
       : []),
     ...(liveAccent
       ? []
