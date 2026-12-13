@@ -99,6 +99,12 @@
 
 :where(.dark, .dark *) .paper-blend img {
   mix-blend-mode: normal;
+  background-color: #fff;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 0 0 1px var(--color-gray-700),
+    0 8px 20px rgb(0 0 0 / 0.2);
 }
 
 /* ==========================================================================

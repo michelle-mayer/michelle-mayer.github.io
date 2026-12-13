@@ -370,7 +370,8 @@ For a white-background product photo, opt into light-mode paper blending:
 The same wrapper works around `Image` or `Picture` in Astro templates. It uses
 `--color-paper` (or the standard white when no paper color is configured), with
 the palette preview publishing the same token. Blending slightly warms product
-colors without editing the source image; dark mode shows the original colors.
+colors without editing the source image; dark mode uses a padded, rounded white
+frame with the original colors.
 Use this selectively, not for ordinary photographs or already-transparent art.
 
 ### Graphics in posts
