@@ -8,8 +8,8 @@ import '@fontsource/fraunces/latin-500-italic.css';
 import '@fontsource/fraunces/latin-600.css';
 import nookDay from '../../images/bookshelf/nook-day.webp';
 import nookNight from '../../images/bookshelf/nook-night.webp';
-import { books, podcasts } from '../../data/bookshelf';
-import { bookCover, bookLink, linkLabel, podcastArtwork } from '../../utils/bookshelf';
+import { books, podcasts, type PostScript } from '../../data/bookshelf';
+import { bookCover, bookLink, linkLabel, listenLinks, podcastArtwork, type ShelfImage } from '../../utils/bookshelf';
 
 const page = (await getEntry('pages', 'bookshelf'))!.data;
 // The shop sign sets the heading's first word in italic: "*Michelle’s* Bookshelf".
@@ -41,12 +41,67 @@ const [day, night] = await Promise.all(
 const shelfBooks = await Promise.all(
   books.map(async (book, i) => {
     const href = bookLink(book);
-    return { ...book, href, label: href && linkLabel(href), image: await bookCover(book), tilt: TILTS[i % TILTS.length] };
+    return { ...book, id: `book-${i + 1}`, href, label: href && linkLabel(href), image: await bookCover(book), tilt: TILTS[i % TILTS.length] };
   })
 );
 const shelfPodcasts = await Promise.all(
-  podcasts.map(async (podcast) => ({ ...podcast, image: await podcastArtwork(podcast) }))
+  podcasts.map(async (podcast, i) => ({ ...podcast, id: `podcast-${i + 1}`, image: await podcastArtwork(podcast) }))
 );
+
+// Each top pick gets a "Top pick!" tag taped to the shelf under it, each with its own washi tape.
+const WASHI = ['#e8919f', '#8fbf9a', '#ecc562', '#8fb8e0', '#b9a3e3', '#f0a57a'];
+const tagStyles = new Map(
+  [...shelfBooks, ...shelfPodcasts]
+    .filter((pick) => pick.topPick)
+    .map((pick, i) => [pick.id, `--washi:${WASHI[i % WASHI.length]};--tag-tilt:${i % 2 ? 3 : -3}deg;--tape-tilt:${i % 2 ? 5 : -6}deg`])
+);
+
+// Every pick opens the same note: a book, or a show with its favorite episodes.
+interface Note {
+  id: string;
+  title: string;
+  by?: string;
+  review: string;
+  image?: ShelfImage;
+  episodes: { title: string; href?: string; app?: string }[];
+  /** Set when every episode links to the same app, so the heading can name it once. */
+  app?: string;
+  links: { label: string; href: string }[];
+  topPick?: boolean;
+  ps?: PostScript;
+}
+const notes: Note[] = [
+  ...shelfBooks.map((book) => ({
+    id: book.id,
+    title: book.title,
+    by: book.author,
+    review: book.review,
+    image: book.image,
+    episodes: [],
+    links: book.href && book.label ? [{ label: book.label, href: book.href }] : [],
+    topPick: book.topPick,
+    ps: book.ps,
+  })),
+  ...shelfPodcasts.map((podcast) => {
+    const episodes = (podcast.episodes ?? []).map((episode) => {
+      const [link] = listenLinks(episode);
+      return { title: episode.title, href: link?.href, app: link?.label };
+    });
+    const apps = new Set(episodes.map((episode) => episode.app));
+    return {
+      id: podcast.id,
+      title: podcast.title,
+      by: podcast.by,
+      review: podcast.review,
+      image: podcast.image,
+      episodes,
+      app: apps.size === 1 ? [...apps][0] : undefined,
+      links: listenLinks(podcast),
+      topPick: podcast.topPick,
+      ps: podcast.ps,
+    };
+  }),
+];
 
 // Covers shrink as a shelf fills up. Sizes are in cqw (1% of the scene's width), and each shelf
 // reserves room for its chalkboard sign.
@@ -87,7 +142,7 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
 
       <div class="shop-sill">
         <p class="shop-plaque">
-          <span class="hint-hover">Hover a cover to read my note</span>
+          <span class="hint-hover">Pick a cover to read my note</span>
           <span class="hint-touch">Tap a cover to read my note</span>
           <span class="hint-swipe">Swipe to browse · tap a cover</span>
         </p>
@@ -100,7 +155,18 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
               <h2 id="shelf-books" class="chalk-sign">Books</h2>
               <ul role="list" class="shelf-items">
                 {shelfBooks.map((book) => (
-                  <li class="shelf-item book" tabindex="0" style={`--tilt:${book.tilt}deg`}>
+                  <li class="shelf-item book" style={`--tilt:${book.tilt}deg`}>
+                    <button type="button" class="shelf-pick" aria-expanded="false" aria-controls={`note-${book.id}`} data-pick>
+                      <span class="sr-only">{book.title} by {book.author}{book.topPick && ', top pick'}</span>
+                      {book.topPick && (
+                        <span class="pick-tag" aria-hidden="true" style={tagStyles.get(book.id)}>
+                          <span class="pick-tag-card">
+                            <span class="pick-tag-line"><span class="pick-tag-star">★</span>{' '}Top</span>{' '}
+                            <span class="pick-tag-line">pick!</span>
+                          </span>
+                        </span>
+                      )}
+                    </button>
                     {book.image ? (
                       <img
                         class="book-cover"
@@ -114,16 +180,6 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
                       <span class="book-cover book-plain" aria-hidden="true">{book.title}</span>
                     )}
                     <span class="book-spine" aria-hidden="true"></span>
-                    <div class="shelf-card">
-                      <p class="card-title">{book.title}</p>
-                      <p class="card-by">{book.author}</p>
-                      <p class="card-review">{book.review}</p>
-                      {book.href && (
-                        <p class="card-links">
-                          <a class="card-link" href={book.href} target="_blank" rel="noopener noreferrer">{book.label}</a>
-                        </p>
-                      )}
-                    </div>
                   </li>
                 ))}
               </ul>
@@ -135,7 +191,18 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
               <h2 id="shelf-podcasts" class="chalk-sign">Podcasts</h2>
               <ul role="list" class="shelf-items">
                 {shelfPodcasts.map((podcast) => (
-                  <li class="shelf-item record" tabindex="0" style={podcast.image && `--art:url("${podcast.image.src}")`}>
+                  <li class="shelf-item record" style={podcast.image && `--art:url("${podcast.image.src}")`}>
+                    <button type="button" class="shelf-pick" aria-expanded="false" aria-controls={`note-${podcast.id}`} data-pick>
+                      <span class="sr-only">{podcast.title} podcast{podcast.topPick && ', top pick'}</span>
+                      {podcast.topPick && (
+                        <span class="pick-tag" aria-hidden="true" style={tagStyles.get(podcast.id)}>
+                          <span class="pick-tag-card">
+                            <span class="pick-tag-line"><span class="pick-tag-star">★</span>{' '}Top</span>{' '}
+                            <span class="pick-tag-line">pick!</span>
+                          </span>
+                        </span>
+                      )}
+                    </button>
                     <span class="record-vinyl" aria-hidden="true"></span>
                     <span class="record-sleeve" aria-hidden="true">
                       {podcast.image ? (
@@ -147,24 +214,9 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
                           decoding="async"
                         />
                       ) : (
-                        <span class="record-plain">{podcast.show}</span>
+                        <span class="record-plain">{podcast.title}</span>
                       )}
                     </span>
-                    <div class="shelf-card">
-                      <p class="card-title">{podcast.title}</p>
-                      <p class="card-by">{podcast.show}</p>
-                      <p class="card-review">{podcast.review}</p>
-                      {(podcast.spotifyUrl || podcast.appleUrl) && (
-                        <p class="card-links">
-                          {podcast.spotifyUrl && (
-                            <a class="card-link" href={podcast.spotifyUrl} target="_blank" rel="noopener noreferrer">Spotify</a>
-                          )}
-                          {podcast.appleUrl && (
-                            <a class="card-link" href={podcast.appleUrl} target="_blank" rel="noopener noreferrer">Apple Podcasts</a>
-                          )}
-                        </p>
-                      )}
-                    </div>
                   </li>
                 ))}
               </ul>
@@ -198,6 +250,100 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
         </button>
         <span class="window-sheen" data-window-sheen aria-hidden="true"></span>
       </div>
+
+      {notes.length > 0 && (
+        <aside class="shelf-note" aria-label="Michelle’s note" data-shelf-note hidden>
+          <div class="note-board">
+            <button type="button" class="note-close" data-note-close>
+              <span aria-hidden="true">×</span>
+              <span class="sr-only">Close note</span>
+            </button>
+            <div class="note-scroll" data-note-scroll>
+              {notes.map((note) => (
+                <article class="note" id={`note-${note.id}`} aria-labelledby={`note-title-${note.id}`} hidden>
+                  <p class="note-kicker">
+                    {note.topPick ? <><span aria-hidden="true">★ </span>Michelle’s top pick</> : 'Michelle’s pick'}
+                  </p>
+                  <div class="note-head">
+                    {note.image && (
+                      <img
+                        class="note-cover"
+                        src={note.image.src}
+                        width={note.image.width}
+                        height={note.image.height}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                    <div>
+                      <h2 class="note-title" id={`note-title-${note.id}`} tabindex="-1">{note.title}</h2>
+                      {note.by && <p class="note-by">{note.by}</p>}
+                    </div>
+                  </div>
+                  <p>{note.review}</p>
+                  {note.episodes.length > 0 && (
+                    <section class="note-episodes" aria-labelledby={`note-episodes-${note.id}`}>
+                      <h3 class="note-section" id={`note-episodes-${note.id}`}>
+                        {note.episodes.length === 1 ? 'Start with' : 'My favorite episodes'}
+                        {note.app && <span class="note-app">{` on ${note.app}`}</span>}
+                      </h3>
+                      <ul role="list">
+                        {note.episodes.map((episode) =>
+                          episode.href ? (
+                            <li>
+                              <a class="note-episode" href={episode.href} target="_blank" rel="noopener noreferrer">
+                                <span class="note-episode-title">{episode.title}</span>
+                                {!note.app && <span class="note-app">{` ${episode.app}`}</span>}
+                                <span class="note-arrow" aria-hidden="true">↗&#xFE0E;</span>
+                                <span class="sr-only">{note.app ? ` (${note.app}, opens in a new tab)` : ' (opens in a new tab)'}</span>
+                              </a>
+                            </li>
+                          ) : (
+                            <li class="note-episode">
+                              <span class="note-episode-title">{episode.title}</span>
+                            </li>
+                          )
+                        )}
+                      </ul>
+                    </section>
+                  )}
+                  {note.ps && (
+                    <p class="note-ps">
+                      <span class="note-ps-label">P.S.</span> {note.ps.text}
+                      {note.ps.links && note.ps.links.length > 0 && (
+                        <span class="note-ps-links">
+                          {note.ps.links.map((link, i) => (
+                            <>
+                              {i > 0 && <span aria-hidden="true"> · </span>}
+                              <a href={link.url} target="_blank" rel="noopener noreferrer">
+                                {link.label}
+                                <span class="note-arrow" aria-hidden="true">↗&#xFE0E;</span>
+                                <span class="sr-only">{' (opens in a new tab)'}</span>
+                              </a>
+                            </>
+                          ))}
+                        </span>
+                      )}
+                    </p>
+                  )}
+                  {note.links.length > 0 && (
+                    <p class="note-links">
+                      {note.links.map((link) => (
+                        <a class="note-link" href={link.href} target="_blank" rel="noopener noreferrer">
+                          {link.label}
+                          <span class="note-arrow" aria-hidden="true">↗&#xFE0E;</span>
+                          <span class="sr-only">{' (opens in a new tab)'}</span>
+                        </a>
+                      ))}
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        </aside>
+      )}
 
       <div class="facade facade-left" aria-hidden="true"><span class="sconce"><span class="sconce-glow"></span></span></div>
       <div class="facade facade-right" aria-hidden="true"><span class="sconce"><span class="sconce-glow"></span></span></div>
@@ -235,13 +381,103 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
       sheen.style.setProperty('--sheen-x', `${20 + (60 * (event.clientX - box.left)) / box.width}%`);
     });
   }
+
+  // Picking a cover pins its note beside the window (below it on phones). The note isn't modal: the
+  // shelf stays usable, and the window makes room so the note never covers a cover.
+  for (const note of document.querySelectorAll<HTMLElement>('[data-shelf-note]')) {
+    const storefront = note.closest<HTMLElement>('.storefront');
+    const glass = storefront?.querySelector<HTMLElement>('[data-shop-window]');
+    if (!storefront || !glass) continue;
+    const picks = [...storefront.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    const scroller = note.querySelector<HTMLElement>('[data-note-scroll]');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let current: HTMLButtonElement | undefined;
+    let hideTimer = 0;
+
+    // Marks one cover as picked and shows its note; with no cover, clears them all.
+    const select = (picked?: HTMLButtonElement) => {
+      for (const pick of picks) {
+        const isPicked = pick === picked;
+        pick.setAttribute('aria-expanded', String(isPicked));
+        pick.closest('.shelf-item')?.classList.toggle('is-picked', isPicked);
+        const article = document.getElementById(pick.getAttribute('aria-controls') ?? '');
+        if (article) article.hidden = !isPicked;
+      }
+    };
+
+    const open = (pick: HTMLButtonElement) => {
+      window.clearTimeout(hideTimer);
+      const swapping = Boolean(current) && note.dataset.state === 'open';
+      select(pick);
+      current = pick;
+      note.hidden = false;
+      note.dataset.state = 'open';
+      storefront.classList.add('has-note');
+      note.classList.remove('is-entering', 'is-swapping');
+      void note.offsetWidth; // restart the animation
+      note.classList.add(swapping ? 'is-swapping' : 'is-entering');
+      if (scroller) scroller.scrollTop = 0;
+      document.getElementById(pick.getAttribute('aria-controls') ?? '')?.querySelector<HTMLElement>('.note-title')?.focus({ preventScroll: true });
+
+      // On phones the window scrolls; once it has shrunk, bring the picked cover and its tag into view.
+      if (getComputedStyle(glass).overflowX === 'hidden') return;
+      window.setTimeout(() => {
+        const box = glass.getBoundingClientRect();
+        const item = pick.getBoundingClientRect();
+        const bottom = Math.max(item.bottom, pick.querySelector('.pick-tag-card')?.getBoundingClientRect().bottom ?? 0);
+        const left = glass.scrollLeft + item.left + item.width / 2 - (box.left + box.width / 2);
+        const top = glass.scrollTop + (item.top + bottom) / 2 - (box.top + box.height / 2);
+        glass.scrollTo({ left, top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      }, reduceMotion.matches ? 0 : 520);
+    };
+
+    const close = () => {
+      if (!current) return;
+      const pick = current;
+      current = undefined;
+      pick.setAttribute('aria-expanded', 'false');
+      pick.closest('.shelf-item')?.classList.remove('is-picked');
+      note.dataset.state = 'closing';
+      pick.focus({ preventScroll: true });
+      // The hanging sign expects the top of the painting, so scroll back up as the window regrows.
+      if (getComputedStyle(glass).overflowX !== 'hidden') glass.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      hideTimer = window.setTimeout(() => {
+        storefront.classList.remove('has-note');
+        note.hidden = true;
+        select();
+        delete note.dataset.state;
+      }, reduceMotion.matches ? 0 : 180);
+    };
+
+    for (const pick of picks) pick.addEventListener('click', () => (pick === current ? close() : open(pick)));
+    note.querySelector('[data-note-close]')?.addEventListener('click', close);
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !current) return;
+      const active = document.activeElement;
+      if (note.contains(active) || picks.includes(active as HTMLButtonElement) || active === document.body) close();
+    });
+  }
 </script>
 
 <style>
+  /* Registered so the window can glide aside when a note opens. */
+  @property --note-w {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+
+  @property --note-h {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+
   /* The page is a little bookshop: the painting fills a shop window under a striped awning, with
      the title on a sign hanging from it. The painting is scaled so the `WINDOW` rows fill the glass,
      but never so far that less than `minWidth` of it shows; --px is one painting pixel at that
-     scale. Width left over becomes shopfront on either side. */
+     scale. Width left over becomes shopfront on either side. An open note takes --note-w from the
+     window's width (or, on phones, --note-h from its height), so it never covers the shelves. */
   .storefront-wrap {
     container-type: inline-size;
   }
@@ -263,9 +499,11 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     --sill: 34px;
     --frame: 14px;
     --glass-h: calc(100cqh - var(--awning) - var(--sill));
-    --px: min(var(--glass-h) / (var(--win-bottom) - var(--win-top)), (100cqw - 2 * var(--frame)) / var(--win-min-w));
+    --note-room: clamp(320px, 27vw, 400px);
+    --note-h-room: 0px;
+    --px: min(var(--glass-h) / (var(--win-bottom) - var(--win-top)), (100cqw - 2 * var(--frame) - var(--note-w)) / var(--win-min-w));
     --sw: calc(var(--px) * 1536);
-    --glass-w: min(var(--sw), 100cqw - 2 * var(--frame));
+    --glass-w: min(var(--sw), 100cqw - 2 * var(--frame) - var(--note-w));
     container: storefront / size;
     position: relative;
     /* Fills the screen below the site header (h-16 and its border), or shrinks so a narrow window
@@ -276,20 +514,27 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
       linear-gradient(180deg, rgb(20 10 5 / 0.18), transparent 22%),
       repeating-linear-gradient(90deg, transparent 0 23px, rgb(255 255 255 / 0.05) 23px 24px),
       var(--facade);
+    transition:
+      --note-w 0.5s cubic-bezier(0.22, 0.8, 0.3, 1),
+      --note-h 0.5s cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+
+  .storefront.has-note {
+    --note-w: var(--note-room);
+    --note-h: var(--note-h-room);
   }
 
   :global(.dark) .storefront {
     --dim: 50%;
   }
 
+  /* Keep the window and scene out of stacking contexts so a lifted cover can clear the sign. */
   .shop-window {
     position: absolute;
-    z-index: 1;
     top: var(--awning);
-    left: 50%;
+    left: calc(50% - var(--note-w) / 2 - var(--glass-w) / 2);
     width: var(--glass-w);
     height: var(--glass-h);
-    translate: -50% 0;
     overflow: hidden;
     background: #8a5a32;
   }
@@ -297,10 +542,9 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
   .bookshelf-scene {
     position: absolute;
     top: calc(var(--px) * var(--win-top) * -1);
-    left: 50%;
+    left: calc(50% - var(--sw) / 2);
     width: var(--sw);
     aspect-ratio: 3 / 2;
-    translate: -50% 0;
     container-type: inline-size;
     background: var(--day) center / cover no-repeat;
   }
@@ -343,7 +587,7 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
 
   .shelf:hover,
   .shelf:focus-within {
-    z-index: 3;
+    z-index: 5;
   }
 
   .chalk-sign {
@@ -397,8 +641,24 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     background: radial-gradient(closest-side, rgb(35 18 6 / 0.5), transparent);
   }
 
-  .shelf-item:focus-visible > .book-cover,
-  .shelf-item:focus-visible > .record-sleeve {
+  /* Each cover is a button laid over it, so picking anywhere on the cover opens its note. */
+  .shelf-pick {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 0.35cqw;
+    background: none;
+    cursor: pointer;
+  }
+
+  .record > .shelf-pick {
+    right: calc(var(--size) * -0.3);
+  }
+
+  .shelf-pick:focus-visible {
     outline: 3px solid var(--color-accent-400);
     outline-offset: 3px;
   }
@@ -443,7 +703,9 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
   .book:hover > .book-cover,
   .book:hover > .book-spine,
   .book:focus-within > .book-cover,
-  .book:focus-within > .book-spine {
+  .book:focus-within > .book-spine,
+  .book.is-picked > .book-cover,
+  .book.is-picked > .book-spine {
     transform: translateY(-0.8cqw) rotate(var(--tilt)) scale(1.04);
   }
 
@@ -532,114 +794,374 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     animation: spin 2.4s linear infinite;
   }
 
-  /* Review card: below the books, above the records, so it stays inside the scene. */
-  .shelf-card {
+  /* The picked record stays out of its sleeve and plays while its note is open. */
+  .record.is-picked > .record-vinyl {
+    translate: calc(var(--size) * 0.4) 0;
+    animation: spin 4s linear infinite;
+  }
+
+  /* A top pick has a handwritten tag taped to the shelf's edge below it. The tag lives in the
+     cover's button, so it opens the note too. It's as wide as the room before the next cover, and
+     its card wraps to two lines, then shrinks, when "Top pick!" won't fit on one. */
+  .pick-tag {
+    container: pick-tag / inline-size;
     position: absolute;
-    z-index: 5;
+    top: calc(100% + max(6px, 0.7cqw));
     left: 50%;
-    width: 15rem;
-    padding: 0.75rem 0.9rem;
-    border: 1px solid #ecd9c2;
-    border-radius: 0.75rem;
-    background: #fffaf2;
-    box-shadow: 0 14px 30px rgb(60 30 10 / 0.3);
-    color: #3b2a1e;
-    text-align: left;
-    opacity: 0;
-    pointer-events: none;
-    translate: -50% 0.4rem;
-    transition: opacity 0.2s, translate 0.2s;
+    display: flex;
+    justify-content: center;
+    width: calc(100% + 0.4cqw);
+    translate: -50% 0;
+    font: 700 max(13px, 1.55cqw) / 1 Caveat, 'Segoe Print', 'Bradley Hand', cursive;
   }
 
-  .shelf-books .shelf-card {
-    top: calc(100% + 1.2cqw);
+  /* The record's button also covers the record peeking out; center the tag under the sleeve. */
+  .record .pick-tag {
+    left: calc(100% / 2.6);
   }
 
-  .shelf-podcasts .shelf-card {
-    bottom: calc(100% + 1.2cqw);
-    translate: -50% -0.4rem;
+  .pick-tag-card {
+    position: relative;
+    padding: 0.36em 0.5em 0.28em;
+    border-radius: 0.14em;
+    background: linear-gradient(180deg, #fffaf0, #f4e7cf);
+    box-shadow: 0 0.24em 0.4em -0.1em rgb(35 18 6 / 0.6);
+    color: #8c2f43;
+    line-height: 0.95;
+    text-align: center;
+    white-space: nowrap;
+    rotate: var(--tag-tilt);
+    transform-origin: 50% 0;
   }
 
-  /* Bridges the gap so the card stays open while the pointer moves onto it. */
-  .shelf-card::before {
+  /* Striped washi tape with torn ends, stuck half on the shelf and half on the tag. */
+  .pick-tag-card::before {
     content: '';
     position: absolute;
-    left: 0;
-    right: 0;
-    height: calc(1.2cqw + 2px);
-  }
-
-  .shelf-books .shelf-card::before {
-    bottom: 100%;
-  }
-
-  .shelf-podcasts .shelf-card::before {
-    top: 100%;
-  }
-
-  .shelf-item:hover > .shelf-card,
-  .shelf-item:focus-within > .shelf-card {
-    opacity: 1;
-    pointer-events: auto;
+    top: -0.5em;
+    left: 50%;
+    width: min(2.8em, 85%);
+    height: 0.9em;
     translate: -50% 0;
+    rotate: var(--tape-tilt);
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--washi) 0 0.22em,
+      color-mix(in oklab, var(--washi) 30%, #fff8ec) 0.22em 0.44em
+    );
+    opacity: 0.9;
+    clip-path: polygon(0 0, 100% 0, 96% 20%, 100% 40%, 96% 60%, 100% 80%, 96% 100%, 0 100%, 4% 80%, 0 60%, 4% 40%, 0 20%);
   }
 
-  :global(.dark) .shelf-card {
-    border-color: #4f3d2e;
-    background: #2a2019;
-    color: #f3e9dc;
+  .pick-tag-star {
+    color: #b9821a;
+    font: 700 0.75em / 1 ui-sans-serif, system-ui, sans-serif;
   }
 
-  .card-title {
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.3;
+  /* Widths are in the tag's font size: "★ Top pick!" is 3.76em, "★ Top" 1.98em. */
+  @container pick-tag (width < 5em) {
+    .pick-tag-line {
+      display: block;
+    }
   }
 
-  .card-by {
-    margin-top: 0.125rem;
-    font-size: 0.75rem;
-    color: #80695a;
+  @container pick-tag (width < 3.1em) {
+    .pick-tag-card {
+      padding-inline: 0.35em;
+      font-size: max(10px, min(1em, 35cqw));
+    }
   }
 
-  :global(.dark) .card-by {
-    color: #c8b5a1;
+  .shelf-item:hover .pick-tag-card {
+    animation: tag-flutter 1.2s ease-out;
   }
 
-  .card-review {
-    margin-top: 0.5rem;
-    font-size: 0.8125rem;
-    line-height: 1.45;
+  :global(.dark) .pick-tag-card {
+    filter: brightness(0.84) sepia(0.15);
   }
 
-  .card-links {
+  /* The picked cover's note: a chalkboard on the shopfront beside the window (below it on phones),
+     sized to what it says. It isn't modal, and the window makes room for it. */
+  .shelf-note {
+    position: absolute;
+    z-index: 4;
+    top: calc(var(--awning) + 26px);
+    right: 0;
+    bottom: calc(var(--sill) + 18px);
+    display: flex;
+    flex-direction: column;
+    width: var(--note-room);
+    padding: 0 20px 0 16px;
+    pointer-events: none;
+  }
+
+  .shelf-note[hidden] {
+    display: none;
+  }
+
+  /* A warm lamp glow on the shopfront at night. */
+  :global(.dark) .shelf-note::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -70px;
+    left: -10%;
+    right: -10%;
+    height: 460px;
+    background: radial-gradient(closest-side, rgb(255 200 125 / 0.2), transparent);
+    pointer-events: none;
+  }
+
+  .note-board {
+    --chalk: #eef1ec;
+    --chalk-yellow: #f3d98b;
+    --chalk-pink: #f2b5a7;
+    --chalk-muted: #c3cec6;
+    --chalk-rule: rgb(238 241 236 / 0.3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: calc(100% - 20px);
+    margin-bottom: 20px;
+    border: 11px solid #8a5a32;
+    border-image: linear-gradient(135deg, #a8743f, #74482a 35%, #946236 65%, #5e3a1d) 11;
+    background:
+      radial-gradient(ellipse at 20% 12%, rgb(255 255 255 / 0.08), transparent 50%),
+      radial-gradient(ellipse at 85% 88%, rgb(255 255 255 / 0.06), transparent 45%),
+      linear-gradient(165deg, #35423b, #29332e);
+    box-shadow: inset 0 0 22px rgb(0 0 0 / 0.45), 0 18px 30px -12px rgb(15 6 2 / 0.75);
+    color: var(--chalk);
+    font-size: 15px;
+    line-height: 1.55;
+    pointer-events: auto;
+  }
+
+  /* The chalk tray, with a stick of white chalk and a stick of pink. */
+  .note-board::after {
+    content: '';
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: -22px;
+    height: 9px;
+    border-radius: 2px;
+    background:
+      linear-gradient(90deg, transparent 16%, #f3efe6 16% 23%, transparent 23% 68%, #f2b5a7 68% 73%, transparent 73%) 0 0 / 100% 4px no-repeat,
+      linear-gradient(#946236, #6e4524);
+    box-shadow: 0 4px 6px -2px rgb(0 0 0 / 0.45);
+  }
+
+  .note-scroll {
+    min-height: 0;
+    padding: 22px 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: rgb(238 241 236 / 0.35) transparent;
+    scrollbar-width: thin;
+  }
+
+  .note-close {
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding-bottom: 2px;
+    border: 2px solid rgb(238 241 236 / 0.45);
+    border-radius: 50%;
+    color: var(--chalk);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .note-close:hover {
+    background: rgb(238 241 236 / 0.1);
+  }
+
+  .note-board a:focus-visible,
+  .note-close:focus-visible {
+    outline: 3px solid var(--chalk-yellow);
+    outline-offset: 2px;
+  }
+
+  .note-kicker,
+  .note-title,
+  .note-section,
+  .note-ps-label {
+    font-family: Caveat, 'Segoe Print', 'Bradley Hand', cursive;
+    font-weight: 700;
+  }
+
+  .note-kicker {
+    margin-bottom: 10px;
+    color: var(--chalk-yellow);
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .note-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .note-cover {
+    flex: none;
+    width: 78px;
+    height: auto;
+    padding: 4px;
+    border: 2px dashed rgb(238 241 236 / 0.6);
+    border-radius: 4px;
+  }
+
+  .note-title {
+    color: #f6f3ec;
+    font-size: 38px;
+    line-height: 1;
+    text-shadow: 0 0 1px rgb(246 243 236 / 0.55), 0 0 6px rgb(246 243 236 / 0.12);
+  }
+
+  .note-title:focus {
+    outline: none;
+  }
+
+  .note-title:focus-visible {
+    border-radius: 2px;
+    outline: 2px dashed currentColor;
+    outline-offset: 4px;
+  }
+
+  .note-by {
+    margin-top: 4px;
+    color: var(--chalk-muted);
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .note-episodes {
+    margin-top: 16px;
+  }
+
+  .note-section {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 0.65rem;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin-bottom: 4px;
+    padding-bottom: 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='7' viewBox='0 0 150 7'%3E%3Cpath d='M1 4 Q 10 1 19 4 T 37 4 T 55 4 T 73 4 T 91 4 T 109 4 T 127 4 T 145 4' fill='none' stroke='%23f2b5a7' stroke-width='2' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E")
+      left bottom / 150px 7px no-repeat;
+    color: var(--chalk-pink);
+    font-size: 27px;
+    line-height: 1.1;
   }
 
-  .card-link {
-    padding: 0.2rem 0.65rem;
-    border-radius: 999px;
-    background: var(--color-accent-100);
-    color: var(--color-accent-800);
-    font-size: 0.75rem;
+  .note-app {
+    flex: none;
+    color: var(--chalk-muted);
+    font: 500 12px / 1.3 ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* Menu-board rows, with dotted leaders lined up with the last line of a wrapped title. */
+  .note-episode {
+    display: flex;
+    align-items: last baseline;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  a.note-episode::after {
+    content: '';
+    order: 2;
+    flex: 1 1 16px;
+    min-width: 16px;
+    margin-bottom: 0.3em;
+    border-bottom: 2px dotted var(--chalk-rule);
+  }
+
+  .note-episode .note-app,
+  .note-episode .note-arrow {
+    order: 3;
+  }
+
+  .note-arrow {
+    color: var(--chalk-yellow);
+  }
+
+  a.note-episode:hover .note-episode-title {
+    color: var(--chalk-yellow);
+  }
+
+  .note-ps {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 2px dashed var(--chalk-rule);
+    color: #dfe6e0;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .note-ps-label {
+    margin-right: 2px;
+    color: var(--chalk-yellow);
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .note-ps a {
+    color: var(--chalk-yellow);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .note-ps-links {
+    display: block;
+    margin-top: 6px;
+  }
+
+  .note-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .note-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 16px;
+    border: 2px solid rgb(238 241 236 / 0.85);
+    border-radius: 6px;
+    font-size: 13px;
     font-weight: 600;
     transition: background-color 0.15s;
   }
 
-  .card-link:hover {
-    background: var(--color-accent-200);
+  .note-link:hover {
+    background: rgb(238 241 236 / 0.12);
   }
 
-  :global(.dark) .card-link {
-    background: rgb(156 137 230 / 0.18);
-    color: var(--color-accent-200);
+  .shelf-note.is-entering .note-board {
+    animation: note-enter 0.5s cubic-bezier(0.2, 0.8, 0.25, 1) both;
   }
 
-  :global(.dark) .card-link:hover {
-    background: rgb(156 137 230 / 0.3);
+  .shelf-note.is-swapping .note {
+    animation: note-swap 0.28s ease-out both;
+  }
+
+  .shelf-note[data-state='closing'] .note-board {
+    animation: note-leave 0.18s ease-in both;
   }
 
   /* Cats are painted into the scene; these hotspots add their names and a little snoring. */
@@ -708,7 +1230,7 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
   .facade {
     position: absolute;
     top: var(--awning);
-    width: max(0px, (100cqw - var(--glass-w)) / 2 - var(--frame));
+    width: max(0px, (100cqw - var(--note-w) - var(--glass-w)) / 2 - var(--frame));
     height: var(--glass-h);
     container-type: inline-size;
   }
@@ -718,7 +1240,7 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
   }
 
   .facade-right {
-    right: 0;
+    right: var(--note-w);
   }
 
   .sconce {
@@ -781,7 +1303,7 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     position: absolute;
     z-index: 3;
     top: 0;
-    left: 50%;
+    left: calc(50% - var(--note-w) / 2);
     width: calc(var(--glass-w) + 2 * var(--frame));
     height: calc(var(--awning) + var(--glass-h));
     translate: -50% 0;
@@ -825,6 +1347,7 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     display: grid;
     place-items: center;
     height: var(--sill);
+    padding-right: var(--note-w);
     background: linear-gradient(var(--sill-top), var(--sill-bottom));
     box-shadow: 0 -6px 14px rgb(20 10 5 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.18);
   }
@@ -863,7 +1386,7 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     position: absolute;
     z-index: 4;
     top: 0;
-    left: 50%;
+    left: calc(50% - var(--note-w) / 2);
     height: calc(var(--awning) + (var(--sign-y) - var(--win-top)) * var(--px));
     font-size: calc(var(--sw) / 100);
     translate: -50% 0;
@@ -1065,16 +1588,20 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     }
   }
 
-  /* Phones, and tablets held upright, keep the painting's full height and pan it sideways. */
+  /* Phones, and tablets held upright, keep the painting's full height and pan it sideways. A note
+     opens below the window, which shrinks to make room; while it's open the window scrolls both
+     ways. A wide, short window still fills its width, cropping the painting's floor. */
   @media (max-width: 767px), (orientation: portrait) and (pointer: coarse) {
     .storefront {
       --frame: 6px;
       --sill: 30px;
+      --note-room: 0px;
+      --note-h-room: min(52svh, 440px);
       height: max(30rem, 100svh - 65px);
     }
 
     .shop-window {
-      inset: var(--awning) var(--frame) var(--sill);
+      inset: var(--awning) var(--frame) calc(var(--sill) + var(--note-h));
       width: auto;
       height: auto;
       translate: none;
@@ -1084,17 +1611,22 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
       scrollbar-color: rgb(255 240 220 / 0.5) transparent;
     }
 
+    .storefront.has-note .shop-window {
+      overflow: auto;
+    }
+
     .bookshelf-scene {
       position: relative;
       top: 0;
       left: 0;
       width: auto;
       height: 100%;
+      min-height: calc((100cqw - 2 * var(--frame)) / 1.5);
       translate: none;
     }
 
     .window-frame {
-      inset: 0 0 var(--sill);
+      inset: 0 0 calc(var(--sill) + var(--note-h));
       width: auto;
       height: auto;
       translate: none;
@@ -1107,8 +1639,8 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     }
 
     .shop-sign {
-      height: calc(var(--awning) + (100cqh - var(--awning) - var(--sill)) * var(--sign-y-phone) / 1024);
-      font-size: min(100cqw / 44, (100cqh - var(--awning) - var(--sill)) * 0.015);
+      height: calc(var(--awning) + (100cqh - var(--awning) - var(--sill) - var(--note-h)) * var(--sign-y-phone) / 1024);
+      font-size: min(100cqw / 44, (100cqh - var(--awning) - var(--sill) - var(--note-h)) * 0.015);
     }
 
     .shop-sign-board {
@@ -1124,6 +1656,23 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     .shop-sign-sub::before,
     .shop-sign-sub::after {
       display: none;
+    }
+
+    .shelf-note {
+      top: auto;
+      left: 0;
+      width: auto;
+      height: var(--note-h-room);
+      bottom: var(--sill);
+      padding: 16px 12px 12px;
+    }
+
+    .shelf-note.is-entering .note-board {
+      animation-name: note-rise;
+    }
+
+    .shelf-note[data-state='closing'] .note-board {
+      animation-name: note-drop;
     }
   }
 
@@ -1191,6 +1740,53 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     }
   }
 
+  @keyframes tag-flutter {
+    25% {
+      rotate: calc(var(--tag-tilt) + 2.5deg);
+    }
+    55% {
+      rotate: calc(var(--tag-tilt) - 1.5deg);
+    }
+    80% {
+      rotate: calc(var(--tag-tilt) + 0.6deg);
+    }
+  }
+
+  @keyframes note-enter {
+    from {
+      opacity: 0;
+      transform: translateX(48px) rotate(2.5deg);
+    }
+  }
+
+  @keyframes note-rise {
+    from {
+      opacity: 0;
+      transform: translateY(56px);
+    }
+  }
+
+  @keyframes note-swap {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @keyframes note-leave {
+    to {
+      opacity: 0;
+      transform: translateX(32px);
+    }
+  }
+
+  @keyframes note-drop {
+    to {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+  }
+
   @keyframes snooze {
     0% {
       opacity: 0;
@@ -1207,7 +1803,22 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
 
   @media (prefers-reduced-motion: reduce) {
     .record:hover > .record-vinyl,
-    .record:focus-within > .record-vinyl {
+    .record:focus-within > .record-vinyl,
+    .record.is-picked > .record-vinyl {
+      animation: none;
+    }
+
+    .storefront {
+      transition: none;
+    }
+
+    .shelf-item:hover .pick-tag-card {
+      animation: none;
+    }
+
+    .shelf-note.is-entering .note-board,
+    .shelf-note.is-swapping .note,
+    .shelf-note[data-state='closing'] .note-board {
       animation: none;
     }
 

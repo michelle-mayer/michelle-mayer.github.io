@@ -132,8 +132,11 @@ the current role. An empty `experiences` array hides the timeline.
 The [/bookshelf/](./src/pages/bookshelf.astro) page is a little bookshop: the
 painted bookcase, with Chester and Milo napping on the shelves, fills a shop
 window under a striped awning, and the page title hangs from the awning on a
-sign. Visitors hover over or tap a book or record to read your review. Add picks,
-in shelf order, to [bookshelf.ts](./src/data/bookshelf.ts):
+sign. Visitors click or tap a book or record to pin its note, a chalkboard, to
+the shopfront beside the window (below it on phones). The window slides over to
+make room, so the note never covers the shelves; it isn't modal, and Escape or
+its close button returns to the cover. Add picks, in shelf order, to
+[bookshelf.ts](./src/data/bookshelf.ts):
 
 ```ts
 // in `books`
@@ -144,18 +147,28 @@ in shelf order, to [bookshelf.ts](./src/data/bookshelf.ts):
   review: 'One line on why you recommend it.',
 },
 
-// in `podcasts`: link an episode, or a whole show
+// in `podcasts`: a show, with one or more favorite episodes
 {
-  title: 'Episode title',
-  show: 'Podcast name',
-  spotifyUrl: 'https://open.spotify.com/episode/…', // and/or appleUrl
+  title: 'Podcast name',
+  by: 'Host · Network', // optional
   review: 'One line on why you recommend it.',
+  episodes: [
+    { title: 'Episode title', spotifyUrl: 'https://open.spotify.com/episode/…' }, // or appleUrl
+  ],
 },
 ```
 
+A show's note lists one episode under "Start with", and more under "My favorite
+episodes". To add buttons for the whole show, set the show's own `spotifyUrl` or
+`appleUrl`. Any pick can end with a P.S.: `ps: { text: '…', links: [{ label:
+'Part 1', url: '…' }] }`. Set `topPick: true` on your favorites: each gets a
+handwritten "Top pick!" tag taped to the shelf under it, in the next of six
+washi tape colors, and its note says "Michelle's top pick". When covers are
+close together, a tag wraps to two lines so it doesn't overlap its neighbor.
+
 Book covers come from [Open Library](https://openlibrary.org/) by ISBN.
-Podcast artwork comes from the Spotify link, or the Apple Podcasts link if
-there's no Spotify link. Both are downloaded and optimized when the site builds.
+Podcast artwork comes from the show's link, or else its first episode's: Spotify
+first, then Apple Podcasts. Both are downloaded and optimized when the site builds.
 If a cover is missing or wrong, set `cover` (books) or `artwork` (podcasts) to an
 image URL or an image imported from `src/images/`, and set a book's `url` to
 link somewhere other than Amazon. If a lookup fails, the build still succeeds

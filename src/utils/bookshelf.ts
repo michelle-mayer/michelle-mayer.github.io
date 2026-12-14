@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import { getImage, inferRemoteSize } from 'astro:assets';
-import type { Book, Podcast } from '../data/bookshelf';
+import type { Book, Episode, Podcast } from '../data/bookshelf';
 
 /**
  * Build-time cover art for `/bookshelf/`. Every lookup soft-fails: a slow or missing cover logs
@@ -73,6 +73,14 @@ export function linkLabel(url: string): string {
   return 'Details';
 }
 
+/** Where to listen to a show or an episode, Spotify first. */
+export function listenLinks({ spotifyUrl, appleUrl }: Pick<Episode, 'spotifyUrl' | 'appleUrl'>): { label: string; href: string }[] {
+  const links = [];
+  if (spotifyUrl) links.push({ label: 'Spotify', href: spotifyUrl });
+  if (appleUrl) links.push({ label: 'Apple Podcasts', href: appleUrl });
+  return links;
+}
+
 async function spotifyArtwork(url: string): Promise<string | undefined> {
   const data = await fetchJson(`https://open.spotify.com/oembed?url=${encodeURIComponent(url)}`);
   return data.thumbnail_url ?? undefined;
@@ -107,13 +115,15 @@ export function bookCover(book: Book): Promise<ShelfImage | undefined> {
 }
 
 export function podcastArtwork(podcast: Podcast): Promise<ShelfImage | undefined> {
-  const key = typeof podcast.artwork === 'object' ? podcast.artwork.src : podcast.artwork ?? podcast.spotifyUrl ?? podcast.appleUrl;
+  // Artwork comes from the show's own link, or else its first episode with one.
+  const source = [podcast, ...(podcast.episodes ?? [])].find((item) => item.spotifyUrl || item.appleUrl);
+  const key = typeof podcast.artwork === 'object' ? podcast.artwork.src : podcast.artwork ?? source?.spotifyUrl ?? source?.appleUrl;
   if (!key) return Promise.resolve(undefined);
   return once(`artwork:${key}`, async () => {
     const src =
       podcast.artwork ??
-      (podcast.spotifyUrl ? await softly(`Spotify artwork for "${podcast.title}"`, () => spotifyArtwork(podcast.spotifyUrl!)) : undefined) ??
-      (podcast.appleUrl ? await softly(`Apple artwork for "${podcast.title}"`, () => appleArtwork(podcast.appleUrl!)) : undefined);
+      (source?.spotifyUrl ? await softly(`Spotify artwork for "${podcast.title}"`, () => spotifyArtwork(source.spotifyUrl!)) : undefined) ??
+      (source?.appleUrl ? await softly(`Apple artwork for "${podcast.title}"`, () => appleArtwork(source.appleUrl!)) : undefined);
     return src ? softly(`the artwork for "${podcast.title}"`, () => optimize(src, 320)) : undefined;
   });
 }
