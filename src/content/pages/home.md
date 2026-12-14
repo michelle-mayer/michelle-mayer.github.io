@@ -1,13 +1,13 @@
 ---
-pageTitle: "Michelle Mayer"
+pageTitle: "The Scratching Post by Michelle Mayer"
 description: "Writing on technology, AI safety, and life beyond the keyboard. Based on The Navigator theme by Ed Stuurman."
 intro:
-  heading: "Michelle Mayer"
+  heading: "Hi, I'm Michelle"
   taglines:
     - "Software engineer"
     - "Ethical tech advocate"
     - "Cat lady"
-  lead: "Explore my writing on tech, AI safety, and life beyond the keyboard."
+  lead: "A mishmash of tech, AI safety, cats & life beyond the keyboard."
   ctaLabel: "About me"
   ctaHref: "/about/"
 blogSection:

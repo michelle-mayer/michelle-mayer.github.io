@@ -1,4 +1,4 @@
-# Michelle Mayer
+# The Scratching Post
 
 An independent personal-site starter for
 [michelle-mayer.github.io](https://michelle-mayer.github.io), built with Astro
@@ -82,6 +82,7 @@ A few colors live outside the Tailwind scales. Update them with a new palette:
   palette blocks in [global.css](./src/styles/global.css)
 - Social preview images: the `terracotta` and `lavender` themes in [generateOgImage.ts](./src/utils/generateOgImage.ts)
 - Sitemap styles: [sitemap-style.xsl.ts](./src/pages/sitemap-style.xsl.ts)
+- Favicon and feed logo: [favicon.svg](./public/favicon.svg) and [logo.svg](./public/logo.svg)
 
 To try a palette before editing these, run the dev server and open **Palette
 preview** in the Astro dev toolbar. It starts on the site's palette and retints
@@ -196,12 +197,12 @@ The homepage card reads its text from `intro` in
 
 ```yaml
 intro:
-  heading: "Michelle Mayer"
+  heading: "Hi, I'm Michelle"
   taglines:
     - "Software engineer"
     - "Creative soul"
     - "Cat lady"
-  lead: "Explore my writing on tech, AI safety, and life beyond the keyboard."
+  lead: "A mishmash of tech, AI safety, cats & life beyond the keyboard."
   ctaLabel: "About me"
   ctaHref: "/about/"
 ```

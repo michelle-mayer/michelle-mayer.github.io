@@ -70,7 +70,7 @@ export const siteConfig: SiteIdentityConfig = {
   site: {
     url: 'https://michelle-mayer.github.io',
     domain: 'michelle-mayer.github.io',
-    title: 'Michelle Mayer',
+    title: 'The Scratching Post',
     description:
       'Writing on technology, AI safety, and life beyond the keyboard. Based on The Navigator theme by Ed Stuurman.',
     locale: 'en_US',

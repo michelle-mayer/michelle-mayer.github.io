@@ -12,11 +12,11 @@ const navLinks = getNavLinks(Astro.url.pathname);
     <div class="flex min-w-0 items-center gap-8">
       <a
         href="/"
-        title={`${themeConfig.site.title} - Home`}
-        aria-label={`${themeConfig.site.title} Homepage`}
+        title={`${themeConfig.logo.text} - Home`}
+        aria-label={`${themeConfig.logo.text} homepage`}
         class="group relative z-10 flex h-16 min-w-0 items-center overflow-visible"
       >
-        <Logo class="h-16 w-auto max-w-full overflow-visible transition-opacity group-hover:opacity-80" />
+        <Logo class="max-w-full transition-opacity group-hover:opacity-80" />
       </a>
 
       <ul class="hidden md:flex md:h-16 md:items-stretch md:gap-5 lg:gap-7">

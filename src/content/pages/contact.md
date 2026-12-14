@@ -1,5 +1,5 @@
 ---
-pageTitle: "Michelle Mayer - Contact"
+pageTitle: "The Scratching Post - Contact"
 description: "Public contact links."
 eyebrow: "Contact"
 heading: "Let's connect"

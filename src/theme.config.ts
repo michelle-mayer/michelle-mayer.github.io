@@ -71,18 +71,10 @@ export interface FeaturesConfig {
 
 export interface ThemeMechanicsConfig {
   logo: {
-    /** Text wordmark rendered inside the SVG logo (`src/components/Logo.astro`) */
+    /** Wordmark beside the curly-cat mark in the header and footer (`src/components/Logo.astro`) */
     text: string;
-    /** Accessible label for the SVG logo (defaults to `site.title`) */
-    ariaLabel?: string;
-    /** Letter spacing of the SVG wordmark (default: '0.22em') */
-    letterSpacing?: string;
-    /** Font size of the SVG wordmark in px (default: 14) */
-    fontSize?: number;
-    /** Whether to render the angled compass needle emblem on the underline and beside the brand on social preview images (default: true) */
+    /** Whether social preview images show the compass needle beside the brand (default: true) */
     showCompass?: boolean;
-    /** Rotation angle in degrees for the compass needle (default: 42) */
-    compassAngle?: number;
   };
 
   integrations: {
@@ -182,12 +174,8 @@ export type ThemeConfig = SiteIdentityConfig & ThemeMechanicsConfig;
 
 export const themeMechanics: ThemeMechanicsConfig = {
   logo: {
-    text: 'MICHELLE MAYER',
-    ariaLabel: siteConfig.site.title,
-    letterSpacing: '0.22em',
-    fontSize: 14,
+    text: 'the scratching post',
     showCompass: false,
-    compassAngle: 42,
   },
 
   integrations: {
@@ -244,7 +232,7 @@ export const themeMechanics: ThemeMechanicsConfig = {
   },
 
   openGraph: {
-    brandLabel: 'MICHELLE MAYER',
+    brandLabel: 'THE SCRATCHING POST',
     locationPinLabel: siteConfig.author.location,
   },
 

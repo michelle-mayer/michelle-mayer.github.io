@@ -3,7 +3,7 @@ import Logo from './Logo.astro';
 import { themeConfig } from '../theme.config';
 import { isFeatureEnabled } from '../utils/features';
 const currentYear = new Date().getFullYear();
-const { site, author, socials, footer } = themeConfig;
+const { site, author, socials, footer, logo } = themeConfig;
 const showContact = isFeatureEnabled('contact');
 const showRss = isFeatureEnabled('rss');
 const linkClass =
@@ -15,11 +15,11 @@ const linkClass =
     <div class="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
       <a
         href="/"
-        title={`${site.title} - Home`}
-        aria-label={`${site.title} Homepage`}
+        title={`${logo.text} - Home`}
+        aria-label={`${logo.text} homepage`}
         class="group inline-block"
       >
-        <Logo class="h-12 w-auto overflow-visible transition-opacity group-hover:opacity-80" />
+        <Logo size="sm" class="transition-opacity group-hover:opacity-80" />
       </a>
 
       <nav aria-label="Footer">

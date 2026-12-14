@@ -163,7 +163,7 @@ export async function getStaticPaths() {
     },
     default: {
       badge: siteConfig.author.jobTitle,
-      title: `${siteConfig.author.name} — ${siteConfig.site.domain}`,
+      title: `${siteConfig.site.title} — ${siteConfig.site.domain}`,
       description: siteConfig.site.description,
       tags: defaultTags,
     },

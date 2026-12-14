@@ -36,6 +36,10 @@ Repo-wide task tracker. Check items off with `[x]`. Move done items to **Done** 
 - [ ] Write the reviews for the bookshelf picks in `src/data/bookshelf.ts`, and confirm or swap the two starter books (from the Zillennial draft).
 - [ ] Add a Spotify link for "The Birth of Emoji" if it's on Spotify.
 
+## Branding
+
+- [ ] Buy `scratchingpost.dev`, set it as the custom domain in the repo's GitHub Pages settings, then update `site.url` and `site.domain` in [site.config.ts](./src/site.config.ts).
+
 ## Later / ideas
 
 - [ ] If monetizing: add FTC affiliate disclosures, and add a consent banner plus GA4 only if display ads are added.
@@ -44,3 +48,4 @@ Repo-wide task tracker. Check items off with `[x]`. Move done items to **Done** 
 
 - [x] Approved the analytics plan.
 - [x] Set up Giscus comments (Discussions enabled, app installed, IDs configured).
+- [x] Renamed the site to The Scratching Post, with the curly-cat logo and favicon (2026-12-13).

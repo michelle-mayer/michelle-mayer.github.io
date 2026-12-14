@@ -1,5 +1,5 @@
 ---
-pageTitle: "Michelle Mayer - Tags"
+pageTitle: "The Scratching Post - Tags"
 description: "Explore articles and ideas by topic."
 eyebrow: "Topics"
 heading: "Tags"
