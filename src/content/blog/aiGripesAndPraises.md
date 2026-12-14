@@ -2,6 +2,8 @@
 title: "[Draft] A Software Engineer's Perspective: AI Gripes and Praises"
 description: "The parts of AI that excite me as a software engineer, and the parts that frustrate (and worry) me."
 pubDate: "2026-11-13"
+featured: true
+featuredRank: 1
 category: "tech"
 tags: ["ai", "perspective", "pro/con"]
 sectionNav: "h2"

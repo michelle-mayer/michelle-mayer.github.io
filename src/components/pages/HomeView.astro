@@ -23,6 +23,7 @@ import { pictureLogs, pictureLogsMap, comparePhotoPathsByDateDesc } from '../../
 import { getGalleryPhotoHref } from '../../utils/logTimeline';
 import { photoImageModules, loadPhotoImage } from '../../utils/photoImages';
 import { isFeatureEnabled, isUrlEnabled } from '../../utils/features';
+import { compareHomepageBlogPosts } from '../../utils/homepageBlog';
 
 const showBlog = isFeatureEnabled('blog');
 const showPhotos = isFeatureEnabled('photography');
@@ -31,7 +32,7 @@ const showLog = isFeatureEnabled('log');
 const carouselCount = themeConfig.pagination.homepageCarouselCount;
 
 const posts = showBlog
-  ? (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  ? (await getCollection('blog')).sort(compareHomepageBlogPosts)
   : [];
 
 const featuredBlogPosts = showBlog

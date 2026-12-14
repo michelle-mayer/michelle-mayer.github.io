@@ -3,6 +3,8 @@ title: "[Draft] Funny parts of working at Microsoft"
 slug: "funnypartsofmicrosoft"
 description: "todo"
 pubDate: "2026-11-12"
+featured: true
+featuredRank: 2
 category: "tech"
 tags: ["bigTech", "perspectives"]
 sectionNav: "h2"

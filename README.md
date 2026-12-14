@@ -261,7 +261,8 @@ JavaScript runs.
 Every blog post needs one `category`: `tech`, `research`, or `personal`. Keep
 `tags` for more specific topics; a Tech post might have `aiSafety` and `teamCulture`
 tags. Category filters live on `/blog/`, with shareable category pages such as
-`/blog/category/tech/`. The homepage continues to mix all categories by date.
+`/blog/category/tech/`. The homepage mixes all categories, with featured posts
+first and remaining posts ordered by publication date.
 
 Blog source files can live in subfolders for internal organization, such as
 [microsof/](./src/content/blog/microsof/). When moving an existing post, preserve
@@ -284,6 +285,27 @@ thumbnail next, or a category-colored cover when neither exists. Tag-result card
 use an image or category color; videos keep their existing Watch link instead of
 a player.
 No cover image is required to publish a post.
+
+### Featured homepage posts
+
+To prioritize a post in the homepage's "From the blog" carousel, add:
+
+```yaml
+featured: true
+featuredRank: 1
+```
+
+`featuredRank` is optional and must be a positive whole number. Ranked featured
+posts come first, with lower numbers first (1, 2, 3), followed by unranked featured
+posts, then non-featured posts. Equal ranks and unranked posts use newest
+`pubDate` first, not `updatedDate`. A rank is ignored unless `featured: true`.
+Omit `featured` or set it to `false` to stop featuring a post.
+
+The carousel still takes at most seven posts, controlled by
+`pagination.homepageCarouselCount` in [theme.config.ts](./src/theme.config.ts).
+With no featured posts, it shows the newest posts as before. Featuring only
+changes the homepage; blog archives, category pages, tags, and feeds keep their
+existing ordering.
 
 ### TL;DR summaries
 
@@ -459,6 +481,7 @@ Before publishing v1:
 ## Validate a production build
 
 ```powershell
+npm.cmd test
 npm.cmd run check
 npm.cmd run build
 npm.cmd run preview

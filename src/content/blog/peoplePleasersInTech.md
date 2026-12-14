@@ -2,6 +2,8 @@
 title: "[Draft] Tips for people pleasers in tech"
 description: "For the engineers who say yes before checking their calendar and re-read messages for tone."
 pubDate: "2026-11-17"
+featured: true
+featuredRank: 3
 category: "tech"
 tags: ["career", "mentalHealth", "teamCulture", "tips"]
 sectionNav: "h2"

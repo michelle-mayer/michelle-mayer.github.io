@@ -43,6 +43,8 @@ const blog = defineCollection({
 			// Transform string to Date object
 			pubDate: siteDate(),
 			updatedDate: siteDate().optional(),
+			featured: z.boolean().optional(),
+			featuredRank: z.number().int().positive().optional(),
 			category: z.enum(BLOG_CATEGORIES),
 			heroImage: image().optional(),
 			heroImageAlt: z.string().optional(),
