@@ -169,6 +169,13 @@ export interface ThemeMechanicsConfig {
      */
     showThemeAttribution: boolean;
   };
+
+  /**
+   * Site color palette (default: `'warm'`): a terracotta accent, cream paper, and brown text.
+   * `'lavender'` restores the original lavender accent, cool grays, and white page. The colors
+   * live in `src/styles/global.css`, and social preview images and the sitemap page follow this.
+   */
+  palette: 'warm' | 'lavender';
 }
 
 export type ThemeConfig = SiteIdentityConfig & ThemeMechanicsConfig;
@@ -250,6 +257,8 @@ export const themeMechanics: ThemeMechanicsConfig = {
     // It's a free theme — set this to `true` if you'd like to display the footer credit!
     showThemeAttribution: true,
   },
+
+  palette: 'warm',
 };
 
 export const themeConfig: ThemeConfig = {

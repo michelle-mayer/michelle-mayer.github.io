@@ -44,8 +44,8 @@
   }
 
   html:not(.dark) .tech-tooltip-bubble {
-    background-color: rgba(255, 255, 255, 0.97) !important;
-    color: #111827 !important;
+    background-color: color-mix(in oklab, var(--color-white) 97%, transparent) !important;
+    color: var(--color-gray-900) !important;
     box-shadow:
       0 20px 25px -5px rgba(17, 24, 39, 0.12),
       0 8px 10px -6px rgba(17, 24, 39, 0.08),
@@ -53,7 +53,7 @@
   }
 
   html:not(.dark) .tech-tooltip-bubble > span:first-child {
-    border-bottom-color: rgba(229, 231, 235, 0.9) !important;
+    border-bottom-color: color-mix(in oklab, var(--color-gray-200) 90%, transparent) !important;
   }
 
   html:not(.dark) .tech-tooltip-bubble > span:first-child > span:first-child > span:first-child {
@@ -61,7 +61,7 @@
   }
 
   html:not(.dark) .tech-tooltip-bubble > span:first-child > span:first-child > span:nth-child(2) {
-    color: #1f2937 !important;
+    color: var(--color-gray-800) !important;
   }
 
   html:not(.dark) .tech-tooltip-bubble > span:first-child > span:nth-child(2) {
@@ -71,11 +71,11 @@
   }
 
   html:not(.dark) .tech-tooltip-bubble > span:nth-child(2) {
-    color: #4b5563 !important;
+    color: var(--color-gray-600) !important;
   }
 
   html:not(.dark) .tech-tooltip-bubble .tech-tooltip-arrow {
-    border-top-color: rgba(255, 255, 255, 0.97) !important;
+    border-top-color: color-mix(in oklab, var(--color-white) 97%, transparent) !important;
   }
 
   .tech-tooltip-wrapper:hover .tech-tooltip-bubble,

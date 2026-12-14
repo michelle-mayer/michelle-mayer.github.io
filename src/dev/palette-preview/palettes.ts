@@ -1,5 +1,7 @@
 // Palettes for the dev-only palette preview (./app.ts). New accents are built in OKLCH on the
-// lightness curve of the current lavender scale, so any hue keeps the site's text contrast.
+// lightness curve of the lavender scale, so any hue keeps the site's text contrast. The preview
+// overrides the CSS variables that the site palette in global.css sets.
+import { themeConfig } from '../../theme.config.ts';
 
 /** localStorage key for the saved preview. head-script.js reads the same key. */
 export const STORAGE_KEY = 'palette-preview';
@@ -32,15 +34,13 @@ export interface AccentPreset {
   drift: number;
   /** Peak chroma, at the 600 stop. */
   chroma: number;
-  /** Hue offsets of the secondary glow tints, the `blush` and `sky` slots in AmbientGlow.astro. */
+  /** Hue offsets of the secondary and tertiary glow tints in AmbientGlow.astro. */
   companions: readonly [number, number];
 }
 
 export interface Palette {
-  /** CSS that retints the page, or '' when the settings match the live site. */
+  /** CSS that overrides the live site palette, or '' when the settings match it. */
   css: string;
-  /** Glow RGB triples from AmbientGlow.astro, mapped to their replacements. */
-  glows: Record<string, string>;
   accent: string[];
   /** The gray scale as light mode uses it. */
   gray: string[];
@@ -51,32 +51,33 @@ export interface Palette {
 }
 
 export const ACCENT_PRESETS: readonly AccentPreset[] = [
-  { id: 'lavender', name: 'Lavender', note: 'The current site accent.', hue: 292, drift: 0, chroma: 0.156, companions: [54, -62] },
+  { id: 'lavender', name: 'Lavender', note: 'The original site accent.', hue: 292, drift: 0, chroma: 0.156, companions: [54, -62] },
   { id: 'wine', name: 'Bookshop wine', note: 'The Bookshelf shopfront and awning.', hue: 12, drift: 6, chroma: 0.135, companions: [-22, 50] },
   { id: 'terracotta', name: 'Terracotta', note: 'The clay plant pot in the Bookshelf window.', hue: 42, drift: -14, chroma: 0.14, companions: [-28, 40] },
   { id: 'brass', name: 'Brass', note: 'The Bookshelf sconces and gold lettering.', hue: 74, drift: -26, chroma: 0.12, companions: [-42, 26] },
 ];
 
 export const NEUTRALS: readonly { id: NeutralMode; name: string; note: string }[] = [
-  { id: 'cool', name: 'Cool gray', note: "Tailwind's blue-gray, as on the site now." },
+  { id: 'cool', name: 'Cool gray', note: "Tailwind's blue-gray, as in the lavender palette." },
   { id: 'warm', name: 'Warm gray', note: 'Borders, muted text, and dark mode lean warm instead of blue.' },
 ];
 
-/** Where the preview starts, and what Reset returns to. */
-export const DEFAULT_SETTINGS: PaletteSettings = {
-  preset: 'terracotta',
-  hue: 31,
-  vividness: 1,
-  neutrals: 'warm',
-  cream: true,
-  creaminess: 0.3,
-  brownText: true,
+/** The site palettes in global.css, as preview settings. */
+const SITE_PALETTES: Record<typeof themeConfig.palette, PaletteSettings> = {
+  warm: { preset: 'terracotta', hue: 31, vividness: 1, neutrals: 'warm', cream: true, creaminess: 0.3, brownText: true },
+  lavender: { preset: 'lavender', hue: 292, vividness: 1, neutrals: 'cool', cream: false, creaminess: 0.3, brownText: false },
 };
 
-export const isDefaultSettings = (settings: PaletteSettings) =>
-  (Object.keys(DEFAULT_SETTINGS) as (keyof PaletteSettings)[]).every((key) => settings[key] === DEFAULT_SETTINGS[key]);
+/** The live site palette (`palette` in theme.config.ts): where the preview starts, and what Reset returns to. */
+export const DEFAULT_SETTINGS: PaletteSettings = SITE_PALETTES[themeConfig.palette];
 
-/** The live accent scale in global.css. */
+/** Whether settings look like the default. Creaminess only matters with cream paper on. */
+export const isDefaultSettings = (settings: PaletteSettings) =>
+  (Object.keys(DEFAULT_SETTINGS) as (keyof PaletteSettings)[]).every((key) =>
+    key === 'creaminess' ? !settings.cream || settings.creaminess === DEFAULT_SETTINGS.creaminess : settings[key] === DEFAULT_SETTINGS[key],
+  );
+
+/** The lavender palette's accent scale in global.css. */
 const LAVENDER = ['#f7f6fe', '#efecff', '#e0daff', '#c9bffc', '#b1a2f2', '#9c89e6', '#775dc5', '#654bad', '#503c8a', '#3f316c', '#241b41'];
 /** Lavender's OKLCH lightness per stop, and its chroma relative to the 600 stop. */
 const ACCENT_L = [0.976, 0.951, 0.905, 0.834, 0.755, 0.685, 0.555, 0.491, 0.419, 0.36, 0.255];
@@ -105,32 +106,14 @@ const CHIP_PASTELS = {
   violet: 'oklch(96.9% 0.016 293.756)',
 };
 
-/** AmbientGlow.astro `TINTS`, with each color's OKLCH lightness and chroma. */
+/** Glow tints (`--glow-*` in global.css): the lavender palette's RGB triples, and each one's OKLCH lightness and chroma. */
 const GLOW_TINTS = [
-  { name: 'lavender', light: '167, 139, 250', dark: '139, 92, 246', lightLc: [0.709, 0.159], darkLc: [0.606, 0.219] },
-  { name: 'blush', light: '249, 168, 212', dark: '168, 85, 150', lightLc: [0.823, 0.11], darkLc: [0.572, 0.136] },
-  { name: 'sky', light: '125, 211, 252', dark: '56, 189, 248', lightLc: [0.828, 0.101], darkLc: [0.754, 0.139] },
+  { name: 'primary', light: '167, 139, 250', dark: '139, 92, 246', lightLc: [0.709, 0.159], darkLc: [0.606, 0.219] },
+  { name: 'secondary', light: '249, 168, 212', dark: '168, 85, 150', lightLc: [0.823, 0.11], darkLc: [0.572, 0.136] },
+  { name: 'tertiary', light: '125, 211, 252', dark: '56, 189, 248', lightLc: [0.828, 0.101], darkLc: [0.754, 0.139] },
 ] as const;
 
-/** Typography plugin colors, which are compiled to fixed values rather than gray variables. */
-const PROSE_COLORS: readonly [name: string, light: string, dark: string][] = [
-  ['body', 'gray-700', 'gray-300'],
-  ['headings', 'gray-900', 'white'],
-  ['lead', 'gray-600', 'gray-400'],
-  ['links', 'gray-900', 'white'],
-  ['bold', 'gray-900', 'white'],
-  ['counters', 'gray-500', 'gray-400'],
-  ['bullets', 'gray-300', 'gray-600'],
-  ['hr', 'gray-200', 'gray-700'],
-  ['quotes', 'gray-900', 'gray-100'],
-  ['quote-borders', 'gray-200', 'gray-700'],
-  ['captions', 'gray-500', 'gray-400'],
-  ['kbd', 'gray-900', 'white'],
-  ['code', 'gray-900', 'white'],
-  ['pre-code', 'gray-200', 'gray-300'],
-  ['th-borders', 'gray-300', 'gray-600'],
-  ['td-borders', 'gray-200', 'gray-700'],
-];
+const TAILWIND_SLATE_900 = 'oklch(20.8% 0.042 265.755)';
 
 type Oklch = readonly [l: number, c: number, h: number];
 
@@ -258,7 +241,7 @@ export function buildPalette(settings: PaletteSettings): Palette {
   const preset = presetById(settings.preset);
   const { hue, vividness, neutrals, cream, creaminess, brownText } = settings;
   const accent = accentScale(preset, hue, vividness);
-  const liveAccent = accent.every((color, i) => color === LAVENDER[i]);
+  const exactLavender = accent.every((color, i) => color === LAVENDER[i]);
   const warm = neutrals === 'warm';
   const baseGray = warm ? WARM_GRAY : TAILWIND_GRAY;
   const paper = cream ? paperColors(creaminess) : null;
@@ -271,112 +254,65 @@ export function buildPalette(settings: PaletteSettings): Palette {
     { label: 'Muted text', ratio: contrast(gray[5], page) },
     { label: 'Dark mode', ratio: contrast(accent[5], baseGray[9]) },
   ];
-  const liveNeutrals = !warm && !cream && !brownText;
-  if (liveAccent && liveNeutrals) return { css: '', glows: {}, accent, gray, checks, snippet: '' };
 
   const hues = [hue, hue + preset.companions[0], hue + preset.companions[1]];
   const warmth = warmthOf(hue);
-  const glowColors = GLOW_TINTS.map((tint, i) => ({
+  const glows = GLOW_TINTS.map((tint, i) => ({
     name: tint.name,
-    light: toRgb(applyVividness([tint.lightLc[0], tint.lightLc[1], hues[i]], vividness, warmth)).join(', '),
-    dark: toRgb(applyVividness([tint.darkLc[0], tint.darkLc[1], hues[i]], vividness, warmth)).join(', '),
+    light: exactLavender ? tint.light : toRgb(applyVividness([tint.lightLc[0], tint.lightLc[1], hues[i]], vividness, warmth)).join(', '),
+    dark: exactLavender ? tint.dark : toRgb(applyVividness([tint.darkLc[0], tint.darkLc[1], hues[i]], vividness, warmth)).join(', '),
   }));
-  const glows: Record<string, string> = liveAccent
-    ? {}
-    : Object.fromEntries(GLOW_TINTS.flatMap((tint, i) => [[tint.light, glowColors[i].light], [tint.dark, glowColors[i].dark]]));
+  const glints = exactLavender
+    ? ['#f9a8d4', '#fbcfe8']
+    : [toHex(applyVividness([0.823, 0.11, hues[1]], vividness, warmth)), toHex(applyVividness([0.899, 0.059, hues[1]], vividness, warmth))];
+  // On cream, the About page's pastel chips blend into the paper so they don't sit lighter than it.
+  const chips = Object.entries(CHIP_PASTELS).map(([name, color]) => [name, paperFills ? `color-mix(in oklab, ${color} 55%, ${paperFills[1]})` : color] as const);
 
-  const rootVars = [
-    ...(liveAccent ? [] : accent.map((color, i) => `--color-accent-${STOPS[i]}: ${color};`)),
-    ...(warm ? [...baseGray.map((color, i) => `--color-gray-${STOPS[i]}: ${color};`), `--color-slate-900: ${baseGray[9]};`] : []),
+  // Every variable the site palettes in global.css set. The preview's rules are unlayered, so they
+  // beat the palette in `@layer theme`, whichever one the site is built with.
+  const themeVars = [
+    ...accent.map((color, i) => `--color-accent-${STOPS[i]}: ${color};`),
+    ...baseGray.map((color, i) => `--color-gray-${STOPS[i]}: ${color};`),
+    `--color-paper: ${page};`,
+  ];
+  const effectVars = [
+    ...glows.flatMap(({ name, light, dark }) => [`--glow-${name}-light: ${light};`, `--glow-${name}-dark: ${dark};`]),
+    `--beam-glint: ${glints[0]};`,
+    `--beam-glint-pale: ${glints[1]};`,
   ];
   // Light mode only: dark mode uses the dark grays as backgrounds and white for text.
-  const lightGrays = [...(paperFills ? paperFills.map((color, i) => [i, color] as const) : []), ...(brownText ? BROWN_TEXT.map((color, i) => [i + 5, color] as const) : [])];
-  // On cream, the pastel chips blend into the paper so they don't sit lighter than the page.
-  const chipVars = paperFills ? Object.entries(CHIP_PASTELS).map(([name, color]) => `--color-${name}-50: color-mix(in oklab, ${color} 55%, ${paperFills[1]});`) : [];
   const lightVars = [
-    ...lightGrays.map(([i, color]) => `--color-gray-${STOPS[i]}: ${color};`),
-    ...chipVars,
-    ...(brownText ? [`--color-slate-900: ${BROWN_TEXT[4]};`] : []),
-    ...(paper ? [`--color-white: ${paper.surface};`, `--color-paper: ${paper.page};`] : []),
+    `--color-white: ${paper?.surface ?? '#ffffff'};`,
+    ...gray.map((color, i) => `--color-gray-${STOPS[i]}: ${color};`),
+    `--color-slate-900: ${brownText ? BROWN_TEXT[4] : warm ? baseGray[9] : TAILWIND_SLATE_900};`,
+    ...chips.map(([name, color]) => `--color-${name}-50: ${color};`),
   ];
-  // Theme variables live in `@layer theme`, so these unlayered rules win. Rules that replace
-  // component styles use `:root` or `!important` to outrank the originals.
-  const css: string[] = [];
-  if (rootVars.length) css.push(`:root { ${rootVars.join(' ')} }`);
-  if (lightVars.length) css.push(`:root:not(.dark) { ${lightVars.join(' ')} }`);
-  if (!liveAccent) {
-    const blush = toHex(applyVividness([0.823, 0.11, hues[1]], vividness, warmth));
-    const blushPale = toHex(applyVividness([0.899, 0.059, hues[1]], vividness, warmth));
-    css.push(
-      `:root .border-beam-card::before { background: conic-gradient(from var(--border-beam-angle), transparent 0deg, transparent 45deg, var(--color-accent-200) 75deg, var(--color-accent-500) 95deg, ${blush} 115deg, ${blushPale} 130deg, transparent 155deg, transparent 360deg); }`,
-      ':root.dark .card-link { background: color-mix(in oklab, var(--color-accent-500) 18%, transparent) !important; }',
-      ':root.dark .card-link:hover { background: color-mix(in oklab, var(--color-accent-500) 30%, transparent) !important; }',
-      // Blog category covers from blogCategories.ts that use the lavender family.
-      '[class~="from-[#ddd6fe]"] { --tw-gradient-from: var(--color-accent-200); --tw-gradient-via: var(--color-accent-400); --tw-gradient-to: var(--color-accent-800); }',
-      '[class~="to-[#a78bfa]"] { --tw-gradient-to: var(--color-accent-400); }',
-    );
-  }
-  css.push(
-    ':root .blog-tldr { --tldr-border: color-mix(in oklab, var(--color-accent-200) 45%, var(--color-gray-200)) !important; --tldr-muted: color-mix(in oklab, var(--color-gray-500), var(--color-gray-600)) !important; background: var(--color-white) !important; }',
-    ':root.dark .blog-tldr { --tldr-border: color-mix(in oklab, var(--color-accent-900) 55%, var(--color-gray-800)) !important; --tldr-muted: color-mix(in oklab, var(--color-gray-400) 60%, var(--color-gray-300)) !important; background: color-mix(in oklab, var(--color-gray-900) 55%, var(--color-gray-800)) !important; }',
-  );
-  if (!liveNeutrals) {
-    // Tech term tooltips (TechTooltipsScript.astro) hard-code white and cool grays in light mode.
-    css.push(
-      ':root:not(.dark) .tech-tooltip-bubble { background-color: color-mix(in oklab, var(--color-white) 97%, transparent) !important; color: var(--color-gray-900) !important; }',
-      ':root:not(.dark) .tech-tooltip-bubble .tech-tooltip-arrow { border-top-color: color-mix(in oklab, var(--color-white) 97%, transparent) !important; }',
-      ':root:not(.dark) .tech-tooltip-bubble > span:first-child { border-bottom-color: color-mix(in oklab, var(--color-gray-200) 90%, transparent) !important; }',
-      ':root:not(.dark) .tech-tooltip-bubble > span:first-child > span:first-child > span:nth-child(2) { color: var(--color-gray-800) !important; }',
-      ':root:not(.dark) .tech-tooltip-bubble > span:nth-child(2) { color: var(--color-gray-600) !important; }',
-    );
-  }
-  if (warm || brownText) {
-    const prose = (theme: 1 | 2) => PROSE_COLORS.map((row) => `--tw-prose-${row[0]}: var(--color-${row[theme]});`).join(' ');
-    css.push(
-      `:root .prose, :root .log-prose { ${prose(1)} --tw-prose-pre-bg: var(--color-gray-800); }`,
-      `:root.dark .prose, :root.dark .log-prose { ${prose(2)} --tw-prose-pre-bg: rgb(0 0 0 / 50%); }`,
-    );
-  }
-  if (paper) {
-    css.push(`:root:not(.dark) :is(body, header, footer, #nav-mobile-drawer).bg-white { background-color: ${paper.page}; }`);
-  }
+  const css = isDefaultSettings(settings) ? '' : [`:root { ${[...themeVars, ...effectVars].join(' ')} }`, `:root:not(.dark) { ${lightVars.join(' ')} }`].join('\n');
 
+  // The same palette in global.css's shape, where light mode only overrides what differs.
+  const lightOverrides = [
+    ...(paper ? [`--color-white: ${paper.surface};`] : []),
+    ...(paperFills ? paperFills.map((color, i) => `--color-gray-${STOPS[i]}: ${color};`) : []),
+    ...(brownText ? [...BROWN_TEXT.map((color, i) => `--color-gray-${STOPS[i + 5]}: ${color};`), `--color-slate-900: ${BROWN_TEXT[4]};`] : []),
+    ...(paperFills ? chips.map(([name, color]) => `--color-${name}-50: ${color};`) : []),
+  ];
   const adjusted = hue !== preset.hue || vividness !== 1;
   const label = adjusted ? `${preset.name}, hue ${hue}, ${Math.round(vividness * 100)}% vividness` : preset.name;
+  const traits = [`${warm ? 'warm' : 'cool'} grays`, paper && `cream paper at ${Math.round(creaminess * 100)}%`, brownText && 'brown text'].filter(Boolean).join(', ');
+  const indent = (lines: string[], spaces: string) => lines.map((line) => spaces + line);
   const snippet = [
-    `/* Site accent (${label}). Every \`accent-*\` utility reads from this scale; retint it here. */`,
+    `/* ${label} with ${traits}. Replaces the warm palette in global.css. */`,
     '@theme {',
-    ...accent.map((color, i) => `  --color-accent-${STOPS[i]}: ${color};`),
-    ...(warm ? ['', "  /* Warm neutrals in place of Tailwind's blue-gray. */", ...baseGray.map((color, i) => `  --color-gray-${STOPS[i]}: ${color};`)] : []),
-    ...(paper
-      ? [
-          '',
-          '  /* Cream paper: `paper` for the page, header, and footer, and `surface` for cards, in place of white. */',
-          `  --color-paper: ${paper.page};`,
-          `  --color-surface: ${paper.surface};`,
-        ]
-      : []),
+    ...indent(themeVars, '  '),
     '}',
-    ...(lightGrays.length
-      ? [
-          '',
-          `/* Light mode: ${[paperFills && 'cream fills and borders for gray-50 to gray-300 and the About interest chips', brownText && 'brown text for gray-500 to gray-950'].filter(Boolean).join(', and ')}. Dark mode keeps its usual grays. */`,
-          ':root:not(.dark) {',
-          ...lightGrays.map(([i, color]) => `  --color-gray-${STOPS[i]}: ${color};`),
-          ...chipVars.map((line) => `  ${line}`),
-          '}',
-        ]
-      : []),
-    ...(liveAccent
-      ? []
-      : [
-          '',
-          '/* AmbientGlow.astro TINTS:',
-          ...glowColors.map((tint) => `  ${tint.name}: { light: '${tint.light}', dark: '${tint.dark}' },`),
-          '*/',
-          '/* blogCategories.ts covers: tech `from-accent-200 via-accent-400 to-accent-800`; personal ends `to-accent-400`. */',
-        ]),
+    '',
+    '@layer theme {',
+    '  :root {',
+    ...indent(effectVars, '    '),
+    '  }',
+    ...(lightOverrides.length ? ['', "  :root:not([data-palette='lavender'], .dark) {", ...indent(lightOverrides, '    '), '  }'] : []),
+    '}',
   ].join('\n');
 
-  return { css: css.join('\n'), glows, accent, gray, checks, snippet };
+  return { css, accent, gray, checks, snippet };
 }

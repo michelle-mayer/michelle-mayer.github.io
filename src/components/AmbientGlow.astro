@@ -38,11 +38,12 @@ const BOTTOM_FADE =
 const SECTION_FADE =
   'linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 55%, rgba(0,0,0,0.25) 100%)';
 
-// Lavender palette: every glow mixes these soft tints (RGB for light and dark themes).
+// Every glow mixes the palette's three soft tints: RGB triples for light and dark mode, set per
+// palette in global.css (`--glow-*`).
 const TINTS = {
-  lavender: { light: '167, 139, 250', dark: '139, 92, 246' },
-  blush: { light: '249, 168, 212', dark: '168, 85, 150' },
-  sky: { light: '125, 211, 252', dark: '56, 189, 248' },
+  primary: { light: 'var(--glow-primary-light)', dark: 'var(--glow-primary-dark)' },
+  secondary: { light: 'var(--glow-secondary-light)', dark: 'var(--glow-secondary-dark)' },
+  tertiary: { light: 'var(--glow-tertiary-light)', dark: 'var(--glow-tertiary-dark)' },
 } as const;
 type Tint = keyof typeof TINTS;
 
@@ -58,22 +59,22 @@ function blend(main: Tint, mainAt: string, accent?: Tint, accentAt?: string) {
 }
 
 const ATMOSPHERES: Record<GlowPreset, GlowAtmosphere> = {
-  'home-top': { placement: 'top', ...blend('lavender', '28% 10%', 'sky', '74% 8%'), fadeMask: TOP_FADE },
-  'home-bottom': { placement: 'bottom', ...blend('blush', '76% 85%'), fadeMask: BOTTOM_FADE },
-  'home-photos': { placement: 'full', ...blend('sky', '80% 20%', 'lavender', '18% 78%'), fadeMask: SECTION_FADE },
-  'home-blog': { placement: 'full', ...blend('lavender', '16% 22%', 'sky', '84% 74%'), fadeMask: SECTION_FADE },
-  'home-log': { placement: 'full', ...blend('lavender', '76% 20%', 'blush', '20% 80%'), fadeMask: SECTION_FADE },
-  about: { placement: 'top', ...blend('lavender', '26% 12%', 'sky', '76% 10%'), fadeMask: TOP_FADE },
-  now: { placement: 'top', ...blend('lavender', '30% 12%', 'blush', '72% 8%'), fadeMask: TOP_FADE },
-  log: { placement: 'top', ...blend('lavender', '30% 12%', 'blush', '72% 10%'), fadeMask: TOP_FADE },
-  'blog-top': { placement: 'top', ...blend('lavender', '26% 12%', 'blush', '76% 10%'), fadeMask: TOP_FADE },
-  'blog-archive': { placement: 'top', ...blend('lavender', '72% 10%'), fadeMask: SOFT_TOP_FADE },
-  photography: { placement: 'top', ...blend('sky', '24% 12%', 'lavender', '76% 10%'), fadeMask: TOP_FADE },
-  contact: { placement: 'top', ...blend('sky', '28% 12%', 'lavender', '74% 10%'), fadeMask: TOP_FADE },
-  'tags-index': { placement: 'top', ...blend('lavender', '30% 12%', 'sky', '74% 10%'), fadeMask: TOP_FADE },
-  'tag-detail': { placement: 'top', ...blend('lavender', '28% 12%', 'sky', '74% 10%'), fadeMask: TOP_FADE },
-  '404': { placement: 'top', ...blend('blush', '34% 16%', 'lavender', '68% 18%'), fadeMask: TOP_FADE },
-  'blog-post': { placement: 'top', ...blend('lavender', '28% 10%', 'blush', '70% 14%'), fadeMask: SOFT_TOP_FADE },
+  'home-top': { placement: 'top', ...blend('primary', '28% 10%', 'tertiary', '74% 8%'), fadeMask: TOP_FADE },
+  'home-bottom': { placement: 'bottom', ...blend('secondary', '76% 85%'), fadeMask: BOTTOM_FADE },
+  'home-photos': { placement: 'full', ...blend('tertiary', '80% 20%', 'primary', '18% 78%'), fadeMask: SECTION_FADE },
+  'home-blog': { placement: 'full', ...blend('primary', '16% 22%', 'tertiary', '84% 74%'), fadeMask: SECTION_FADE },
+  'home-log': { placement: 'full', ...blend('primary', '76% 20%', 'secondary', '20% 80%'), fadeMask: SECTION_FADE },
+  about: { placement: 'top', ...blend('primary', '26% 12%', 'tertiary', '76% 10%'), fadeMask: TOP_FADE },
+  now: { placement: 'top', ...blend('primary', '30% 12%', 'secondary', '72% 8%'), fadeMask: TOP_FADE },
+  log: { placement: 'top', ...blend('primary', '30% 12%', 'secondary', '72% 10%'), fadeMask: TOP_FADE },
+  'blog-top': { placement: 'top', ...blend('primary', '26% 12%', 'secondary', '76% 10%'), fadeMask: TOP_FADE },
+  'blog-archive': { placement: 'top', ...blend('primary', '72% 10%'), fadeMask: SOFT_TOP_FADE },
+  photography: { placement: 'top', ...blend('tertiary', '24% 12%', 'primary', '76% 10%'), fadeMask: TOP_FADE },
+  contact: { placement: 'top', ...blend('tertiary', '28% 12%', 'primary', '74% 10%'), fadeMask: TOP_FADE },
+  'tags-index': { placement: 'top', ...blend('primary', '30% 12%', 'tertiary', '74% 10%'), fadeMask: TOP_FADE },
+  'tag-detail': { placement: 'top', ...blend('primary', '28% 12%', 'tertiary', '74% 10%'), fadeMask: TOP_FADE },
+  '404': { placement: 'top', ...blend('secondary', '34% 16%', 'primary', '68% 18%'), fadeMask: TOP_FADE },
+  'blog-post': { placement: 'top', ...blend('primary', '28% 10%', 'secondary', '70% 14%'), fadeMask: SOFT_TOP_FADE },
 };
 
 const config = ATMOSPHERES[Astro.props.preset];

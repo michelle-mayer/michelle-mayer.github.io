@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="msft-levels" viewBox="0 0 480 230">
   <style>
-    .msft-levels { --title: #4a5565; --bracket: #c9bffc; max-width: 480px; margin-inline: auto; font-family: ui-sans-serif, system-ui, sans-serif; }
-    .msft-levels .l59 { --fill: #e0daff; --ink: #3f316c; }
-    .msft-levels .l60 { --fill: #c9bffc; --ink: #3f316c; }
-    .msft-levels .l61 { --fill: #b1a2f2; --ink: #241b41; }
-    .msft-levels .l62 { --fill: #9c89e6; --ink: #241b41; }
-    .msft-levels .l63 { --fill: #775dc5; --ink: #fff; }
-    .msft-levels .l64 { --fill: #654bad; --ink: #fff; }
-    :where(.dark) .msft-levels { --title: #d1d5dc; --bracket: #654bad; }
-    :where(.dark) .msft-levels .step { --ink: #f3f4f6; }
-    :where(.dark) .msft-levels .l59 { --fill: rgb(156 137 230 / .14); }
-    :where(.dark) .msft-levels .l60 { --fill: rgb(156 137 230 / .22); }
-    :where(.dark) .msft-levels .l61 { --fill: rgb(156 137 230 / .32); }
-    :where(.dark) .msft-levels .l62 { --fill: rgb(156 137 230 / .44); }
-    :where(.dark) .msft-levels .l63 { --fill: rgb(156 137 230 / .57); }
-    :where(.dark) .msft-levels .l64 { --fill: rgb(156 137 230 / .7); }
+    .msft-levels { --title: var(--color-gray-600, #4a5565); --bracket: var(--color-accent-300, #c9bffc); max-width: 480px; margin-inline: auto; font-family: ui-sans-serif, system-ui, sans-serif; }
+    .msft-levels .l59 { --fill: var(--color-accent-200, #e0daff); --ink: var(--color-accent-900, #3f316c); }
+    .msft-levels .l60 { --fill: var(--color-accent-300, #c9bffc); --ink: var(--color-accent-900, #3f316c); }
+    .msft-levels .l61 { --fill: var(--color-accent-400, #b1a2f2); --ink: var(--color-accent-950, #241b41); }
+    .msft-levels .l62 { --fill: var(--color-accent-500, #9c89e6); --ink: var(--color-accent-950, #241b41); }
+    .msft-levels .l63 { --fill: var(--color-accent-600, #775dc5); --ink: #fff; }
+    .msft-levels .l64 { --fill: var(--color-accent-700, #654bad); --ink: #fff; }
+    :where(.dark) .msft-levels { --title: var(--color-gray-300, #d1d5dc); --bracket: var(--color-accent-700, #654bad); }
+    :where(.dark) .msft-levels .step { --ink: var(--color-gray-100, #f3f4f6); }
+    :where(.dark) .msft-levels .l59 { --fill: color-mix(in oklab, var(--color-accent-500, #9c89e6) 14%, transparent); }
+    :where(.dark) .msft-levels .l60 { --fill: color-mix(in oklab, var(--color-accent-500, #9c89e6) 22%, transparent); }
+    :where(.dark) .msft-levels .l61 { --fill: color-mix(in oklab, var(--color-accent-500, #9c89e6) 32%, transparent); }
+    :where(.dark) .msft-levels .l62 { --fill: color-mix(in oklab, var(--color-accent-500, #9c89e6) 44%, transparent); }
+    :where(.dark) .msft-levels .l63 { --fill: color-mix(in oklab, var(--color-accent-500, #9c89e6) 57%, transparent); }
+    :where(.dark) .msft-levels .l64 { --fill: color-mix(in oklab, var(--color-accent-500, #9c89e6) 70%, transparent); }
     .msft-levels .step rect { fill: var(--fill); }
     .msft-levels .step text { fill: var(--ink); font-size: 17px; font-weight: 700; text-anchor: middle; }
     .msft-levels .title { fill: var(--title); font-size: 15px; font-weight: 600; text-anchor: middle; }

@@ -6,23 +6,19 @@ const ICON =
 
 /**
  * Dev-only palette preview. Adds a "Palette preview" app to the Astro dev toolbar for trying
- * other site colors live, and inlines `head-script.js` into every page so the chosen palette, or
- * the default one, is applied before the page paints. Production builds are unaffected.
+ * other site colors live, and inlines `head-script.js` into every page so the chosen palette is
+ * applied before the page paints. Production builds are unaffected.
  * @returns {import('astro').AstroIntegration}
  */
 export function palettePreview() {
   return {
     name: 'palette-preview',
     hooks: {
-      'astro:config:setup': async ({ command, config, addDevToolbarApp, addWatchFile, injectScript }) => {
+      'astro:config:setup': ({ command, config, addDevToolbarApp, addWatchFile, injectScript }) => {
         if (command !== 'dev') return;
-        // Cache-busted so restarts pick up palette changes; Node caches plain imports for the process.
-        const { DEFAULT_SETTINGS, buildPalette } = await import(`./palettes.ts?t=${Date.now()}`);
-        const { css, glows } = buildPalette(DEFAULT_SETTINGS);
         const headScript = new URL('src/dev/palette-preview/head-script.js', config.root);
         addWatchFile(headScript);
-        addWatchFile(new URL('src/dev/palette-preview/palettes.ts', config.root));
-        injectScript('head-inline', fs.readFileSync(headScript, 'utf8').replace('/* default palette */ null', () => JSON.stringify({ css, glows })));
+        injectScript('head-inline', fs.readFileSync(headScript, 'utf8'));
         addDevToolbarApp({
           id: 'palette-preview',
           name: 'Palette preview',

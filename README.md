@@ -40,7 +40,7 @@ Chromium is used to render Mermaid diagrams at build time, not by site visitors.
 | Logo wordmark, feature switches, integrations, navigation, footer credit | [src/theme.config.ts](./src/theme.config.ts) |
 | Page introductions and About text | [src/content/pages/](./src/content/pages/) |
 | Homepage name, typewriter phrases, and introduction | [src/content/pages/home.md](./src/content/pages/home.md) |
-| Accent color scale | [src/styles/global.css](./src/styles/global.css) |
+| Color palette (accent, grays, cream paper) | [src/styles/global.css](./src/styles/global.css) |
 | Blog posts | [src/content/blog/](./src/content/blog/) |
 | Short updates | [src/content/log/](./src/content/log/) |
 | Photo metadata and stories | [src/content/photography/](./src/content/photography/) |
@@ -63,30 +63,34 @@ to hide the theme credit.
 
 ### Colors
 
-The accent color is a lavender scale, `--color-accent-50` through
-`--color-accent-950`, in the `@theme` block of
-[global.css](./src/styles/global.css). Components use Tailwind `accent-*`
-utilities, so changing those 11 values retints links, buttons, chips, and
-highlights. Recheck text contrast in both themes after changing them.
+The site palette is in [global.css](./src/styles/global.css). The default warm
+palette has a terracotta accent (`--color-accent-50` through
+`--color-accent-950`), warm grays in place of Tailwind's blue-grays, and a cream
+page (`--color-paper`). In light mode it also gives cards a cream white, fills
+and borders a slightly deeper cream, and text a brown tint. Components use
+Tailwind `accent-*` and `gray-*` utilities, so changing these values retints
+links, buttons, chips, text, and highlights. Recheck text contrast in both
+themes after changing them.
 
-A few colors are hex values because they are used outside Tailwind utilities.
-Update them to match a new accent:
+The original lavender palette is saved in the same file. Set
+`palette: 'lavender'` in [theme.config.ts](./src/theme.config.ts) to switch to
+it; social preview images and the sitemap page follow that setting too.
 
-- Background glows: `TINTS` in [AmbientGlow.astro](./src/components/AmbientGlow.astro)
-- Category covers: [blogCategories.ts](./src/utils/blogCategories.ts)
-- Social preview images: the `lavender` theme in [generateOgImage.ts](./src/utils/generateOgImage.ts)
+A few colors live outside the Tailwind scales. Update them with a new palette:
+
+- Background glows (`--glow-*`) and the card hover border (`--beam-glint`): the
+  palette blocks in [global.css](./src/styles/global.css)
+- Social preview images: the `terracotta` and `lavender` themes in [generateOgImage.ts](./src/utils/generateOgImage.ts)
 - Sitemap styles: [sitemap-style.xsl.ts](./src/pages/sitemap-style.xsl.ts)
-- Card hover border: `.border-beam-card::before` in [global.css](./src/styles/global.css)
 
 To try a palette before editing these, run the dev server and open **Palette
-preview** in the Astro dev toolbar. It retints the accent, glows, and category
-covers on every page, in your browser only. It can also warm the grays and, in
-light mode, switch to cream paper and brown text, and it shows the contrast of
-links and muted text. The dev site starts on the palette in `DEFAULT_SETTINGS`
-in `palettes.ts`, not the live colors: **Compare** shows the live ones, and
-**Reset** returns to the default. **Copy CSS** gives the values to paste in. The
-tool lives in [src/dev/palette-preview/](./src/dev/palette-preview/) and isn't
-part of production builds.
+preview** in the Astro dev toolbar. It starts on the site's palette and retints
+every page, in your browser only: try other accents, warm or cool grays, and in
+light mode cream paper and brown text, with contrast checks for links and muted
+text. **Compare** flips back to the live colors, and **Copy CSS** gives values
+in global.css's shape. The tool lives in
+[src/dev/palette-preview/](./src/dev/palette-preview/) and isn't part of
+production builds.
 
 ### About interests and career timeline
 
@@ -285,7 +289,7 @@ tldr:
 ```
 
 Each `href` must be a fragment linking to an existing heading in the post.
-Omit `tone` for a lavender label, or use `negative` / `positive` for rose / green.
+Omit `tone` for an accent-colored label, or use `negative` / `positive` for rose / green.
 [BlogTldr.astro](./src/components/BlogTldr.astro) uses the existing typewriter
 piece and pause/play control, including still text for reduced motion or no JavaScript.
 Posts without `tldr` are unchanged.
@@ -398,8 +402,8 @@ the text looks the same in the post, in VS Code's preview, and on GitHub.
 
 ### Highlights and pull quotes
 
-To make a key phrase stand out, wrap it in double equals signs. It gets a
-lavender highlighter stroke that draws in as readers scroll to it:
+To make a key phrase stand out, wrap it in double equals signs. It gets an
+accent-colored highlighter stroke that draws in as readers scroll to it:
 
 ```md
 However, ==simply demanding ROI doesn't mean AI tools enable it.==

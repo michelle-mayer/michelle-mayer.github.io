@@ -6,7 +6,7 @@ export const BLOG_CATEGORY_DETAILS = {
   tech: {
     label: 'Tech',
     description: 'Engineering, AI safety, and the people building technology.',
-    coverClass: 'bg-gradient-to-br from-[#ddd6fe] via-[#a78bfa] to-[#5b21b6]',
+    coverClass: 'bg-gradient-to-br from-accent-200 via-accent-400 to-accent-800',
     iconPath: 'M8 6 2 12l6 6m8-12 6 6-6 6M14 4l-4 16',
   },
   research: {
@@ -18,7 +18,7 @@ export const BLOG_CATEGORY_DETAILS = {
   personal: {
     label: 'Personal',
     description: 'Cats, hobbies, everyday discoveries, and life beyond the keyboard.',
-    coverClass: 'bg-gradient-to-br from-[#fde68a] via-[#f9a8d4] to-[#a78bfa]',
+    coverClass: 'bg-gradient-to-br from-[#fde68a] via-[#f9a8d4] to-accent-400',
     iconPath: 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z',
   },
 } satisfies Record<BlogCategory, {

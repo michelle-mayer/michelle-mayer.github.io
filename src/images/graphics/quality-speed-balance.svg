@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="qsb-triangle" viewBox="0 0 480 340">
   <style>
-    .qsb-triangle { --ink: #654bad; --fill-top: #efecff; --fill-bottom: #e0daff; --edge: #b1a2f2; max-width: 480px; margin-inline: auto; font-family: ui-sans-serif, system-ui, sans-serif; }
-    :where(.dark) .qsb-triangle { --ink: #b1a2f2; --fill-top: rgb(156 137 230 / .1); --fill-bottom: rgb(156 137 230 / .24); --edge: #654bad; }
+    .qsb-triangle { --ink: var(--color-accent-700, #654bad); --fill-top: var(--color-accent-100, #efecff); --fill-bottom: var(--color-accent-200, #e0daff); --edge: var(--color-accent-400, #b1a2f2); max-width: 480px; margin-inline: auto; font-family: ui-sans-serif, system-ui, sans-serif; }
+    :where(.dark) .qsb-triangle { --ink: var(--color-accent-400, #b1a2f2); --fill-top: color-mix(in oklab, var(--color-accent-500, #9c89e6) 10%, transparent); --fill-bottom: color-mix(in oklab, var(--color-accent-500, #9c89e6) 24%, transparent); --edge: var(--color-accent-700, #654bad); }
     .qsb-triangle .face { fill: url(#qsb-triangle-fill); stroke: var(--edge); stroke-width: 3; stroke-linejoin: round; }
     .qsb-triangle .top { stop-color: var(--fill-top); }
     .qsb-triangle .bottom { stop-color: var(--fill-bottom); }

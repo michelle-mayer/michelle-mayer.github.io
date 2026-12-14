@@ -18,7 +18,7 @@ import {
 declare global {
   interface Window {
     /** Set by head-script.js, which the palette preview integration inlines into every page. */
-    __palettePreview?: { apply(palette: Pick<Palette, 'css' | 'glows'> | null): void };
+    __palettePreview?: { apply(palette: Pick<Palette, 'css'> | null): void };
   }
 }
 
@@ -79,7 +79,7 @@ const TEMPLATE = `
     <p class="pp-contrast" data-contrast title="WCAG contrast ratios. Body text needs at least 4.5."></p>
     <div class="pp-foot">
       <button type="button" class="pp-chip" data-copy>Copy CSS</button>
-      <button type="button" class="pp-chip" data-reset title="Back to the default palette">Reset</button>
+      <button type="button" class="pp-chip" data-reset title="Back to the site's palette">Reset</button>
       <span class="pp-status" role="status" data-status></span>
     </div>
   </div>
@@ -172,7 +172,7 @@ export default defineToolbarApp({
     const status = find<HTMLElement>('[data-status]');
 
     // Saved even when it matches the live site, so that choice isn't replaced by the defaults.
-    const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify({ settings, css: palette.css, glows: palette.glows }));
+    const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify({ settings, css: palette.css }));
 
     const show = () => {
       window.__palettePreview?.apply(comparing ? null : palette);

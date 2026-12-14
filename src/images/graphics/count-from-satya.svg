@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="count-from-satya" viewBox="0 0 540 380">
   <style>
-    .count-from-satya { --ink: #2c2540; --paper: #fff; --board: #fff; --marker: #654bad; --red: #e03131; max-width: 540px; margin-inline: auto; font-family: "Caveat ASCII", Caveat, "Segoe Print", "Bradley Hand", cursive; font-weight: 700; }
-    :where(.dark) .count-from-satya { --ink: #e4defc; --paper: #101828; --board: #161d2e; --marker: #b1a2f2; --red: #ff8a8a; }
+    .count-from-satya { --ink: var(--color-gray-900, #2c2540); --paper: var(--color-white, #fff); --board: var(--color-white, #fff); --marker: var(--color-accent-700, #654bad); --red: #e03131; max-width: 540px; margin-inline: auto; font-family: "Caveat ASCII", Caveat, "Segoe Print", "Bradley Hand", cursive; font-weight: 700; }
+    :where(.dark) .count-from-satya { --ink: var(--color-gray-100, #e4defc); --paper: var(--color-gray-900, #101828); --board: color-mix(in oklab, var(--color-gray-900, #101828) 70%, var(--color-gray-800, #1e2939)); --marker: var(--color-accent-400, #b1a2f2); --red: #ff8a8a; }
     .count-from-satya .ink { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
     .count-from-satya .thin { stroke-width: 2; }
     .count-from-satya .hair { stroke-width: 5; }

@@ -31,7 +31,6 @@ export async function getStaticPaths() {
         updatedDate: post.data.updatedDate,
         readingTime: getReadingTime(post.body),
         tags: post.data.tags || [],
-        theme: 'lavender',
       };
       paths.push({
         params: { slug: `blog/${post.id}` },
@@ -52,7 +51,6 @@ export async function getStaticPaths() {
         title: `#${tag}`,
         description: `Explore engineering write-ups, homelab notes, career experience, and photography topics on #${tag} by ${siteConfig.author.name}.`,
         tags: [tag],
-        theme: 'lavender',
       };
       paths.push({
         params: { slug: `tags/${tagSlug}` },
@@ -90,7 +88,6 @@ export async function getStaticPaths() {
         siteConfig.site.description,
         defaultTags,
       ),
-      theme: 'lavender',
     },
     about: {
       badge: 'Profile & Background',
@@ -100,7 +97,6 @@ export async function getStaticPaths() {
         siteConfig.author.bio,
         defaultTags,
       ),
-      theme: 'lavender',
     },
     now: {
       badge: 'Living Snapshot',
@@ -110,7 +106,6 @@ export async function getStaticPaths() {
         siteConfig.site.description,
         ['Now', ...defaultTags.slice(0, 3)],
       ),
-      theme: 'lavender',
     },
     log: {
       badge: pagesMap.get('log')?.badge || 'Stream • Changelogs, Status-Updates & Photo Rolls',
@@ -120,7 +115,6 @@ export async function getStaticPaths() {
         'A chronological stream of status-updates, site changelogs, and photo rolls.',
         ['Changelogs', 'Status-Updates', 'Photo Rolls'],
       ),
-      theme: 'lavender',
     },
     blog: {
       badge: 'Blog',
@@ -130,7 +124,6 @@ export async function getStaticPaths() {
         siteConfig.site.description,
         ['Writing', 'Ideas', 'Updates'],
       ),
-      theme: 'lavender',
     },
     photography: {
       badge: 'Visual Gallery',
@@ -140,7 +133,6 @@ export async function getStaticPaths() {
         `Photography gallery by ${siteConfig.author.name}.`,
         ['Photography', 'Architecture', 'Landscapes'],
       ),
-      theme: 'lavender',
     },
     contact: {
       badge: 'Direct Connect',
@@ -150,7 +142,6 @@ export async function getStaticPaths() {
         `Get in touch with ${siteConfig.author.name}.`,
         ['Contact', 'Email'],
       ),
-      theme: 'lavender',
     },
     tags: {
       badge: 'Topic Directory',
@@ -160,7 +151,6 @@ export async function getStaticPaths() {
         'Explore articles, status updates, career experience, and photos by technology, location, and theme.',
         ['Topics', 'Tags', 'Index'],
       ),
-      theme: 'lavender',
     },
     bookshelf: {
       badge: 'Bookshelf',
@@ -170,14 +160,12 @@ export async function getStaticPaths() {
         'Books and podcasts I keep recommending.',
         ['Books', 'Podcasts', 'Recommendations'],
       ),
-      theme: 'lavender',
     },
     default: {
       badge: siteConfig.author.jobTitle,
       title: `${siteConfig.author.name} — ${siteConfig.site.domain}`,
       description: siteConfig.site.description,
       tags: defaultTags,
-      theme: 'lavender',
     },
   };
 
@@ -207,7 +195,6 @@ export async function getStaticPaths() {
         tags: photo.tags || ['Photography'],
         ctaText: 'View Photo',
         photoFilename: photo.filename,
-        theme: 'lavender',
       };
       paths.push({
         params: { slug: `photography/${photo.id}` },

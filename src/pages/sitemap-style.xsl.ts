@@ -1,8 +1,82 @@
 import type { APIRoute } from 'astro';
 import { themeConfig } from '../theme.config';
 
+type Colors = Record<string, string>;
+
+// The page's colors for each site palette (`palette` in theme.config.ts).
+const PALETTE_COLORS = {
+  warm: {
+    light: {
+      'bg-color': '#fdf5e8',
+      'card-bg': '#fffcf7',
+      'text-main': '#462c1b',
+      'text-muted': '#6c5443',
+      'text-faint': '#a89f97',
+      'border-color': '#ebdcc8',
+      'border-subtle': '#f5e9d8',
+      'row-hover': '#f9f0e0',
+      accent: '#b64d3f',
+      'accent-hover': '#9f3b32',
+      'accent-subtle': '#feeae4',
+      'accent-subtle-text': '#7f2f2a',
+      ring: 'rgba(70, 44, 27, 0.06)',
+    },
+    dark: {
+      'bg-color': '#140e09',
+      'card-bg': '#1e1710',
+      'text-main': '#fcfaf8',
+      'text-muted': '#a89f97',
+      'text-faint': '#7a7067',
+      'border-color': '#2f271f',
+      'border-subtle': '#261e17',
+      'row-hover': 'rgba(255, 255, 255, 0.03)',
+      accent: '#db7b6b',
+      'accent-hover': '#e99786',
+      'accent-subtle': 'rgba(219, 123, 107, 0.14)',
+      'accent-subtle-text': '#f6b7a9',
+      ring: 'rgba(255, 255, 255, 0.06)',
+    },
+  },
+  lavender: {
+    light: {
+      'bg-color': '#f9fafb',
+      'card-bg': '#ffffff',
+      'text-main': '#111827',
+      'text-muted': '#4b5563',
+      'text-faint': '#9ca3af',
+      'border-color': '#e5e7eb',
+      'border-subtle': '#f3f4f6',
+      'row-hover': '#f9fafb',
+      accent: '#775dc5',
+      'accent-hover': '#654bad',
+      'accent-subtle': '#efecff',
+      'accent-subtle-text': '#503c8a',
+      ring: 'rgba(17, 24, 39, 0.05)',
+    },
+    dark: {
+      'bg-color': '#0b0f17',
+      'card-bg': '#111827',
+      'text-main': '#f9fafb',
+      'text-muted': '#9ca3af',
+      'text-faint': '#6b7280',
+      'border-color': '#1f2937',
+      'border-subtle': '#1e293b',
+      'row-hover': 'rgba(255, 255, 255, 0.03)',
+      accent: '#9c89e6',
+      'accent-hover': '#b1a2f2',
+      'accent-subtle': 'rgba(156, 137, 230, 0.14)',
+      'accent-subtle-text': '#c9bffc',
+      ring: 'rgba(255, 255, 255, 0.06)',
+    },
+  },
+} satisfies Record<typeof themeConfig.palette, { light: Colors; dark: Colors }>;
+
+const cssVars = (colors: Colors, indent: string) =>
+  Object.entries(colors).map(([name, value]) => `${indent}--${name}: ${value};`).join('\n');
+
 export const GET: APIRoute = () => {
   const domain = themeConfig.site.domain;
+  const colors = PALETTE_COLORS[themeConfig.palette];
 
   const xsl = `<?xml version="1.0" encoding="utf-8"?>
 <xsl:stylesheet version="1.0" 
@@ -23,36 +97,12 @@ export const GET: APIRoute = () => {
         </title>
         <style>
           :root {
-            --bg-color: #f9fafb;
-            --card-bg: #ffffff;
-            --text-main: #111827;
-            --text-muted: #4b5563;
-            --text-faint: #9ca3af;
-            --border-color: #e5e7eb;
-            --border-subtle: #f3f4f6;
-            --row-hover: #f9fafb;
-            --accent: #775dc5;
-            --accent-hover: #654bad;
-            --accent-subtle: #efecff;
-            --accent-subtle-text: #503c8a;
-            --ring: rgba(17, 24, 39, 0.05);
+${cssVars(colors.light, '            ')}
           }
 
           @media (prefers-color-scheme: dark) {
             :root {
-              --bg-color: #0b0f17;
-              --card-bg: #111827;
-              --text-main: #f9fafb;
-              --text-muted: #9ca3af;
-              --text-faint: #6b7280;
-              --border-color: #1f2937;
-              --border-subtle: #1e293b;
-              --row-hover: rgba(255, 255, 255, 0.03);
-              --accent: #9c89e6;
-              --accent-hover: #b1a2f2;
-              --accent-subtle: rgba(156, 137, 230, 0.14);
-              --accent-subtle-text: #c9bffc;
-              --ring: rgba(255, 255, 255, 0.06);
+${cssVars(colors.dark, '              ')}
             }
           }
 

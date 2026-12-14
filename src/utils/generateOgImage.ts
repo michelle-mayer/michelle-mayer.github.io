@@ -9,6 +9,7 @@ import { formatSiteDate } from './dates';
 
 export type OgTheme =
   | 'lavender'
+  | 'terracotta'
   | 'sage'
   | 'amber'
   | 'indigo'
@@ -17,6 +18,41 @@ export type OgTheme =
   | 'fuchsia'
   | 'blue'
   | 'violet';
+
+/** Background and text colors of the dark card. */
+export interface OgNeutrals {
+  background: string;
+  text: string;
+  title: string;
+  brand: string;
+  meta: string;
+  description: string;
+  domain: string;
+  separator: string;
+}
+
+const SLATE_NEUTRALS: OgNeutrals = {
+  background: '#090d16',
+  text: '#f8fafc',
+  title: '#ffffff',
+  brand: '#e2e8f0',
+  meta: '#cbd5e1',
+  description: '#94a3b8',
+  domain: '#64748b',
+  separator: '#475569',
+};
+
+/** Espresso and cream, after the warm site palette's grays. */
+const ESPRESSO_NEUTRALS: OgNeutrals = {
+  background: '#140e09',
+  text: '#fdf5e8',
+  title: '#fffcf7',
+  brand: '#ebe6e2',
+  meta: '#dad4ce',
+  description: '#a89f97',
+  domain: '#7a7067',
+  separator: '#5c524a',
+};
 
 export interface OgThemeColors {
   primary: string;
@@ -27,6 +63,8 @@ export interface OgThemeColors {
   badgeBg: string;
   badgeBorder: string;
   buttonText: string;
+  /** Defaults to slate. */
+  neutrals?: OgNeutrals;
 }
 
 export const OG_THEMES: Record<OgTheme, OgThemeColors> = {
@@ -39,6 +77,17 @@ export const OG_THEMES: Record<OgTheme, OgThemeColors> = {
     badgeBg: 'rgba(156, 137, 230, 0.12)',
     badgeBorder: 'rgba(156, 137, 230, 0.35)',
     buttonText: '#0f172a',
+  },
+  terracotta: {
+    primary: '#db7b6b',
+    light: '#f6b7a9',
+    dark: '#b64d3f',
+    glow1: 'rgba(219, 123, 107, 0.28)',
+    glow2: 'rgba(240, 188, 124, 0.12)',
+    badgeBg: 'rgba(219, 123, 107, 0.12)',
+    badgeBorder: 'rgba(219, 123, 107, 0.35)',
+    buttonText: '#1e1710',
+    neutrals: ESPRESSO_NEUTRALS,
   },
   sage: {
     primary: '#6ca37a',
@@ -122,8 +171,11 @@ export const OG_THEMES: Record<OgTheme, OgThemeColors> = {
   },
 };
 
+/** The OG theme for the site palette (`palette` in theme.config.ts). */
+const SITE_OG_THEME: OgTheme = themeConfig.palette === 'lavender' ? 'lavender' : 'terracotta';
+
 export function resolveOgTheme(theme?: OgTheme): OgTheme {
-  return theme && OG_THEMES[theme] ? theme : 'lavender';
+  return theme && OG_THEMES[theme] ? theme : SITE_OG_THEME;
 }
 
 export interface OgImageProps {
@@ -431,6 +483,7 @@ function buildOgCardVdom(props: OgImageProps, polaroid?: PolaroidThumbnail | nul
 
   const activeTheme = resolveOgTheme(theme);
   const t = OG_THEMES[activeTheme];
+  const n = t.neutrals ?? SLATE_NEUTRALS;
   const showCompass = themeConfig.logo.showCompass ?? true;
 
   // Responsive font size based on title length
@@ -475,13 +528,13 @@ function buildOgCardVdom(props: OgImageProps, polaroid?: PolaroidThumbnail | nul
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: '56px 64px',
-        backgroundColor: '#090d16',
+        backgroundColor: n.background,
         backgroundImage: `
           radial-gradient(circle at 88% 12%, ${t.glow1} 0%, ${t.glow2} 35%, transparent 70%),
           radial-gradient(circle at 10% 95%, ${t.glow1} 0%, transparent 60%)
         `,
         fontFamily: 'Inter',
-        color: '#f8fafc',
+        color: n.text,
         boxSizing: 'border-box',
         position: 'relative',
       },
@@ -554,7 +607,7 @@ function buildOgCardVdom(props: OgImageProps, polaroid?: PolaroidThumbnail | nul
                     display: 'flex',
                     alignItems: 'center',
                     gap: '12px',
-                    color: '#e2e8f0',
+                    color: n.brand,
                     fontSize: '15px',
                     fontWeight: 600,
                     letterSpacing: '0.18em',
@@ -582,7 +635,7 @@ function buildOgCardVdom(props: OgImageProps, polaroid?: PolaroidThumbnail | nul
                             props: {
                               points: '12,22 9,12 15,12',
                               fill: 'none',
-                              stroke: '#cbd5e1',
+                              stroke: n.meta,
                               strokeWidth: '1.5',
                             },
                           },
@@ -593,7 +646,7 @@ function buildOgCardVdom(props: OgImageProps, polaroid?: PolaroidThumbnail | nul
                     {
                       type: 'span',
                       props: {
-                        style: { color: '#64748b', fontWeight: 400, letterSpacing: 'normal' },
+                        style: { color: n.domain, fontWeight: 400, letterSpacing: 'normal' },
                         children: `•  ${themeConfig.site.domain}`,
                       },
                     },
@@ -636,7 +689,7 @@ function buildOgCardVdom(props: OgImageProps, polaroid?: PolaroidThumbnail | nul
                               fontSize: titleFontSize,
                               fontWeight: 700,
                               lineHeight: 1.15,
-                              color: '#ffffff',
+                              color: n.title,
                               margin: 0,
                               letterSpacing: '-0.025em',
                             },
@@ -651,7 +704,7 @@ function buildOgCardVdom(props: OgImageProps, polaroid?: PolaroidThumbnail | nul
                                   fontSize: '19px',
                                   fontWeight: 400,
                                   lineHeight: 1.45,
-                                  color: '#94a3b8',
+                                  color: n.description,
                                   margin: 0,
                                 },
                                 children: description,
@@ -705,7 +758,7 @@ function buildOgCardVdom(props: OgImageProps, polaroid?: PolaroidThumbnail | nul
                         fontSize: titleFontSize,
                         fontWeight: 700,
                         lineHeight: 1.18,
-                        color: '#ffffff',
+                        color: n.title,
                         margin: 0,
                         letterSpacing: '-0.025em',
                       },
@@ -720,7 +773,7 @@ function buildOgCardVdom(props: OgImageProps, polaroid?: PolaroidThumbnail | nul
                             fontSize: '22px',
                             fontWeight: 400,
                             lineHeight: 1.48,
-                            color: '#94a3b8',
+                            color: n.description,
                             margin: 0,
                           },
                           children: description,
@@ -751,7 +804,7 @@ function buildOgCardVdom(props: OgImageProps, polaroid?: PolaroidThumbnail | nul
                     display: 'flex',
                     alignItems: 'center',
                     gap: '14px',
-                    color: '#cbd5e1',
+                    color: n.meta,
                     fontSize: '15px',
                     fontWeight: 500,
                   },
@@ -761,7 +814,7 @@ function buildOgCardVdom(props: OgImageProps, polaroid?: PolaroidThumbnail | nul
                         ? {
                             type: 'span',
                             props: {
-                              style: { color: '#475569', margin: '0 2px' },
+                              style: { color: n.separator, margin: '0 2px' },
                               children: '•',
                             },
                           }
@@ -787,7 +840,7 @@ function buildOgCardVdom(props: OgImageProps, polaroid?: PolaroidThumbnail | nul
                           {
                             type: 'span',
                             props: {
-                              style: { color: '#475569', margin: '0 2px' },
+                              style: { color: n.separator, margin: '0 2px' },
                               children: '•',
                             },
                           },

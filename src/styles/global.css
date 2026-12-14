@@ -9,19 +9,155 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Site accent (Lavender). Every `accent-*` utility reads from this scale; retint it here. */
+/* Site palette. Every `accent-*` and `gray-*` utility reads from these scales. The warm palette
+   is the default; `palette: 'lavender'` in theme.config.ts switches to the original lavender one,
+   saved below. To try other palettes first, use the dev toolbar's Palette preview, whose
+   Copy CSS gives values in this shape. */
 @theme {
-  --color-accent-50: #f7f6fe;
-  --color-accent-100: #efecff;
-  --color-accent-200: #e0daff;
-  --color-accent-300: #c9bffc;
-  --color-accent-400: #b1a2f2;
-  --color-accent-500: #9c89e6;
-  --color-accent-600: #775dc5;
-  --color-accent-700: #654bad;
-  --color-accent-800: #503c8a;
-  --color-accent-900: #3f316c;
-  --color-accent-950: #241b41;
+  /* Terracotta accent (hue 31). */
+  --color-accent-50: #fdf5f2;
+  --color-accent-100: #feeae4;
+  --color-accent-200: #fdd6cb;
+  --color-accent-300: #f6b7a9;
+  --color-accent-400: #e99786;
+  --color-accent-500: #db7b6b;
+  --color-accent-600: #b64d3f;
+  --color-accent-700: #9f3b32;
+  --color-accent-800: #7f2f2a;
+  --color-accent-900: #632724;
+  --color-accent-950: #3b1514;
+
+  /* Warm grays in place of Tailwind's blue-grays. */
+  --color-gray-50: #fcfaf8;
+  --color-gray-100: #f7f3f1;
+  --color-gray-200: #ebe6e2;
+  --color-gray-300: #dad4ce;
+  --color-gray-400: #a89f97;
+  --color-gray-500: #7a7067;
+  --color-gray-600: #5c524a;
+  --color-gray-700: #483e36;
+  --color-gray-800: #2f271f;
+  --color-gray-900: #1e1710;
+  --color-gray-950: #0b0604;
+
+  /* Light-mode page color for the body, header, and footer. */
+  --color-paper: #fdf5e8;
+}
+
+@layer theme {
+  :root {
+    /* Background glow tints (AmbientGlow.astro), as RGB triples for light and dark mode. */
+    --glow-primary-light: 244, 118, 97;
+    --glow-primary-dark: 232, 51, 27;
+    --glow-secondary-light: 255, 168, 190;
+    --glow-secondary-dark: 183, 81, 112;
+    --glow-tertiary-light: 240, 188, 124;
+    --glow-tertiary-dark: 230, 158, 60;
+    /* The trailing colors of the card hover border. */
+    --beam-glint: #ffa8be;
+    --beam-glint-pale: #ffcfda;
+  }
+
+  /* Light mode: cream cards, fills and borders a shade below the paper, and brown text. Dark mode
+     keeps the grays above. */
+  :root:not([data-palette='lavender'], .dark) {
+    --color-white: #fffcf7;
+    --color-gray-50: #f9f0e0;
+    --color-gray-100: #f5e9d8;
+    --color-gray-200: #ebdcc8;
+    --color-gray-300: #dbc9b4;
+    --color-gray-500: #766356;
+    --color-gray-600: #6c5443;
+    --color-gray-700: #5f4331;
+    --color-gray-800: #513423;
+    --color-gray-900: #462c1b;
+    --color-gray-950: #321d11;
+    --color-slate-900: #462c1b;
+    /* About page interest chips, blended into the paper. */
+    --color-rose-50: color-mix(in oklab, oklch(96.9% 0.015 12.422) 55%, #f5e9d8);
+    --color-sky-50: color-mix(in oklab, oklch(97.7% 0.013 236.62) 55%, #f5e9d8);
+    --color-emerald-50: color-mix(in oklab, oklch(97.9% 0.021 166.113) 55%, #f5e9d8);
+    --color-violet-50: color-mix(in oklab, oklch(96.9% 0.016 293.756) 55%, #f5e9d8);
+  }
+
+  /* Lavender, the original palette, with Tailwind's grays and a white page. */
+  :root[data-palette='lavender'] {
+    --color-accent-50: #f7f6fe;
+    --color-accent-100: #efecff;
+    --color-accent-200: #e0daff;
+    --color-accent-300: #c9bffc;
+    --color-accent-400: #b1a2f2;
+    --color-accent-500: #9c89e6;
+    --color-accent-600: #775dc5;
+    --color-accent-700: #654bad;
+    --color-accent-800: #503c8a;
+    --color-accent-900: #3f316c;
+    --color-accent-950: #241b41;
+    --color-gray-50: #f9fafb;
+    --color-gray-100: #f3f4f6;
+    --color-gray-200: #e5e7eb;
+    --color-gray-300: #d1d5dc;
+    --color-gray-400: #99a1af;
+    --color-gray-500: #6a7282;
+    --color-gray-600: #4a5565;
+    --color-gray-700: #364153;
+    --color-gray-800: #1e2939;
+    --color-gray-900: #101828;
+    --color-gray-950: #030712;
+    --color-paper: #fff;
+    --glow-primary-light: 167, 139, 250;
+    --glow-primary-dark: 139, 92, 246;
+    --glow-secondary-light: 249, 168, 212;
+    --glow-secondary-dark: 168, 85, 150;
+    --glow-tertiary-light: 125, 211, 252;
+    --glow-tertiary-dark: 56, 189, 248;
+    --beam-glint: #f9a8d4;
+    --beam-glint-pale: #fbcfe8;
+  }
+}
+
+/* The typography plugin compiles fixed gray values, so point prose at the gray scale to follow
+   the palette. Prose in dark mode always uses `dark:prose-invert`. */
+.prose,
+.log-prose {
+  --tw-prose-body: var(--color-gray-700);
+  --tw-prose-headings: var(--color-gray-900);
+  --tw-prose-lead: var(--color-gray-600);
+  --tw-prose-links: var(--color-gray-900);
+  --tw-prose-bold: var(--color-gray-900);
+  --tw-prose-counters: var(--color-gray-500);
+  --tw-prose-bullets: var(--color-gray-300);
+  --tw-prose-hr: var(--color-gray-200);
+  --tw-prose-quotes: var(--color-gray-900);
+  --tw-prose-quote-borders: var(--color-gray-200);
+  --tw-prose-captions: var(--color-gray-500);
+  --tw-prose-kbd: var(--color-gray-900);
+  --tw-prose-code: var(--color-gray-900);
+  --tw-prose-pre-code: var(--color-gray-200);
+  --tw-prose-pre-bg: var(--color-gray-800);
+  --tw-prose-th-borders: var(--color-gray-300);
+  --tw-prose-td-borders: var(--color-gray-200);
+}
+
+.dark .prose,
+.dark .log-prose {
+  --tw-prose-body: var(--color-gray-300);
+  --tw-prose-headings: var(--color-white);
+  --tw-prose-lead: var(--color-gray-400);
+  --tw-prose-links: var(--color-white);
+  --tw-prose-bold: var(--color-white);
+  --tw-prose-counters: var(--color-gray-400);
+  --tw-prose-bullets: var(--color-gray-600);
+  --tw-prose-hr: var(--color-gray-700);
+  --tw-prose-quotes: var(--color-gray-100);
+  --tw-prose-quote-borders: var(--color-gray-700);
+  --tw-prose-captions: var(--color-gray-400);
+  --tw-prose-kbd: var(--color-white);
+  --tw-prose-code: var(--color-white);
+  --tw-prose-pre-code: var(--color-gray-300);
+  --tw-prose-pre-bg: rgb(0 0 0 / 50%);
+  --tw-prose-th-borders: var(--color-gray-600);
+  --tw-prose-td-borders: var(--color-gray-700);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -174,10 +310,10 @@
     from var(--border-beam-angle),
     transparent 0deg,
     transparent 45deg,
-    #e0daff 75deg,
-    #9c89e6 95deg,
-    #f9a8d4 115deg,
-    #fbcfe8 130deg,
+    var(--color-accent-200) 75deg,
+    var(--color-accent-500) 95deg,
+    var(--beam-glint) 115deg,
+    var(--beam-glint-pale) 130deg,
     transparent 155deg,
     transparent 360deg
   );
