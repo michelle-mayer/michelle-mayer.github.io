@@ -17,7 +17,7 @@ export interface Book {
   url?: string;
   /** A line or two on why you recommend it. Shown in the note when someone picks the book. */
   review: string;
-  /** One of my top picks: a "Top pick!" tag is taped to the shelf under it. */
+  /** One of my top picks: its cover gets a round "Top pick!" sticker. */
   topPick?: boolean;
   ps?: PostScript;
 }
@@ -46,12 +46,15 @@ export interface Podcast {
   review: string;
   /** Favorite episodes, in listening order. One shows as "Start with"; more as "My favorite episodes". */
   episodes?: Episode[];
-  /** One of my top picks: a "Top pick!" tag is taped to the shelf under it. */
+  /** One of my top picks: its cover gets a round "Top pick!" sticker. */
   topPick?: boolean;
   ps?: PostScript;
 }
 
-/** Books on the `/bookshelf/` page, in shelf order. */
+/**
+ * Books on the `/bookshelf/` page, in shelf order. When the shelf can't fit them all (it shows less on
+ * small screens), the last ones stand in a crate at its end.
+ */
 export const books: Book[] = [
   {
     title: 'The Culture Map',
@@ -67,7 +70,10 @@ export const books: Book[] = [
   },
 ];
 
-/** Podcasts on the `/bookshelf/` page, in shelf order. */
+/**
+ * Podcasts on the `/bookshelf/` page, in shelf order. When the shelf can't fit them all (it shows less
+ * on small screens), the last ones stand in a crate at its end.
+ */
 export const podcasts: Podcast[] = [
   {
     title: 'Tiny Revolutions',

@@ -19,19 +19,29 @@ const signTitle = signRest.join(' ');
 // Where things sit in the painted scene, in pixels of the 1536×1024 artwork. The day and night
 // paintings share one layout; re-measure these if the artwork changes.
 const SCENE = { width: 1536, height: 1024 };
+// Covers stand a little back from each shelf's front edge. Each shelf's name hangs on a little sign
+// from the underside of the board above it (`hang`), at `label`, or else near the left end of the
+// part of the shelf that shows.
 const SHELVES = {
-  books: { left: 268, right: 1005, base: 408 }, // upper compartment, up to where Chester sleeps
-  podcasts: { left: 478, right: 1245, base: 750 }, // lower compartment, after Milo
+  books: { left: 268, right: 1005, base: 401, hang: 120 }, // upper compartment, up to where Chester sleeps
+  podcasts: { left: 478, right: 1245, base: 746, hang: 426, label: 300 }, // lower compartment, after Milo; its sign hangs over him
 };
 const CATS = [
-  { name: 'Chester', where: 'the top shelf', box: [1018, 278, 1262, 392], zzz: '8%' },
-  { name: 'Milo', where: 'the bottom shelf', box: [243, 650, 465, 748], zzz: '80%' },
+  { name: 'Chester', where: 'the top shelf', box: [1018, 278, 1262, 392], zzz: '8%', row: 'top' },
+  { name: 'Milo', where: 'the bottom shelf', box: [243, 650, 465, 748], zzz: '80%', row: 'bottom' },
 ];
 // The shop window shows the painting from the top of the bookcase to its base, and never less than
 // `minWidth` of it, so the whole bookcase always shows. The hanging sign comes down to just above
 // the tallest books (a little higher on phones, which show the painting's full height).
-const WINDOW = { top: 30, bottom: 870, minWidth: 1200, signBottom: 188, signBottomPhone: 166 };
-const windowStyle = `--win-top:${WINDOW.top};--win-bottom:${WINDOW.bottom};--win-min-w:${WINDOW.minWidth};--sign-y:${WINDOW.signBottom};--sign-y-phone:${WINDOW.signBottomPhone}`;
+const WINDOW = { top: 30, bottom: 870, minWidth: 1200, signBottom: 188, signBottomPhone: 150 };
+// Phones keep the painting's full height, usually too narrow for the whole bookcase, so the top shelf
+// shows the slice that ends just past Chester and the bottom shelf the slice that starts at Milo:
+// both cats show with no sideways scrolling. The slices meet at the bottom edge of the middle shelf
+// board. A window with room for more starts both slices further left, down to the painting's left
+// edge. The styles repeat this media query.
+const PHONE = { seam: 426, topRight: 1268, bottomLeft: 243 };
+const PHONE_QUERY = '(max-width: 767px), (orientation: portrait) and (pointer: coarse)';
+const windowStyle = `--win-top:${WINDOW.top};--win-bottom:${WINDOW.bottom};--win-min-w:${WINDOW.minWidth};--sign-y:${WINDOW.signBottom};--sign-y-phone:${WINDOW.signBottomPhone};--seam:${PHONE.seam};--top-right:${PHONE.topRight};--bottom-left:${PHONE.bottomLeft}`;
 const TILTS = [-4, 3, -2, 4, -3, 2];
 
 const [day, night] = await Promise.all(
@@ -46,14 +56,6 @@ const shelfBooks = await Promise.all(
 );
 const shelfPodcasts = await Promise.all(
   podcasts.map(async (podcast, i) => ({ ...podcast, id: `podcast-${i + 1}`, image: await podcastArtwork(podcast) }))
-);
-
-// Each top pick gets a "Top pick!" tag taped to the shelf under it, each with its own washi tape.
-const WASHI = ['#e8919f', '#8fbf9a', '#ecc562', '#8fb8e0', '#b9a3e3', '#f0a57a'];
-const tagStyles = new Map(
-  [...shelfBooks, ...shelfPodcasts]
-    .filter((pick) => pick.topPick)
-    .map((pick, i) => [pick.id, `--washi:${WASHI[i % WASHI.length]};--tag-tilt:${i % 2 ? 3 : -3}deg;--tape-tilt:${i % 2 ? 5 : -6}deg`])
 );
 
 // Every pick opens the same note: a book, or a show with its favorite episodes.
@@ -103,20 +105,42 @@ const notes: Note[] = [
   }),
 ];
 
-// Covers shrink as a shelf fills up. Sizes are in cqw (1% of the scene's width), and each shelf
-// reserves room for its chalkboard sign.
+// Covers shrink as a shelf fills up, down to a floor; past that, the last picks stand in a crate at
+// the end of the shelf. How much of a shelf shows depends on the screen, so the layout script plans
+// each shelf when the page loads and whenever it's resized. Sizes are in cqw (1% of the scene's
+// width): `max` and `min` are a cover's height, `w` its width per unit of height (a record's counts
+// the vinyl peeking out of its sleeve), `gap` the space between covers, and `span` how much wider a
+// crate is than the widest cover in it.
 const cqw = (px: number) => (px * 100) / SCENE.width;
-const bookAspects = shelfBooks.map((book) => (book.image ? book.image.width / book.image.height : 2 / 3));
-const bookRoom = cqw(SHELVES.books.right - SHELVES.books.left) - 7 - bookAspects.length;
-const bookSize = Math.min(13.5, bookRoom / (bookAspects.reduce((sum, aspect) => sum + aspect, 0) || 1));
-const recordRoom = cqw(SHELVES.podcasts.right - SHELVES.podcasts.left) - 8.6 - shelfPodcasts.length * 1.2;
-const recordSize = Math.min(12.5, recordRoom / (shelfPodcasts.length * 1.3 || 1));
-if (bookSize < 7 || recordSize < 7) {
-  console.warn('[bookshelf] A shelf is crowded, so its covers are shrinking to fit. It may be time for another shelf.');
-}
+const BOOK = { max: 13.5, min: 10.5, gap: 1, span: 1.36 };
+const RECORD = { max: 12.5, min: 8.5, gap: 1.2, span: 1.24, w: 1.3 };
 
-const shelfStyle = (shelf: { left: number; right: number; base: number }, size: number) =>
-  `--left:${shelf.left};--right:${shelf.right};--base:${shelf.base};--size:${size.toFixed(2)}cqw`;
+const bookAspects = shelfBooks.map((book) => (book.image ? book.image.width / book.image.height : 2 / 3));
+const recordWidths = shelfPodcasts.map(() => RECORD.w);
+
+interface Shelf {
+  left: number;
+  right: number;
+  base: number;
+  hang: number;
+  label?: number;
+}
+type Sizes = { max: number; min: number; gap: number; span: number };
+
+// The size every cover on a whole shelf would need: the first paint's, and the size when scripts are off.
+const fitSize = (widths: number[], room: number, { max, min, gap }: Sizes) =>
+  Math.max(min, Math.min(max, (room - Math.max(0, widths.length - 1) * gap) / (widths.reduce((sum, width) => sum + width, 0) || 1)));
+
+const shelfStyle = (shelf: Shelf, sizes: Sizes, widths: number[]) =>
+  [
+    `--left:${shelf.left};--right:${shelf.right};--base:${shelf.base};--hang-y:${shelf.hang}`,
+    shelf.label ? `--label-x:${shelf.label}` : '',
+    `--gap:${sizes.gap}cqw;--crate-span:${sizes.span}`,
+    `--size:${fitSize(widths, cqw(shelf.right - shelf.left), sizes).toFixed(2)}cqw`,
+  ]
+    .filter(Boolean)
+    .join(';');
+const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringify({ left: shelf.left, right: shelf.right, max, min, gap, span });
 ---
 
 <BaseLayout
@@ -128,7 +152,7 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
   <SectionNav slot="breadcrumb-extra" />
 
   <div class="storefront-wrap">
-    <section class="storefront" aria-labelledby="bookshelf-title" style={windowStyle}>
+    <section class="storefront" aria-labelledby="bookshelf-title" style={windowStyle} data-phone-query={PHONE_QUERY}>
       <header class="shop-sign">
         <div class="shop-sign-swing" data-sign-swing>
           <div class="shop-sign-board">
@@ -144,28 +168,33 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
         <p class="shop-plaque">
           <span class="hint-hover">Pick a cover to read my note</span>
           <span class="hint-touch">Tap a cover to read my note</span>
-          <span class="hint-swipe">Swipe to browse · tap a cover</span>
+          <span class="hint-swipe">Flip a crate · tap a cover</span>
         </p>
       </div>
 
       <div class="shop-window" data-shop-window>
         <div class="bookshelf-scene" style={`--day:url("${day.src}");--night:url("${night.src}")`}>
           {shelfBooks.length > 0 && (
-            <section class="shelf shelf-books" aria-labelledby="shelf-books" style={shelfStyle(SHELVES.books, bookSize)}>
-              <h2 id="shelf-books" class="chalk-sign">Books</h2>
+            <section
+              class="shelf shelf-books"
+              aria-labelledby="shelf-books"
+              style={shelfStyle(SHELVES.books, BOOK, bookAspects)}
+              data-shelf
+              data-plan={shelfPlan(SHELVES.books, BOOK)}
+              data-row="top"
+              data-noun="book"
+            >
+              <h2 id="shelf-books" class="shelf-label"><span class="shelf-label-board"><span>Books</span></span></h2>
               <ul role="list" class="shelf-items">
-                {shelfBooks.map((book) => (
-                  <li class="shelf-item book" style={`--tilt:${book.tilt}deg`}>
+                {shelfBooks.map((book, i) => (
+                  <li
+                    class="shelf-item book"
+                    style={`--tilt:${book.tilt}deg;--aspect:${bookAspects[i].toFixed(3)}`}
+                    data-w={bookAspects[i].toFixed(3)}
+                    data-aspect={bookAspects[i].toFixed(3)}
+                  >
                     <button type="button" class="shelf-pick" aria-expanded="false" aria-controls={`note-${book.id}`} data-pick>
                       <span class="sr-only">{book.title} by {book.author}{book.topPick && ', top pick'}</span>
-                      {book.topPick && (
-                        <span class="pick-tag" aria-hidden="true" style={tagStyles.get(book.id)}>
-                          <span class="pick-tag-card">
-                            <span class="pick-tag-line"><span class="pick-tag-star">★</span>{' '}Top</span>{' '}
-                            <span class="pick-tag-line">pick!</span>
-                          </span>
-                        </span>
-                      )}
                     </button>
                     {book.image ? (
                       <img
@@ -179,29 +208,50 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
                     ) : (
                       <span class="book-cover book-plain" aria-hidden="true">{book.title}</span>
                     )}
-                    <span class="book-spine" aria-hidden="true"></span>
+                    <span class="book-spine" aria-hidden="true">
+                      {book.topPick && (
+                        <span class="pick-sticker">
+                          <span class="pick-sticker-text"><span class="pick-sticker-star">★</span>Top<br />pick!</span>
+                        </span>
+                      )}
+                    </span>
                   </li>
                 ))}
               </ul>
+              <div class="crate" data-crate>
+                <span class="crate-inside" aria-hidden="true"></span>
+                <span class="crate-front" aria-hidden="true"></span>
+                <div class="crate-controls">
+                  <button type="button" class="crate-btn" aria-label="Previous book" data-crate-prev><span aria-hidden="true">‹</span></button>
+                  <span class="crate-count" aria-hidden="true" data-crate-count></span>
+                  <button type="button" class="crate-btn" aria-label="Next book" data-crate-next><span aria-hidden="true">›</span></button>
+                </div>
+                <span class="sr-only" aria-live="polite" data-crate-status></span>
+              </div>
             </section>
           )}
 
           {shelfPodcasts.length > 0 && (
-            <section class="shelf shelf-podcasts" aria-labelledby="shelf-podcasts" style={shelfStyle(SHELVES.podcasts, recordSize)}>
-              <h2 id="shelf-podcasts" class="chalk-sign">Podcasts</h2>
+            <section
+              class="shelf shelf-podcasts"
+              aria-labelledby="shelf-podcasts"
+              style={shelfStyle(SHELVES.podcasts, RECORD, recordWidths)}
+              data-shelf
+              data-plan={shelfPlan(SHELVES.podcasts, RECORD)}
+              data-row="bottom"
+              data-noun="podcast"
+            >
+              <h2 id="shelf-podcasts" class="shelf-label"><span class="shelf-label-board"><span>Podcasts</span></span></h2>
               <ul role="list" class="shelf-items">
                 {shelfPodcasts.map((podcast) => (
-                  <li class="shelf-item record" style={podcast.image && `--art:url("${podcast.image.src}")`}>
+                  <li
+                    class="shelf-item record"
+                    style={podcast.image && `--art:url("${podcast.image.src}")`}
+                    data-w={RECORD.w}
+                    data-aspect="1"
+                  >
                     <button type="button" class="shelf-pick" aria-expanded="false" aria-controls={`note-${podcast.id}`} data-pick>
                       <span class="sr-only">{podcast.title} podcast{podcast.topPick && ', top pick'}</span>
-                      {podcast.topPick && (
-                        <span class="pick-tag" aria-hidden="true" style={tagStyles.get(podcast.id)}>
-                          <span class="pick-tag-card">
-                            <span class="pick-tag-line"><span class="pick-tag-star">★</span>{' '}Top</span>{' '}
-                            <span class="pick-tag-line">pick!</span>
-                          </span>
-                        </span>
-                      )}
                     </button>
                     <span class="record-vinyl" aria-hidden="true"></span>
                     <span class="record-sleeve" aria-hidden="true">
@@ -216,10 +266,25 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
                       ) : (
                         <span class="record-plain">{podcast.title}</span>
                       )}
+                      {podcast.topPick && (
+                        <span class="pick-sticker">
+                          <span class="pick-sticker-text"><span class="pick-sticker-star">★</span>Top<br />pick!</span>
+                        </span>
+                      )}
                     </span>
                   </li>
                 ))}
               </ul>
+              <div class="crate" data-crate>
+                <span class="crate-inside" aria-hidden="true"></span>
+                <span class="crate-front" aria-hidden="true"></span>
+                <div class="crate-controls">
+                  <button type="button" class="crate-btn" aria-label="Previous podcast" data-crate-prev><span aria-hidden="true">‹</span></button>
+                  <span class="crate-count" aria-hidden="true" data-crate-count></span>
+                  <button type="button" class="crate-btn" aria-label="Next podcast" data-crate-next><span aria-hidden="true">›</span></button>
+                </div>
+                <span class="sr-only" aria-live="polite" data-crate-status></span>
+              </div>
             </section>
           )}
 
@@ -230,6 +295,7 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
               role="img"
               aria-label={`${cat.name}, napping on ${cat.where}`}
               style={`--x1:${cat.box[0]};--y1:${cat.box[1]};--x2:${cat.box[2]};--y2:${cat.box[3]};--zzz:${cat.zzz}`}
+              data-row={cat.row}
             >
               <span class="cat-z" aria-hidden="true">z</span>
               <span class="cat-z" aria-hidden="true">z</span>
@@ -351,13 +417,114 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
       <div class="awning" aria-hidden="true"></div>
     </section>
   </div>
+
+  <script is:inline>
+    // Plans the shelves before the first paint, and again whenever the window changes size. On the
+    // part of each shelf that shows, every pick stands if it can at no less than its smallest size;
+    // if not, a crate stands at the end of the shelf, as many picks as fit stand beside it, and the
+    // rest go in it. Then each shelf's sign is hung clear of the shop sign. The shelf script below
+    // restacks the crates on "bookshelf:layout".
+    (() => {
+      const storefront = document.querySelector('[data-phone-query]');
+      const glass = storefront && storefront.querySelector('[data-shop-window]');
+      const scene = storefront && storefront.querySelector('.bookshelf-scene');
+      const sign = storefront && storefront.querySelector('.shop-sign');
+      if (!glass || !scene || !sign) return;
+      const shelves = [...storefront.querySelectorAll('[data-shelf]')];
+      const EDGE = 12; // painting pixels kept clear of the window frame
+
+      // Positions are in pixels of the painting; sizes in cqw, 1% of the scene's width.
+      const plan = (shelf, box, view, topShift) => {
+        const p = JSON.parse(shelf.dataset.plan);
+        const px = view.width / 1536;
+        const shift = shelf.dataset.row === 'top' ? topShift : 0;
+        const left = Math.max(p.left, (box.left - view.left + shift) / px + EDGE);
+        const right = Math.max(left, Math.min(p.right, (box.right - view.left + shift) / px - EDGE));
+        const room = ((right - left) * 100) / 1536;
+        const items = [...shelf.querySelectorAll('.shelf-item')];
+        const widths = items.map((item) => Number(item.dataset.w));
+        // The size at which the first n covers fill a space.
+        const fill = (n, space) => (space - Math.max(0, n - 1) * p.gap) / (widths.slice(0, n).reduce((sum, w) => sum + w, 0) || 1);
+        const size = fill(items.length, room);
+        if (size >= p.min) return { left, right, items, onShelf: items.length, size: Math.min(p.max, size) };
+        // A crate can be bigger than the covers (phones want one big enough to flip with a thumb),
+        // but never wider than the shelf.
+        const aspect = Math.max(...items.map((item) => Number(item.dataset.aspect)));
+        const crateMin = parseFloat(getComputedStyle(shelf).getPropertyValue('--crate-min')) || 0;
+        const crateH = Math.min(Math.max(p.min, crateMin), room / (p.span * aspect));
+        const space = room - p.span * aspect * crateH - p.gap;
+        let onShelf = 0;
+        while (onShelf < items.length && fill(onShelf + 1, space) >= p.min) onShelf++;
+        return { left, right, items, onShelf, size: onShelf ? Math.min(p.max, fill(onShelf, space)) : p.min, crateH };
+      };
+
+      const layout = () => {
+        if (storefront.classList.contains('has-note')) return;
+        const box = glass.getBoundingClientRect();
+        const view = scene.getBoundingClientRect();
+        if (!view.width || !box.width) return;
+        const topShift = parseFloat(getComputedStyle(glass).getPropertyValue('--top-shift')) || 0;
+        let changed = false;
+        for (const { shelf, left, right, items, onShelf, size, crateH } of shelves.map((shelf) => ({ shelf, ...plan(shelf, box, view, topShift) }))) {
+          const crated = items.slice(onShelf);
+          shelf.style.setProperty('--vis-left', left.toFixed(1));
+          shelf.style.setProperty('--vis-right', right.toFixed(1));
+          shelf.style.setProperty('--size', size.toFixed(2) + 'cqw');
+          if (crated.length) {
+            shelf.style.setProperty('--crate-h', crateH.toFixed(2) + 'cqw');
+            shelf.style.setProperty('--crate-aspect', Math.max(...crated.map((item) => Number(item.dataset.aspect))).toFixed(3));
+          }
+          if (shelf.dataset.onShelf === String(onShelf)) continue;
+          shelf.dataset.onShelf = String(onShelf);
+          changed = true;
+          // Picks move between the shelf and its crate without animating.
+          shelf.classList.add('is-holding');
+          items.forEach((item, k) => {
+            const d = k - onShelf;
+            item.classList.toggle('is-crated', d >= 0);
+            if (d >= 0) item.style.setProperty('--d', String(d));
+            else item.style.removeProperty('--d');
+            item.style.zIndex = d >= 0 ? String(40 - d) : '';
+          });
+          shelf.classList.toggle('has-crate', crated.length > 0);
+          const count = shelf.querySelector('[data-crate-count]');
+          if (count) count.textContent = crated.length ? '1 of ' + crated.length : '';
+          void shelf.offsetWidth;
+          shelf.classList.remove('is-holding');
+        }
+
+        // A shelf's sign that would hang behind the shop sign lets its chains out to hang below it.
+        // Both are measured as they hang at rest, and a shelf's as if the window weren't scrolled.
+        const front = storefront.getBoundingClientRect();
+        const board = sign.querySelector('.shop-sign-board');
+        const half = (board ? board.offsetWidth : 0) / 2 + 6;
+        const center = front.left + sign.offsetLeft;
+        const below = front.top + sign.offsetHeight + 6;
+        for (const label of storefront.querySelectorAll('.shelf-label')) {
+          if (!label.offsetParent) continue;
+          label.style.setProperty('--drop', '0px');
+          const at = label.offsetParent.getBoundingClientRect();
+          const left = at.left + label.offsetLeft;
+          const top = at.top + glass.scrollTop + label.offsetTop + parseFloat(getComputedStyle(label).paddingTop);
+          const clash = left < center + half && left + label.offsetWidth > center - half && top < below;
+          if (clash) label.style.setProperty('--drop', (below - top).toFixed(1) + 'px');
+        }
+        if (changed) storefront.dispatchEvent(new CustomEvent('bookshelf:layout'));
+      };
+
+      // Runs again when the window changes size, when the fonts load (they size the signs), and when
+      // a note closes, in case the window changed size while it was open.
+      if (window.ResizeObserver) new ResizeObserver(() => layout()).observe(glass);
+      else addEventListener('resize', layout);
+      if (document.fonts) document.fonts.ready.then(layout);
+      new MutationObserver(layout).observe(storefront, { attributeFilter: ['class'] });
+      layout();
+    })();
+  </script>
 </BaseLayout>
 
 <script>
   for (const glass of document.querySelectorAll<HTMLElement>('[data-shop-window]')) {
-    // On phones the window scrolls sideways; start at the bookcase rather than the painted window.
-    if (getComputedStyle(glass).overflowX !== 'hidden') glass.scrollLeft = (glass.scrollWidth * 200) / 1536;
-
     // Touch screens can't hover the sign, and it lets swipes through to the shelves, so a tap on it
     // lands on the window instead. Give the sign a push from here.
     const swing = glass.parentElement?.querySelector<HTMLElement>('[data-sign-swing]');
@@ -382,12 +549,216 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     });
   }
 
+  interface Crate {
+    /** Restacks the crate, first pick in front, when the layout script has changed which picks stand in it. */
+    arrange(): void;
+  }
+
+  /**
+   * A shelf's crate of picks. Drag the front pick down (or left) to tip it toward you, or up (or
+   * right) to stand the last one back up; click one peeking out behind to flip to it; or use the
+   * crate's buttons or the arrow keys. Past the last pick, they all stand back up.
+   */
+  function crate(
+    shelf: HTMLElement,
+    reduceMotion: MediaQueryList,
+    onFront: (pick: HTMLButtonElement) => void,
+    onActivate: (pick: HTMLButtonElement) => void
+  ): Crate | undefined {
+    const box = shelf.querySelector<HTMLElement>('[data-crate]');
+    const prev = box?.querySelector<HTMLButtonElement>('[data-crate-prev]');
+    const next = box?.querySelector<HTMLButtonElement>('[data-crate-next]');
+    const count = box?.querySelector<HTMLElement>('[data-crate-count]');
+    const status = box?.querySelector<HTMLElement>('[data-crate-status]');
+    if (!box || !prev || !next || !count || !status) return undefined;
+    const noun = shelf.dataset.noun ?? 'pick';
+    const all = [...shelf.querySelectorAll<HTMLElement>('.shelf-item')];
+    const pickOf = (item: HTMLElement) => item.querySelector<HTMLButtonElement>('[data-pick]')!;
+    let items: HTMLElement[] = [];
+    let index = 0;
+
+    // The styles pose each pick from --d: how far behind the front it stands, going negative as it
+    // tips forward. Only the front pick and those peeking out behind it take clicks.
+    const place = (pos = index, delay?: (k: number) => number) => {
+      const peeks = Number(getComputedStyle(shelf).getPropertyValue('--crate-peeks')) || 5;
+      items.forEach((item, k) => {
+        const d = k - pos;
+        item.style.setProperty('--d', String(Math.round(d * 1000) / 1000));
+        item.style.zIndex = String(d >= 0 ? 40 - Math.ceil(d) : 45 + Math.max(Math.floor(d), -4));
+        item.style.transitionDelay = delay ? `${delay(k)}ms` : '';
+        item.style.pointerEvents = d > -0.5 && d < peeks + 0.5 ? '' : 'none';
+      });
+    };
+
+    const update = (announce = true) => {
+      const last = index === items.length - 1;
+      count.textContent = `${index + 1} of ${items.length}`;
+      prev.disabled = index === 0;
+      next.firstElementChild!.textContent = last ? '↺' : '›';
+      next.setAttribute('aria-label', last ? `Back to the first ${noun}` : `Next ${noun}`);
+      items.forEach((item, k) => (pickOf(item).tabIndex = k === index ? 0 : -1));
+      const pick = pickOf(items[index]);
+      if (announce) status.textContent = `${pick.querySelector('.sr-only')?.textContent}, ${index + 1} of ${items.length}`;
+      onFront(pick);
+    };
+
+    // Flipping several at once tips them one after another.
+    const goTo = (k: number) => {
+      if (k === index || k < 0 || k >= items.length) return;
+      const from = index;
+      const steps = Math.abs(k - from);
+      index = k;
+      const stagger =
+        k > from
+          ? (j: number) => (j < from ? 0 : j < k ? (j - from) * 70 : (steps - 1) * 40)
+          : (j: number) => (j >= from || j < k ? 0 : (from - 1 - j) * 70);
+      place(index, steps > 1 && !reduceMotion.matches ? stagger : undefined);
+      update();
+    };
+
+    const forward = () => {
+      if (index < items.length - 1) return goTo(index + 1);
+      if (items.length < 2) return;
+      index = 0;
+      place(0, reduceMotion.matches ? undefined : (j) => j * 55);
+      update();
+    };
+
+    const back = () => {
+      if (index > 0) return goTo(index - 1);
+      if (reduceMotion.matches) return;
+      place(index - 0.1);
+      window.setTimeout(() => place(), 160);
+    };
+
+    // Places the picks without animating, as when they're held or rearranged.
+    const hold = (holding: boolean) => shelf.classList.toggle('is-holding', holding);
+
+    let drag: { id: number; x: number; y: number; t: number; size: number; axis?: 'x' | 'y'; raw: number } | undefined;
+    let dragged = false;
+    shelf.addEventListener('pointerdown', (event) => {
+      dragged = false;
+      const target = event.target as HTMLElement;
+      if (event.button !== 0 || !items.length || target.closest('.crate-btn') || !target.closest('.is-crated, [data-crate]')) return;
+      const size = items[index].getBoundingClientRect().height || 100;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, t: performance.now(), size, raw: 0 };
+      try {
+        target.setPointerCapture(event.pointerId);
+      } catch {
+        // The pointer is already gone; the drag still works while it's over the shelf.
+      }
+    });
+    shelf.addEventListener('pointermove', (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.axis) {
+        if (Math.hypot(dx, dy) < 8) return;
+        drag.axis = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x';
+        dragged = true;
+        hold(true);
+      }
+      drag.raw = (drag.axis === 'y' ? dy : -dx) / (drag.size * 0.85);
+      let p = Math.max(-1, Math.min(1, drag.raw));
+      // At either end, the crate resists.
+      if (p < 0 && index === 0) p = Math.max(p * 0.15, -0.1);
+      if (p > 0 && index === items.length - 1) p = Math.min(p * 0.3, 0.22);
+      place(index + p);
+    });
+    const release = (event: PointerEvent) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const { axis, raw, t } = drag;
+      drag = undefined;
+      if (!axis) return;
+      hold(false);
+      const flick = performance.now() - t < 280 && Math.abs(raw) > 0.1;
+      const go = event.type === 'pointerup' && (Math.abs(raw) > 0.3 || flick);
+      if (go && raw > 0) forward();
+      else if (go && raw < 0) back();
+      else place();
+    };
+    shelf.addEventListener('pointerup', release);
+    shelf.addEventListener('pointercancel', release);
+
+    // A drag ends in a click, which shouldn't also pick the cover. A click on a pick peeking out
+    // behind flips to it; a keyboard or screen reader's click also opens its note.
+    shelf.addEventListener(
+      'click',
+      (event) => {
+        if (dragged) {
+          dragged = false;
+          event.preventDefault();
+          event.stopPropagation();
+          return;
+        }
+        const item = (event.target as HTMLElement).closest<HTMLElement>('.is-crated');
+        const k = item ? items.indexOf(item) : -1;
+        if (k < 0 || k === index) return;
+        event.preventDefault();
+        event.stopPropagation();
+        goTo(k);
+        if (event.detail === 0) onActivate(pickOf(items[k]));
+      },
+      true
+    );
+
+    const steps: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+    shelf.addEventListener('keydown', (event) => {
+      const item = (event.target as HTMLElement).closest<HTMLElement>('.is-crated');
+      const step = steps[event.key];
+      if (!item || !step || items.indexOf(item) !== index) return;
+      event.preventDefault();
+      if (step > 0) forward();
+      else back();
+      pickOf(items[index]).focus({ preventScroll: true });
+    });
+    prev.addEventListener('click', back);
+    next.addEventListener('click', forward);
+
+    // The first time a crate comes into view, its front pick tips forward a little, then settles.
+    if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+      const seen = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting) || items.length < 2) return;
+          seen.disconnect();
+          window.setTimeout(() => {
+            place(index + 0.22);
+            window.setTimeout(() => place(), 420);
+          }, 600);
+        },
+        { threshold: 0.6 }
+      );
+      seen.observe(box);
+    }
+
+    return {
+      arrange() {
+        const crated = all.filter((item) => item.classList.contains('is-crated'));
+        if (crated.length === items.length && crated.every((item, k) => item === items[k])) return;
+        items = crated;
+        for (const item of all) {
+          if (items.includes(item)) continue;
+          item.style.removeProperty('--d');
+          item.style.zIndex = item.style.transitionDelay = item.style.pointerEvents = '';
+          pickOf(item).removeAttribute('tabindex');
+        }
+        index = 0;
+        hold(true);
+        place();
+        void shelf.offsetWidth;
+        hold(false);
+        if (items.length) update(false);
+      },
+    };
+  }
+
   // Picking a cover pins its note beside the window (below it on phones). The note isn't modal: the
   // shelf stays usable, and the window makes room so the note never covers a cover.
   for (const note of document.querySelectorAll<HTMLElement>('[data-shelf-note]')) {
     const storefront = note.closest<HTMLElement>('.storefront');
     const glass = storefront?.querySelector<HTMLElement>('[data-shop-window]');
     if (!storefront || !glass) continue;
+    const phone = matchMedia(storefront.dataset.phoneQuery ?? 'not all');
     const picks = [...storefront.querySelectorAll<HTMLButtonElement>('[data-pick]')];
     const scroller = note.querySelector<HTMLElement>('[data-note-scroll]');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -405,7 +776,8 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
       }
     };
 
-    const open = (pick: HTMLButtonElement) => {
+    // A quiet open swaps the note without moving focus or the window, as when a crate is flipped.
+    const open = (pick: HTMLButtonElement, quiet = false) => {
       window.clearTimeout(hideTimer);
       const swapping = Boolean(current) && note.dataset.state === 'open';
       select(pick);
@@ -417,17 +789,16 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
       void note.offsetWidth; // restart the animation
       note.classList.add(swapping ? 'is-swapping' : 'is-entering');
       if (scroller) scroller.scrollTop = 0;
+      if (quiet) return;
       document.getElementById(pick.getAttribute('aria-controls') ?? '')?.querySelector<HTMLElement>('.note-title')?.focus({ preventScroll: true });
 
-      // On phones the window scrolls; once it has shrunk, bring the picked cover and its tag into view.
-      if (getComputedStyle(glass).overflowX === 'hidden') return;
+      // On phones the window scrolls; once it has shrunk, bring the picked cover into view.
+      if (!phone.matches) return;
       window.setTimeout(() => {
         const box = glass.getBoundingClientRect();
         const item = pick.getBoundingClientRect();
-        const bottom = Math.max(item.bottom, pick.querySelector('.pick-tag-card')?.getBoundingClientRect().bottom ?? 0);
-        const left = glass.scrollLeft + item.left + item.width / 2 - (box.left + box.width / 2);
-        const top = glass.scrollTop + (item.top + bottom) / 2 - (box.top + box.height / 2);
-        glass.scrollTo({ left, top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        const top = glass.scrollTop + item.top + item.height / 2 - (box.top + box.height / 2);
+        glass.scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
       }, reduceMotion.matches ? 0 : 520);
     };
 
@@ -440,7 +811,7 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
       note.dataset.state = 'closing';
       pick.focus({ preventScroll: true });
       // The hanging sign expects the top of the painting, so scroll back up as the window regrows.
-      if (getComputedStyle(glass).overflowX !== 'hidden') glass.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      if (phone.matches) glass.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
       hideTimer = window.setTimeout(() => {
         storefront.classList.remove('has-note');
         note.hidden = true;
@@ -456,6 +827,18 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
       const active = document.activeElement;
       if (note.contains(active) || picks.includes(active as HTMLButtonElement) || active === document.body) close();
     });
+
+    // When a crate is flipped while its front pick's note is open, the note follows the new front pick.
+    const crates = [...storefront.querySelectorAll<HTMLElement>('[data-shelf]')].flatMap((shelf) => {
+      const follow = (pick: HTMLButtonElement) => {
+        if (current && current !== pick && shelf.contains(current) && current.closest('.is-crated')) open(pick, true);
+      };
+      return crate(shelf, reduceMotion, follow, open) ?? [];
+    });
+    const arrange = () => crates.forEach((shelfCrate) => shelfCrate.arrange());
+    arrange();
+    storefront.addEventListener('bookshelf:layout', arrange);
+    phone.addEventListener('change', close);
   }
 </script>
 
@@ -468,6 +851,26 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
   }
 
   @property --note-h {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+
+  /* Measured on the window on phones, where the container units mean the storefront, and passed
+     down to the scene. */
+  @property --scene-h {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+
+  @property --top-shift {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+
+  @property --scene-left {
     syntax: '<length>';
     inherits: true;
     initial-value: 0px;
@@ -574,14 +977,28 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     opacity: 0.45;
   }
 
-  /* A shelf row stands on a painted shelf; positions are fractions of the 1536×1024 artwork. */
+  /* A shelf row stands on a painted shelf; positions are in pixels of the 1536×1024 artwork. The
+     layout script narrows it to the part that shows in the window (`--vis-left` to `--vis-right`).
+     Its crate, when it has one, stands at the end of that part: items are `--crate-h` tall in it
+     (at least `--crate-min` cqw on phones), with its front wall hiding their bottoms and
+     `--crate-peeks` of them peeking out behind the front one. */
   .shelf {
+    --vl: var(--vis-left, var(--left));
+    --vr: var(--vis-right, var(--right));
+    --crate-h: var(--size);
+    --crate-min: 0;
+    --crate-w: calc(var(--crate-aspect, 1) * var(--crate-span) * var(--crate-h));
+    --crate-x: calc((var(--vr) - var(--vl)) * 100cqw / 1536 - var(--crate-w));
+    --crate-wall: calc(var(--crate-h) * 0.29);
+    --crate-sink: calc(var(--crate-h) * 0.13);
+    --crate-peek: calc(var(--crate-h) * 0.07);
+    --crate-peeks: 5;
     position: absolute;
     z-index: 1;
     display: flex;
     align-items: flex-end;
-    left: calc(var(--left) / 1536 * 100%);
-    width: calc((var(--right) - var(--left)) / 1536 * 100%);
+    left: calc(var(--vl) / 1536 * 100%);
+    width: calc((var(--vr) - var(--vl)) / 1536 * 100%);
     bottom: calc((1024 - var(--base)) / 1024 * 100%);
   }
 
@@ -590,30 +1007,88 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     z-index: 5;
   }
 
-  .chalk-sign {
-    flex: none;
-    display: grid;
-    place-items: center;
-    height: 4.2cqw;
-    margin: 0 0.6cqw 0 0;
-    padding: 0 1.1cqw;
-    rotate: -4deg;
-    transform-origin: bottom left;
-    border: 0.4cqw solid #8a5a32;
-    border-radius: 0.3cqw;
+  /* Each shelf's name is on a little sign like the shop sign, chained to the underside of the board
+     above the shelf (`--hang-y`) at `--label-x`, or else near the left end of the part of the shelf
+     that shows. Where it would hang behind the shop sign, the layout script lets its chains out by
+     `--drop`. */
+  .shelf-label {
+    --chain: 1.25em;
+    position: absolute;
+    z-index: 1;
+    top: calc(100% - (var(--base) - var(--hang-y)) * 100cqw / 1536);
+    left: calc((var(--label-x, var(--vl) + 16) - var(--vl)) * 100cqw / 1536);
+    margin: 0;
+    padding-top: calc(var(--chain) + var(--drop, 0px));
+    font: 600 max(11px, 1.1cqw) / 1 Fraunces, 'Iowan Old Style', Georgia, serif;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    transform-origin: 50% 0;
+    pointer-events: none;
+    animation: sign-settle 2.4s 0.3s cubic-bezier(0.25, 0.6, 0.35, 1) both;
+  }
+
+  .shelf-label-board {
+    position: relative;
+    display: block;
+    padding: 0.52em 0.95em 0.46em;
+    border-radius: 0.42em;
+    outline: 0.07em solid #d9b66d;
+    outline-offset: -0.24em;
     background:
-      radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.07), transparent 45%),
-      radial-gradient(circle at 75% 70%, rgb(255 255 255 / 0.05), transparent 40%),
-      #2e3832;
-    box-shadow: 0.35cqw 0.25cqw 0.6cqw rgb(35 18 6 / 0.5), inset 0 0 0.6cqw rgb(0 0 0 / 0.4);
-    color: #f4efe6;
-    font: 700 max(14px, 1.65cqw) / 1 Caveat, 'Segoe Print', 'Bradley Hand', cursive;
+      radial-gradient(circle at 17% 0.34em, #f1d79c 0 0.06em, #8a6a2c 0.07em 0.1em, transparent 0.11em),
+      radial-gradient(circle at 83% 0.34em, #f1d79c 0 0.06em, #8a6a2c 0.07em 0.1em, transparent 0.11em),
+      repeating-linear-gradient(172deg, rgb(255 222 175 / 0.05) 0 0.2em, transparent 0.2em 0.55em, rgb(0 0 0 / 0.18) 0.55em 0.62em, transparent 0.62em 1.1em),
+      linear-gradient(180deg, #4a2b16, #2b170a 85%);
+    box-shadow:
+      inset 0 0.08em 0 rgb(255 255 255 / 0.12),
+      inset 0 -0.15em 0.3em rgb(0 0 0 / 0.25),
+      0 0.5em 0.7em -0.25em rgb(30 15 5 / 0.6);
+  }
+
+  :global(.dark) .shelf-label-board {
+    box-shadow:
+      inset 0 0.08em 0 rgb(255 255 255 / 0.12),
+      inset 0 -0.15em 0.3em rgb(0 0 0 / 0.25),
+      0 0.5em 0.7em -0.25em rgb(0 0 0 / 0.6),
+      0 0 1.6em 0.3em rgb(255 196 120 / 0.14);
+  }
+
+  /* Its chains run up from the rivets to the board above. */
+  .shelf-label-board::before,
+  .shelf-label-board::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    bottom: calc(100% - 0.4em);
+    width: 0.4em;
+    height: calc(var(--chain) + var(--drop, 0px) + 0.4em);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='28' viewBox='0 0 12 28'%3E%3Crect x='2.2' y='1' width='7.6' height='13' rx='3.8' fill='none' stroke='%23d8b56a' stroke-width='2'/%3E%3Crect x='5' y='10' width='2' height='19' rx='1' fill='%23a8833f'/%3E%3C/svg%3E")
+      center bottom / 0.4em 0.93em repeat-y;
+    filter: drop-shadow(0 0.05em 0.04em rgb(0 0 0 / 0.35));
+  }
+
+  .shelf-label-board::before {
+    left: calc(17% - 0.2em);
+  }
+
+  .shelf-label-board::after {
+    right: calc(17% - 0.2em);
+  }
+
+  /* Gold leaf. */
+  .shelf-label-board > span {
+    display: block;
+    background: linear-gradient(180deg, #fff4c8 10%, #e9c15c 45%, #b8862d 62%, #f3d57f 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0.04em 0.03em rgb(0 0 0 / 0.6));
   }
 
   .shelf-items {
     display: flex;
     align-items: flex-end;
-    gap: 1cqw;
+    gap: var(--gap, 1cqw);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -800,84 +1275,270 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     animation: spin 4s linear infinite;
   }
 
-  /* A top pick has a handwritten tag taped to the shelf's edge below it. The tag lives in the
-     cover's button, so it opens the note too. It's as wide as the room before the next cover, and
-     its card wraps to two lines, then shrinks, when "Top pick!" won't fit on one. */
-  .pick-tag {
-    container: pick-tag / inline-size;
+  /* A top pick has a round sticker on its cover, like the ones a record shop puts on the shrink-wrap.
+     It sits low enough under the cover's top edge to stay hidden while the pick peeks out of a
+     crate. Its sizes are in its own width, so it scales with the cover. */
+  .pick-sticker {
     position: absolute;
-    top: calc(100% + max(6px, 0.7cqw));
-    left: 50%;
-    display: flex;
-    justify-content: center;
-    width: calc(100% + 0.4cqw);
-    translate: -50% 0;
-    font: 700 max(13px, 1.55cqw) / 1 Caveat, 'Segoe Print', 'Bradley Hand', cursive;
+    z-index: 1;
+    top: 9%;
+    right: 6%;
+    display: grid;
+    place-items: center;
+    width: max(34px, 36%);
+    aspect-ratio: 1;
+    padding-top: 2%;
+    rotate: 9deg;
+    container-type: inline-size;
+    pointer-events: none;
   }
 
-  /* The record's button also covers the record peeking out; center the tag under the sleeve. */
-  .record .pick-tag {
-    left: calc(100% / 2.6);
+  .book .pick-sticker {
+    width: max(34px, 50%);
   }
 
-  .pick-tag-card {
-    position: relative;
-    padding: 0.36em 0.5em 0.28em;
-    border-radius: 0.14em;
-    background: linear-gradient(180deg, #fffaf0, #f4e7cf);
-    box-shadow: 0 0.24em 0.4em -0.1em rgb(35 18 6 / 0.6);
-    color: #8c2f43;
-    line-height: 0.95;
-    text-align: center;
-    white-space: nowrap;
-    rotate: var(--tag-tilt);
-    transform-origin: 50% 0;
-  }
-
-  /* Striped washi tape with torn ends, stuck half on the shelf and half on the tag. */
-  .pick-tag-card::before {
+  .pick-sticker::before,
+  .pick-sticker::after {
     content: '';
     position: absolute;
-    top: -0.5em;
-    left: 50%;
-    width: min(2.8em, 85%);
-    height: 0.9em;
-    translate: -50% 0;
-    rotate: var(--tape-tilt);
-    background: repeating-linear-gradient(
-      -45deg,
-      var(--washi) 0 0.22em,
-      color-mix(in oklab, var(--washi) 30%, #fff8ec) 0.22em 0.44em
-    );
-    opacity: 0.9;
-    clip-path: polygon(0 0, 100% 0, 96% 20%, 100% 40%, 96% 60%, 100% 80%, 96% 100%, 0 100%, 4% 80%, 0 60%, 4% 40%, 0 20%);
+    inset: 0;
+    border-radius: 50%;
   }
 
-  .pick-tag-star {
+  .pick-sticker::before {
+    background: radial-gradient(circle at 38% 30%, #fffdf6, #f6e9d0 72%);
+    box-shadow:
+      0 1px 2px rgb(30 15 5 / 0.45),
+      inset 0 0 0 3.7cqw #8c2f43,
+      inset 0 0 0 8.3cqw #fffaf0,
+      inset 0 0 0 10.2cqw rgb(140 47 67 / 0.45);
+  }
+
+  /* The shine of the shrink-wrap. */
+  .pick-sticker::after {
+    background: linear-gradient(140deg, rgb(255 255 255 / 0.5), transparent 38%);
+  }
+
+  .pick-sticker-text {
+    position: relative;
+    color: #8c2f43;
+    font: 700 27cqw / 0.86 Caveat, 'Segoe Print', 'Bradley Hand', cursive;
+    text-align: center;
+  }
+
+  .pick-sticker-star {
+    display: block;
     color: #b9821a;
-    font: 700 0.75em / 1 ui-sans-serif, system-ui, sans-serif;
+    font: 700 18cqw / 1 ui-sans-serif, system-ui, sans-serif;
   }
 
-  /* Widths are in the tag's font size: "★ Top pick!" is 3.76em, "★ Top" 1.98em. */
-  @container pick-tag (width < 5em) {
-    .pick-tag-line {
-      display: block;
-    }
-  }
-
-  @container pick-tag (width < 3.1em) {
-    .pick-tag-card {
-      padding-inline: 0.35em;
-      font-size: max(10px, min(1em, 35cqw));
-    }
-  }
-
-  .shelf-item:hover .pick-tag-card {
-    animation: tag-flutter 1.2s ease-out;
-  }
-
-  :global(.dark) .pick-tag-card {
+  :global(.dark) .pick-sticker {
     filter: brightness(0.84) sepia(0.15);
+  }
+
+  /* A wooden crate at the end of a shelf: its inside shows above its front wall, and its picks stand
+     between the two. Its buttons are brass knobs, with the count chalked on a board between them. */
+  .crate {
+    position: absolute;
+    left: var(--crate-x);
+    bottom: 0;
+    display: none;
+    width: var(--crate-w);
+    height: var(--crate-wall);
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .shelf.has-crate .crate {
+    display: block;
+  }
+
+  /* Contact shadow where the crate meets the shelf. */
+  .crate::after {
+    content: '';
+    position: absolute;
+    left: -6%;
+    right: -6%;
+    bottom: calc(var(--crate-h) * -0.05);
+    height: calc(var(--crate-h) * 0.11);
+    background: radial-gradient(closest-side, rgb(30 14 4 / 0.55), transparent);
+    pointer-events: none;
+  }
+
+  .crate-inside {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% - 1px);
+    height: calc(var(--crate-h) * 0.1);
+    clip-path: polygon(0 100%, 3.5% 0, 96.5% 0, 100% 100%);
+    background: linear-gradient(180deg, #d09c63 0 calc(var(--crate-h) * 0.02), #6b4424 calc(var(--crate-h) * 0.02), #3d2614);
+  }
+
+  .crate-front {
+    position: absolute;
+    z-index: 50;
+    inset: 0;
+    border-radius: 2px;
+    background:
+      linear-gradient(180deg, rgb(255 228 185 / 0.55), transparent calc(var(--crate-h) * 0.02)),
+      linear-gradient(90deg, rgb(60 30 10 / 0.35) 0 6%, transparent 6% 94%, rgb(60 30 10 / 0.35) 94%),
+      linear-gradient(180deg, transparent 0 48%, rgb(45 22 8 / 0.7) 48% 54%, transparent 54%),
+      repeating-linear-gradient(90deg, rgb(70 35 10 / 0.07) 0 1px, transparent 1px 7px),
+      linear-gradient(180deg, #c58d55, #a8723f 55%, #8e5d31);
+    box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.18);
+  }
+
+  /* Shade inside the crate, just above its front wall. */
+  .crate-front::before {
+    content: '';
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    bottom: 100%;
+    height: calc(var(--crate-h) * 0.1);
+    background: linear-gradient(0deg, rgb(25 12 4 / 0.42), transparent);
+  }
+
+  :global(.dark) .crate-inside,
+  :global(.dark) .crate-front {
+    filter: brightness(0.62) saturate(0.9);
+  }
+
+  .crate-controls {
+    position: absolute;
+    z-index: 51;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    pointer-events: none;
+  }
+
+  .crate-btn {
+    --knob: max(24px, var(--crate-h) * 0.2);
+    display: grid;
+    place-items: center;
+    width: var(--knob);
+    height: var(--knob);
+    padding: 0 0 0.1em;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f8e6b4, #cfa552 58%, #8f6d2d);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.45);
+    color: #3b2a12;
+    font: 700 calc(var(--knob) * 0.66) / 1 ui-sans-serif, system-ui, sans-serif;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .crate-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .crate-btn:focus-visible {
+    outline: 3px solid var(--color-accent-400);
+    outline-offset: 2px;
+  }
+
+  :global(.dark) .crate-btn {
+    filter: brightness(0.82);
+  }
+
+  .crate-count {
+    padding: 0.12em 0.45em 0.16em;
+    rotate: -2deg;
+    border: 0.14em solid #8a5a32;
+    border-radius: 0.15em;
+    background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.08), transparent 45%), #2e3832;
+    box-shadow: 0.06em 0.1em 0.16em rgb(35 18 6 / 0.5), inset 0 0 0.2em rgb(0 0 0 / 0.4);
+    color: #f4efe6;
+    font: 700 max(12px, var(--crate-h) * 0.12) / 1 Caveat, 'Segoe Print', 'Bradley Hand', cursive;
+    white-space: nowrap;
+  }
+
+  /* A pick in a crate stands at the crate's middle, posed by --d (set by the script): the ones behind
+     rise and shrink a little so their tops peek out, and the front one tips toward you as it's
+     flipped. The eye is above the crate, so a tipping pick foreshortens and goes edge-on near 65°. */
+  .shelf-item.is-crated {
+    --dd: clamp(0, var(--d), var(--crate-peeks));
+    --tip: clamp(-1, var(--d), 0);
+    --s: calc(1 - var(--dd) * 0.022);
+    position: absolute;
+    left: calc(var(--crate-x) + (var(--crate-w) - var(--item-w)) / 2);
+    bottom: calc(var(--crate-wall) - var(--crate-sink));
+    width: var(--item-w);
+    height: var(--crate-h);
+    margin: 0;
+    transform-origin: 50% 100%;
+    transform:
+      translateY(calc((var(--dd) * var(--crate-peek) + var(--crate-h) * (1 - var(--s))) * -1))
+      scale(var(--s))
+      translateY(calc(var(--crate-h) * -1.6))
+      perspective(calc(var(--crate-h) * 3.4))
+      translateY(calc(var(--crate-h) * 1.6))
+      rotateX(calc(var(--tip) * 70deg));
+    filter: brightness(calc(1 - min(var(--dd), 4) * 0.09 + var(--tip) * 0.35));
+    opacity: calc(clamp(0, (var(--crate-peeks) + 1 - var(--d)) * 2, 1) * clamp(0, (var(--d) + 2) * 2, 1));
+    backface-visibility: hidden;
+    touch-action: none;
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.75, 0.25, 1),
+      translate 0.45s cubic-bezier(0.2, 0.8, 0.25, 1),
+      filter 0.5s,
+      opacity 0.35s;
+  }
+
+  .book.is-crated {
+    --item-w: calc(var(--aspect, 0.667) * var(--crate-h));
+  }
+
+  .record.is-crated {
+    --item-w: var(--crate-h);
+  }
+
+  .shelf.is-holding .shelf-item.is-crated {
+    transition: none;
+  }
+
+  .shelf-item.is-crated::after {
+    display: none;
+  }
+
+  /* Picked from the crate: lifted a little, with its record sliding up out of the sleeve. */
+  .shelf-item.is-crated.is-picked {
+    translate: 0 calc(var(--crate-h) * -0.12);
+  }
+
+  .shelf-item.is-crated > .book-cover,
+  .shelf-item.is-crated > .book-spine {
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+
+  .shelf-item.is-crated > .shelf-pick {
+    right: 0;
+  }
+
+  .shelf-item.is-crated > .record-sleeve {
+    width: 100%;
+  }
+
+  .shelf-item.is-crated > .record-vinyl {
+    top: 3%;
+    left: 5%;
+    width: 90%;
+    translate: none;
+    animation: none;
+  }
+
+  .shelf-item.is-crated.is-picked > .record-vinyl {
+    translate: 0 -34%;
+    animation: spin 4s linear infinite;
   }
 
   /* The picked cover's note: a chalkboard on the shopfront beside the window (below it on phones),
@@ -1588,9 +2249,12 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     }
   }
 
-  /* Phones, and tablets held upright, keep the painting's full height and pan it sideways. A note
-     opens below the window, which shrinks to make room; while it's open the window scrolls both
-     ways. A wide, short window still fills its width, cropping the painting's floor. */
+  /* Phones, and tablets held upright, keep the painting's full height, in two slices: the top shelf
+     ends just past Chester and the bottom shelf starts at Milo, so both cats show and nothing
+     scrolls sideways. A window with room for more shows more of the painting's left side, but never
+     runs past its right edge. A note opens below the window, which shrinks and scrolls to keep the
+     picked cover in view while the sign is drawn up out of the way. A wide, short window still fills
+     its width, cropping the painting's floor. */
   @media (max-width: 767px), (orientation: portrait) and (pointer: coarse) {
     .storefront {
       --frame: 6px;
@@ -1601,28 +2265,65 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     }
 
     .shop-window {
+      --scene-h: max(100cqh - var(--awning) - var(--sill), (100cqw - 2 * var(--frame)) / 1.5);
+      --scene-left: min(var(--scene-h) * var(--bottom-left) / 1024, var(--scene-h) * 1.5 - (100cqw - 2 * var(--frame)));
+      --top-shift: max(0px, var(--scene-h) * var(--top-right) / 1024 - (100cqw - 2 * var(--frame)) - var(--scene-left));
       inset: var(--awning) var(--frame) calc(var(--sill) + var(--note-h));
       width: auto;
       height: auto;
       translate: none;
-      overflow: auto hidden;
-      overscroll-behavior-x: contain;
+      overflow: hidden;
       scrollbar-width: thin;
       scrollbar-color: rgb(255 240 220 / 0.5) transparent;
     }
 
     .storefront.has-note .shop-window {
-      overflow: auto;
+      overflow: hidden auto;
     }
 
     .bookshelf-scene {
-      position: relative;
       top: 0;
-      left: 0;
+      left: calc(-1 * var(--scene-left));
       width: auto;
-      height: 100%;
-      min-height: calc((100cqw - 2 * var(--frame)) / 1.5);
+      height: var(--scene-h);
       translate: none;
+    }
+
+    /* The top shelf's slice, laid over the painting down to the seam. */
+    .bookshelf-scene::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: calc(var(--seam) / 1024 * 100%);
+      background: var(--day) calc(-1 * var(--top-shift)) 0 / 100% auto no-repeat;
+    }
+
+    :global(.dark) .bookshelf-scene::before {
+      background-image: var(--night);
+    }
+
+    .shelf-books,
+    .shelf-cat[data-row='top'] {
+      translate: calc(-1 * var(--top-shift)) 0;
+    }
+
+    /* Crates are big enough to flip with a thumb. */
+    .shelf-books {
+      --crate-min: 12.5;
+      --crate-peeks: 3;
+    }
+
+    .shelf-podcasts {
+      --crate-min: 14;
+    }
+
+    /* A phone's stickers are small, so they just say "Top pick!", centered. */
+    .pick-sticker-star {
+      display: none;
+    }
+
+    .pick-sticker-text {
+      font-size: 30cqw;
     }
 
     .window-frame {
@@ -1639,8 +2340,13 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     }
 
     .shop-sign {
-      height: calc(var(--awning) + (100cqh - var(--awning) - var(--sill) - var(--note-h)) * var(--sign-y-phone) / 1024);
-      font-size: min(100cqw / 44, (100cqh - var(--awning) - var(--sill) - var(--note-h)) * 0.015);
+      height: calc(var(--awning) + (100cqh - var(--awning) - var(--sill)) * var(--sign-y-phone) / 1024);
+      font-size: min(100cqw / 44, (100cqh - var(--awning) - var(--sill)) * 0.015);
+      transition: translate 0.5s cubic-bezier(0.22, 0.8, 0.3, 1);
+    }
+
+    .storefront.has-note .shop-sign {
+      translate: -50% -100%;
     }
 
     .shop-sign-board {
@@ -1684,13 +2390,13 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
     }
   }
 
-  @media (hover: none) and (max-width: 767px), (orientation: portrait) and (pointer: coarse) {
-    .hint-hover,
-    .hint-touch {
+  /* On a touch screen with a crate, the hint says how to use it. */
+  @media (hover: none) {
+    .storefront:has(.shelf.has-crate) .hint-touch {
       display: none;
     }
 
-    .hint-swipe {
+    .storefront:has(.shelf.has-crate) .hint-swipe {
       display: inline;
     }
   }
@@ -1737,18 +2443,6 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
   @keyframes spin {
     to {
       rotate: 360deg;
-    }
-  }
-
-  @keyframes tag-flutter {
-    25% {
-      rotate: calc(var(--tag-tilt) + 2.5deg);
-    }
-    55% {
-      rotate: calc(var(--tag-tilt) - 1.5deg);
-    }
-    80% {
-      rotate: calc(var(--tag-tilt) + 0.6deg);
     }
   }
 
@@ -1804,16 +2498,15 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
   @media (prefers-reduced-motion: reduce) {
     .record:hover > .record-vinyl,
     .record:focus-within > .record-vinyl,
-    .record.is-picked > .record-vinyl {
+    .record.is-picked > .record-vinyl,
+    .shelf-item.is-crated.is-picked > .record-vinyl {
       animation: none;
     }
 
-    .storefront {
+    .storefront,
+    .shop-sign,
+    .shelf-item.is-crated {
       transition: none;
-    }
-
-    .shelf-item:hover .pick-tag-card {
-      animation: none;
     }
 
     .shelf-note.is-entering .note-board,
@@ -1829,7 +2522,8 @@ const shelfStyle = (shelf: { left: number; right: number; base: number }, size: 
 
     .shop-sign,
     .shop-sign-swing:hover,
-    .shop-sign-swing.is-swinging {
+    .shop-sign-swing.is-swinging,
+    .shelf-label {
       animation: none;
     }
 

@@ -163,9 +163,8 @@ A show's note lists one episode under "Start with", and more under "My favorite
 episodes". To add buttons for the whole show, set the show's own `spotifyUrl` or
 `appleUrl`. Any pick can end with a P.S.: `ps: { text: '…', links: [{ label:
 'Part 1', url: '…' }] }`. Set `topPick: true` on your favorites: each gets a
-handwritten "Top pick!" tag taped to the shelf under it, in the next of six
-washi tape colors, and its note says "Michelle's top pick". When covers are
-close together, a tag wraps to two lines so it doesn't overlap its neighbor.
+round "Top pick!" sticker on its cover, like the ones on records in a shop, and
+its note says "Michelle's top pick".
 
 Book covers come from [Open Library](https://openlibrary.org/) by ISBN.
 Podcast artwork comes from the show's link, or else its first episode's: Spotify
@@ -175,12 +174,23 @@ image URL or an image imported from `src/images/`, and set a book's `url` to
 link somewhere other than Amazon. If a lookup fails, the build still succeeds
 and draws a plain stand-in cover.
 
-Covers shrink as a shelf fills up; the build warns when a shelf gets crowded.
+Covers shrink a little as a shelf fills up. When the window can't fit all of a
+shelf's picks, even at their smallest, a wooden crate stands at the end of the
+shelf: as many picks as fit stand beside it, and the rest go in it. Visitors flip
+through a crate by dragging the front pick down or sideways, clicking one peeking
+out behind, or using the crate's arrows. A shelf that fits all its picks has no
+crate. The page works this out in the browser from how much of each shelf shows,
+and again whenever the window changes size. Each shelf's name hangs from the board
+above it on a tiny gold-trimmed walnut sign like the shop sign; if it would hang
+behind the shop sign, its chains let out until it hangs below.
 The day and night paintings in [src/images/bookshelf/](./src/images/bookshelf/)
 switch with the site theme, and so does the OPEN sign in the window: at night it
-reads CLOSED, and clicking it switches between day and night. On phones the
-window keeps the painting's full height and pans sideways. If you replace the
-paintings, update the shelf, cat, and window positions at the top of
+reads CLOSED, and clicking it switches between day and night. On phones nothing
+scrolls sideways: the window keeps the painting's full height, but the top shelf
+shows the slice that ends just past Chester and the bottom shelf the slice that
+starts at Milo, so both cats show. A window wide enough for more starts both
+slices further left. If you replace the paintings, update the shelf, sign, cat,
+window, and phone-slice positions at the top of
 [BookshelfView.astro](./src/components/pages/BookshelfView.astro), which are in
 pixels of the 1536×1024 artwork. The shop's colors are custom properties at the
 top of the `.storefront` styles there.

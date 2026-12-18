@@ -49,3 +49,4 @@ Repo-wide task tracker. Check items off with `[x]`. Move done items to **Done** 
 - [x] Approved the analytics plan.
 - [x] Set up Giscus comments (Discussions enabled, app installed, IDs configured).
 - [x] Renamed the site to The Scratching Post, with the curly-cat logo and favicon (2026-12-13).
+- [x] Bookshelf crates: the page measures how much of each shelf shows and stands as many picks as fit on it; only the overflow goes in a flippable crate at the shelf's end, and a shelf that fits everything has no crate (no sideways scrolling on phones). Shelf names hang from the board above on tiny chained signs like the shop sign, and top picks wear a round "Top pick!" sticker on the cover (2026-12-14).
