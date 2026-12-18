@@ -24,20 +24,23 @@ recommendations, not a universal must-buy list.
 The photos below come from the linked product listings, rather than my own
 setup.
 
-## The litter-box MVP: Litter-Robot 4
+## The diamond of litter boxes: The Litter-Robot
 
 ![Black Litter-Robot 4 with a black-and-white cat standing in the opening.](../../images/cat-products/litter-robot-4.webp "Litter-Robot 4. Product photo from the Whisker listing.")
 
 [Why this self-cleaning litter box earns its place in your home.]
 
 - **Shop:** [Litter-Robot 4 at Whisker](https://www.whisker.com/litter-robot-4)
-- **Price:** [What you paid and when; include any recurring supplies or accessories.]
-- **How I use it:** [Your setup, litter choice, and cleaning routine.]
-- **What I love:** [The specific day-to-day improvements you've noticed.]
-- **What I don't love:** [Your experience with upkeep, noise, space, or cost.]
-- **Caveat:** [Who you'd recommend it to, who should skip it, and any setup or compatibility considerations.]
+- **Price:** ~$600+
+- **How I use it:** I have a Litter Robot 4 that I purchased about 4 years ago. It's still running strong, thankfully! They've since come out with many other models. 
+- **What I love:** It's a pretty genius design with its globular sifting mechanism. No more daily scooping! 🙌 It's expensive but I've heard that most self-cleaning boxes with linear sifting mechanisms don't work well (get waste stuck). The Litter Robot is great for brief periods where I'm out of town and can't scoop. It's also probably best litter box option for containing smell (although, **no** option is ever 100% odorless). I honestly love the setup I created in my apartment.(pic here later). I removed the actual door to my coat closet (stashed it elsewhere 😂) and hung up an industrial-style/blackout curtain rod. This way, my cats can go in and out as they please, but the curtain visually conceals the kitty toilet 🚽. 
 
-**My verdict:** [Worth it for ___; I'd skip it if ___.]
+- **What I don't love:** Obviously, the price is very high (especially in this economy 😭). Also, the website advertises that the larger models are "suitable for up to 4 or 5 cats". Respectfully, no... As someone with 2 cats, they fill up the waste drawer of my Litter Robot 4 every 5-7 days. Emptying the drawer is an unpleasant (extremely smelly) experience. With tons of cats, you'd have to empty it so often that the benefits of not scooping aren't worth it anymore, especially for the price. Plus, feline experts recommend 1-2 litter boxes PER CAT. Otherwise some cats can become anxious or territorial. 
+
+- **Great for**: Those with mobility limitations who struggle with daily bending and scooping. People with small spaces who struggle to contain litter box smell/visibility. Those who travel often. Or those who struggle with habits/executive function.
+- **Skip it if**: You have an elderly or super skittish cat. Or you have a REALLY tiny place (while great for containing smell in small spaces, the profile of the Robot is bigger than you'd think!). Or if you prefer non-clumping litter, since the sifting mechanism only works on *clumping* versions. 
+
+**TLDR:** A worthwhile splurge for those who see the value or who struggle with traditional litter box maintenance. But definitely not a necessity! I'd skip it if you already have a great place to sequester a normal litter box (that you remember to scoop regularly).
 
 ## The tracking sidekick: Pieviev double-layer litter mat
 
