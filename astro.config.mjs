@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { remarkAlerts } from './src/plugins/remark-alerts.mjs';
+import { remarkAlerts, ALERTS_DIGEST } from './src/plugins/remark-alerts.mjs';
 import { remarkHighlight } from './src/plugins/remark-highlight.mjs';
 import { remarkYouTube } from './src/plugins/remark-youtube.mjs';
 import { remarkInlineSvg, INLINE_SVG_DIGEST } from './src/plugins/remark-inline-svg.mjs';
@@ -346,7 +346,7 @@ export default defineConfig({
         footnoteLabelProperties: { className: [] },
       },
       remarkPlugins: [
-        [remarkAlerts, { version: 'v3-pull-quote' }],
+        [remarkAlerts, { digest: ALERTS_DIGEST }],
         [remarkHighlight, { version: 'v1' }],
         remarkYouTube,
         [remarkInlineSvg, { digest: INLINE_SVG_DIGEST }],

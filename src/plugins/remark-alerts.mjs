@@ -1,4 +1,9 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { visit } from 'unist-util-visit';
+
+// Astro persists rendered Markdown and does not hash plugin functions in its config.
+export const ALERTS_DIGEST = createHash('sha256').update(readFileSync(new URL(import.meta.url))).digest('hex');
 
 const ALERT_CONFIG = {
   warning: {
@@ -23,6 +28,12 @@ const ALERT_CONFIG = {
   }
 };
 
+const TLDR_HEADER = `<div class="markdown-alert-header">
+  <span class="sr-only">TLDR</span>
+  <span class="markdown-alert-prompt" aria-hidden="true">&gt; <span data-ascii-piece="tagline" data-ascii-options='{"phrases":["TLDR"]}'>TLDR</span></span>
+  <span data-ascii-toggle-slot></span>
+</div>`;
+
 export function remarkAlerts() {
   return (tree) => {
     visit(tree, 'blockquote', (node) => {
@@ -30,13 +41,9 @@ export function remarkAlerts() {
       if (firstChild?.type === 'paragraph') {
         const firstText = firstChild.children?.[0];
         if (firstText?.type === 'text') {
-          const match = firstText.value.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|QUOTE)\](?:\r?\n|\s+|$)/i);
+          const match = firstText.value.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|QUOTE|TLDR)\](?:\r?\n|\s+|$)/i);
           if (match) {
             const type = match[1].toLowerCase();
-            const config = ALERT_CONFIG[type] || {
-              title: type.charAt(0).toUpperCase() + type.slice(1),
-              iconSvg: ''
-            };
 
             // Remove [!TYPE] marker
             firstText.value = firstText.value.slice(match[0].length);
@@ -61,6 +68,13 @@ export function remarkAlerts() {
               role: 'note'
             };
 
+            if (type === 'tldr') {
+              node.data.hProperties['data-ascii-group'] = '';
+              node.children.unshift({ type: 'html', value: TLDR_HEADER });
+              return;
+            }
+
+            const config = ALERT_CONFIG[type];
             const headerNode = {
               type: 'html',
               value: `<div class="markdown-alert-header">${config.iconSvg}<span class="markdown-alert-title">${config.title}</span></div>`
@@ -73,4 +87,3 @@ export function remarkAlerts() {
     });
   };
 }
-

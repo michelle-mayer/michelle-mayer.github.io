@@ -26,13 +26,17 @@ setup.
 
 ## The diamond of litter boxes: The Litter-Robot
 
-![Black Litter-Robot 4 with a black-and-white cat standing in the opening.](../../images/cat-products/litter-robot-4.webp "Litter-Robot 4. Product photo from the Whisker listing.")
+<figure class="image-figure">
+
+![Black Litter-Robot 4 with a black-and-white cat standing in the opening.](../../images/cat-products/litter-robot-4.webp)
+
+<figcaption><a href="https://www.whisker.com/litter-robot-4">Shop the Litter-Robot 4 at Whisker</a> &middot; ~$600+</figcaption>
+</figure>
 
 > [!TLDR]
 > A worthwhile splurge for those who see the value or struggle with regular litter box maintenance, but definitely not a necessity! I'd skip it if you already have a great place to sequester a normal litter box (that you remember to scoop regularly).
 
 
-- **Price:** ~$600+
 - **How I use it:** I have a Litter Robot 4 that I purchased about 4 years ago. It's still running strong, thankfully! They've since come out with many other models. 
 - **What I love:** The globular litter sifting mechanism is a pretty brilliant design. No more daily scooping! 🙌 It's expensive but I've heard that most self-cleaning boxes with linear sifting mechanisms don't work well (get waste stuck). The Litter Robot is great for brief periods where I'm out of town and can't scoop. It's also probably best litter box option for containing smell (although, **no** option is ever 100% odorless). I honestly love the setup I created in my apartment.(pic here later). I removed the actual door to my coat closet (stashed it elsewhere 😂) and hung up an industrial-style/blackout curtain rod. This way, my cats can go in and out as they please, but the curtain visually conceals the kitty toilet 🚽. 
 
@@ -40,21 +44,19 @@ setup.
 
 - **Great for**: Those with mobility limitations who struggle with daily bending and scooping. People with small spaces who struggle to contain litter box smell/visibility. Those who travel often. Or those who struggle with habits/executive function.
 - **Skip it if**: You have an elderly or super skittish cat. Or you have a REALLY tiny place (while great for containing smell in small spaces, the profile of the Robot is bigger than you'd think!). Or if you prefer non-clumping litter, since the sifting mechanism only works on *clumping* versions. 
-- **Shop:** [Litter-Robot 4 at Whisker](https://www.whisker.com/litter-robot-4)
 
 ## The best litter mat
 
-<div class="paper-blend">
+<figure class="image-figure paper-blend">
 
-![Gray Pieviev litter mat with its honeycomb top layer lifted to show trapped litter underneath, beside a litter box.](../../images/cat-products/pieviev-litter-mat.webp "Pieviev double-layer litter mat. Product photo from the Amazon listing.")
+![Gray Pieviev litter mat with its honeycomb top layer lifted to show trapped litter underneath, beside a litter box.](../../images/cat-products/pieviev-litter-mat.webp)
 
-</div>
+<figcaption><a href="https://www.amazon.com/dp/B07NJ5SR5G">Shop the Pieviev litter mat on Amazon</a> &middot; [Price TBD]</figcaption>
+</figure>
 
 [Why this mat is part of your litter-box setup.]
 
-- **Shop:** [Pieviev double-layer litter mat on Amazon](https://www.amazon.com/dp/B07NJ5SR5G)
 - **Size and color:** 24" x 15", gray.
-- **Price:** [What you paid and when.]
 - **How I use it:** [Where you place it and how you empty or wash it.]
 - **What I love:** [Your experience with catching litter and keeping the floor clean.]
 - **What I don't love:** [Any cleanup, durability, or placement frustrations.]
@@ -64,18 +66,17 @@ setup.
 
 ## The travel prep: FELIWAY Classic calming spray
 
-<div class="paper-blend">
+<figure class="image-figure paper-blend">
 
-![FELIWAY Classic 60 ml spray bottle beside its purple-and-pink box.](../../images/cat-products/feliway-classic-spray.webp "FELIWAY Classic calming spray. Product photo from the Amazon listing.")
+![FELIWAY Classic 60 ml spray bottle beside its purple-and-pink box.](../../images/cat-products/feliway-classic-spray.webp)
 
-</div>
+<figcaption><a href="https://www.amazon.com/dp/B018BVZFG8">Shop FELIWAY Classic spray on Amazon</a> &middot; [Price TBD]</figcaption>
+</figure>
 
 [When you reach for this spray and what you've actually observed with your cats.]
 
-- **Shop:** [FELIWAY Classic calming spray on Amazon](https://www.amazon.com/dp/B018BVZFG8)
 - **Size:** 60 ml.
-- **Price:** [What you paid and when; how long a bottle lasts in your routine.]
-- **How I use it:** [Where and when you apply it, following the product's directions.]
+- **How I use it:** [Where and when you apply it, following the product's directions, and how long a bottle lasts.]
 - **What I love:** [The specific situations where you've found it helpful.]
 - **What I don't love:** [Any limitations, inconvenience, or cost.]
 - **Caveat:** [How your cats' responses differ, application precautions, and when you seek veterinary advice instead.]
@@ -84,17 +85,16 @@ setup.
 
 ## The carrier: Amazon Basics two-door top-load carrier
 
-<div class="paper-blend">
+<figure class="image-figure paper-blend">
 
-![Gray-and-blue Amazon Basics hard-sided pet carrier with a metal front door, top-entry door, and carrying handle.](../../images/cat-products/amazon-basics-top-load-carrier.webp "Amazon Basics two-door top-load carrier. Product photo from the Amazon listing.")
+![Gray-and-blue Amazon Basics hard-sided pet carrier with a metal front door, top-entry door, and carrying handle.](../../images/cat-products/amazon-basics-top-load-carrier.webp)
 
-</div>
+<figcaption><a href="https://www.amazon.com/dp/B00OP6SVJW">Shop the Amazon Basics top-load carrier on Amazon</a> &middot; [Price TBD]</figcaption>
+</figure>
 
 [Why this carrier works for your cats and your trips.]
 
-- **Shop:** [Amazon Basics two-door top-load carrier on Amazon](https://www.amazon.com/dp/B00OP6SVJW)
 - **Size and color:** 22.8" L x 15" W x 13" H, gray and blue.
-- **Price:** [What you paid and when.]
 - **How I use it:** [How you get your cats in, prepare it for trips, and clean it afterward.]
 - **What I love:** [Your experience with the top and front doors, handling, and cleaning.]
 - **What I don't love:** [Any bulk, assembly, latch, or storage frustrations.]
@@ -104,16 +104,15 @@ setup.
 
 ## The nail-trimming helper: Wrist-worn cat lick mat
 
-<div class="paper-blend">
+<figure class="image-figure paper-blend">
 
-![Purple cat-shaped silicone lick mat attached to a white wrist strap, beside its grooming-product box.](../../images/cat-products/wrist-worn-lick-mat.webp "Wrist-worn cat lick mat. Product photo from the Amazon listing.")
+![Purple cat-shaped silicone lick mat attached to a white wrist strap, beside its grooming-product box.](../../images/cat-products/wrist-worn-lick-mat.webp)
 
-</div>
+<figcaption><a href="https://www.amazon.com/dp/B0H41YHWKB">Shop the wrist-worn cat lick mat on Amazon</a> &middot; [Price TBD]</figcaption>
+</figure>
 
 [How this fits into nail trimming or grooming with your cats.]
 
-- **Shop:** [Handheld, wrist-worn cat lick mat on Amazon](https://www.amazon.com/dp/B0H41YHWKB)
-- **Price:** [What you paid and when.]
 - **How I use it:** [Which treats you use, how you position it, and how you wash it.]
 - **What I love:** [What you've noticed during grooming or nail-trimming sessions.]
 - **What I don't love:** [Any mess, fit, cleaning, or coordination issues.]
@@ -123,19 +122,18 @@ setup.
 
 ## The fur cleanup: BISSELL PowerClean FurGuard
 
-<div class="paper-blend">
+<figure class="image-figure paper-blend">
 
-![Black BISSELL PowerClean FurGuard cordless vacuum shown as a stick vacuum and handheld cleaner, with its attachments.](../../images/cat-products/bissell-powerclean-furguard.webp "BISSELL PowerClean FurGuard. Product photo from the Amazon listing.")
+![Black BISSELL PowerClean FurGuard cordless vacuum shown as a stick vacuum and handheld cleaner, with its attachments.](../../images/cat-products/bissell-powerclean-furguard.webp)
 
-</div>
+<figcaption><a href="https://www.amazon.com/dp/B0DQLLPYGM">Shop the BISSELL PowerClean FurGuard on Amazon</a> &middot; [Price TBD]</figcaption>
+</figure>
 
 [Why this is the vacuum you reach for in a cat household.]
 
-- **Shop:** [BISSELL PowerClean FurGuard pet cordless stick vacuum on Amazon](https://www.amazon.com/dp/B0DQLLPYGM)
-- **Price:** [What you paid and when; include replacement parts or batteries if relevant.]
 - **How I use it:** [The floors, furniture, and attachments you use it on.]
 - **What I love:** [Your actual experience with fur pickup, handling, and convenience.]
-- **What I don't love:** [Battery life in your routine, bin emptying, maintenance, or other limitations.]
+- **What I don't love:** [Battery life in your routine, bin emptying, maintenance, and any replacement part or battery costs.]
 - **Caveat:** [Floor and upholstery compatibility, household size, and what still needs another cleaning tool.]
 
 **My verdict:** [This saves me ___, but it won't ___.]

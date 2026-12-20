@@ -51,6 +51,17 @@ const { class: className = '' } = Astro.props;
   const pieces = Object.fromEntries(Object.entries(registry).map(([key, piece]) => [key, themed(piece)]));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  const toggleTemplate = document.querySelector('[data-ascii-toggle-template]');
+  if (toggleTemplate) {
+    const button = toggleTemplate.querySelector('[data-ascii-toggle]');
+    if (button) {
+      for (const slot of document.querySelectorAll('[data-ascii-toggle-slot]')) {
+        slot.replaceWith(button.cloneNode(true));
+      }
+    }
+    toggleTemplate.remove();
+  }
+
   // One button plays or pauses every `[data-ascii-piece]` inside its `[data-ascii-group]`.
   for (const toggle of document.querySelectorAll<HTMLButtonElement>('[data-ascii-toggle]')) {
     const group = toggle.closest<HTMLElement>('[data-ascii-group]') ?? document.body;

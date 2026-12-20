@@ -7,6 +7,7 @@ import Comments from '../components/Comments.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import SectionNav from '../components/SectionNav.astro';
 import BlogTldr from '../components/BlogTldr.astro';
+import AsciiToggle from '../components/AsciiToggle.astro';
 import TechTooltipsScript from '../components/scripts/TechTooltipsScript.astro';
 import CitationPreviewsScript from '../components/scripts/CitationPreviewsScript.astro';
 import MermaidZoomScript from '../components/scripts/MermaidZoomScript.astro';
@@ -417,6 +418,9 @@ const ogImage = heroImage || (id ? `/og/blog/${id}.jpg` : '/og/blog.jpg');
   <TechTooltipsScript />
   {hasMermaid && <MermaidZoomScript />}
   {hasYouTube && <YouTubeEmbedScript />}
+  {articleHtml.includes('data-ascii-toggle-slot') && (
+    <div hidden data-ascii-toggle-template><AsciiToggle /></div>
+  )}
 </BaseLayout>
 
 <style is:global>
@@ -572,6 +576,43 @@ const ogImage = heroImage || (id ? `/og/blog/${id}.jpg` : '/og/blog.jpg');
 
   :where(.dark, .dark *) .markdown-alert-note p {
     color: rgb(219 234 254 / 0.95) !important;
+  }
+
+  .markdown-alert-tldr {
+    --tldr-accent: var(--color-accent-700);
+    --tldr-border: var(--color-gray-200);
+    background-color: var(--color-white);
+    border-color: var(--tldr-border);
+    border-left-color: var(--color-accent-500);
+  }
+
+  :where(.dark, .dark *) .markdown-alert-tldr {
+    --tldr-accent: var(--color-accent-300);
+    --tldr-border: var(--color-gray-700);
+    background-color: var(--color-gray-900);
+    border-left-color: var(--color-accent-400);
+  }
+
+  .markdown-alert-tldr .markdown-alert-header {
+    justify-content: space-between;
+    min-height: 2.5rem;
+    margin-bottom: 0.625rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed var(--tldr-border);
+    color: var(--tldr-accent);
+  }
+
+  .markdown-alert-tldr .markdown-alert-prompt {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.125rem;
+    font-variant-ligatures: none;
+    letter-spacing: normal;
+  }
+
+  .markdown-alert-prompt [data-ascii-piece] {
+    display: inline-block;
+    width: 5ch;
+    white-space: pre;
   }
 
   .markdown-alert-tip {

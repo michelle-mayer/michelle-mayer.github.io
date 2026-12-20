@@ -340,6 +340,18 @@ Omit `tone` for an accent-colored label, or use `negative` / `positive` for rose
 piece and pause/play control, including still text for reduced motion or no JavaScript.
 Posts without `tldr` are unchanged.
 
+For a short summary anywhere in the post body, use a Markdown callout instead:
+
+```markdown
+> [!TLDR]
+> The short version goes here.
+```
+
+This uses a terminal-style `> TLDR` header in the site's accent color, with the
+same typewriter and pause/play control. Regular `[!NOTE]` callouts are unchanged.
+If a local preview still shows the raw marker after restarting, stop the dev
+server and run `npm run dev -- --force` once to rebuild Astro's content cache.
+
 ### Numbered list posts
 
 For a list post, such as
@@ -397,6 +409,19 @@ optional quoted text after the path becomes a caption under the image:
 ```
 
 The build optimizes images when it publishes the site; GIFs stay animated.
+
+For a caption with a clickable link, use a `<figure>` and `<figcaption>` instead
+of a quoted caption. Keep blank lines around the Markdown image so Astro still
+optimizes it. Add `paper-blend` to the figure only when the photo needs it.
+
+```md
+<figure class="image-figure">
+
+![Describe what the product looks like.](../../images/product.webp)
+
+<figcaption><a href="https://example.com/product">Shop the product</a> &middot; $25</figcaption>
+</figure>
+```
 
 Inline photos automatically use the shared responsive sizing in
 [global.css](./src/styles/global.css): centered, uncropped, and capped at
