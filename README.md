@@ -222,7 +222,7 @@ intro:
     - "Software engineer"
     - "Creative soul"
     - "Cat lady"
-  lead: "A mishmash of tech, AI safety, cats & life beyond the keyboard."
+  lead: "A \"mishmash\" of tech, AI safety, cats & life beyond the keyboard."
   ctaLabel: "About me"
   ctaHref: "/about/"
 ```
@@ -361,6 +361,17 @@ This uses a terminal-style `> TLDR` header in the site's accent color, with the
 same typewriter and pause/play control. Regular `[!NOTE]` callouts are unchanged.
 If a local preview still shows the raw marker after restarting, stop the dev
 server and run `npm run dev -- --force` once to rebuild Astro's content cache.
+
+For product recommendations, use `[!GREAT-FOR]` for a green tip and
+`[!SKIP-IT-IF]` for an amber warning with a triangle icon:
+
+```markdown
+> [!GREAT-FOR]
+> Who would get the most out of it.
+
+> [!SKIP-IT-IF]
+> When it isn't a good fit.
+```
 
 ### Numbered list posts
 

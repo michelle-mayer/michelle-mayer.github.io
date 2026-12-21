@@ -28,6 +28,11 @@ const ALERT_CONFIG = {
   }
 };
 
+const ALERT_ALIASES = {
+  'great-for': { type: 'tip', title: 'Great for' },
+  'skip-it-if': { type: 'warning', title: 'Skip it if' },
+};
+
 const TLDR_HEADER = `<div class="markdown-alert-header">
   <span class="sr-only">TLDR</span>
   <span class="markdown-alert-prompt" aria-hidden="true">&gt; <span data-ascii-piece="tagline" data-ascii-options='{"phrases":["TLDR"]}'>TLDR</span></span>
@@ -41,9 +46,11 @@ export function remarkAlerts() {
       if (firstChild?.type === 'paragraph') {
         const firstText = firstChild.children?.[0];
         if (firstText?.type === 'text') {
-          const match = firstText.value.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|QUOTE|TLDR)\](?:\r?\n|\s+|$)/i);
+          const match = firstText.value.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|QUOTE|TLDR|GREAT-FOR|SKIP-IT-IF)\](?:\r?\n|\s+|$)/i);
           if (match) {
-            const type = match[1].toLowerCase();
+            const marker = match[1].toLowerCase();
+            const alias = ALERT_ALIASES[marker];
+            const type = alias?.type ?? marker;
 
             // Remove [!TYPE] marker
             firstText.value = firstText.value.slice(match[0].length);
@@ -77,7 +84,7 @@ export function remarkAlerts() {
             const config = ALERT_CONFIG[type];
             const headerNode = {
               type: 'html',
-              value: `<div class="markdown-alert-header">${config.iconSvg}<span class="markdown-alert-title">${config.title}</span></div>`
+              value: `<div class="markdown-alert-header">${config.iconSvg}<span class="markdown-alert-title">${alias?.title ?? config.title}</span></div>`
             };
 
             node.children.unshift(headerNode);
