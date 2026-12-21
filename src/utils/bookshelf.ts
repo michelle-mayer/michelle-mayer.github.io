@@ -46,25 +46,13 @@ async function fetchJson(url: string): Promise<any> {
 
 const isbnDigits = (isbn: string) => isbn.replace(/[^0-9X]/gi, '').toUpperCase();
 
-/** Converts a 978-prefixed ISBN-13 to the ISBN-10 that Amazon uses in `/dp/` links. */
-function isbn10(isbn: string): string | undefined {
-  const digits = isbnDigits(isbn);
-  if (digits.length === 10) return digits;
-  if (digits.length !== 13 || !digits.startsWith('978')) return undefined;
-  const core = digits.slice(3, 12);
-  const sum = [...core].reduce((total, digit, i) => total + Number(digit) * (10 - i), 0);
-  const check = (11 - (sum % 11)) % 11;
-  return core + (check === 10 ? 'X' : String(check));
-}
-
 export function bookLink(book: Book): string | undefined {
   if (book.url) return book.url;
   if (!book.isbn) return undefined;
-  const asin = isbn10(book.isbn);
-  return asin ? `https://www.amazon.com/dp/${asin}` : `https://www.amazon.com/s?k=${isbnDigits(book.isbn)}`;
+  return `https://www.goodreads.com/search?q=${isbnDigits(book.isbn)}`;
 }
 
-/** Names a store link for its button, e.g. "Amazon" or "Bookshop". */
+/** Names a book link for its button. */
 export function linkLabel(url: string): string {
   const host = new URL(url).hostname.replace(/^www\./, '');
   if (host.includes('amazon.')) return 'Amazon';

@@ -33,7 +33,7 @@ Repo-wide task tracker. Check items off with `[x]`. Move done items to **Done** 
 
 ## Bookshelf
 
-- [ ] Write the reviews for the bookshelf picks in `src/data/bookshelf.ts`, and confirm or swap the two starter books (from the Zillennial draft).
+- [ ] Replace the short book summaries in `src/data/bookshelf.ts` with personal recommendation notes.
 - [ ] Add a Spotify link for "The Birth of Emoji" if it's on Spotify.
 
 ## Branding
@@ -50,3 +50,4 @@ Repo-wide task tracker. Check items off with `[x]`. Move done items to **Done** 
 - [x] Set up Giscus comments (Discussions enabled, app installed, IDs configured).
 - [x] Renamed the site to The Scratching Post, with the curly-cat logo and favicon (2026-12-13).
 - [x] Bookshelf crates: the page measures how much of each shelf shows and stands as many picks as fit on it; only the overflow goes in a flippable crate at the shelf's end, and a shelf that fits everything has no crate (no sideways scrolling on phones). Shelf names hang from the board above on tiny chained signs like the shop sign, and top picks wear a round "Top pick!" sticker on the cover (2026-12-14).
+- [x] Replace the starter books with the four selected bookshelf picks and link them to Goodreads (2026-12-17).

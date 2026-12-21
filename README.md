@@ -140,11 +140,15 @@ its close button returns to the cover. Add picks, in shelf order, to
 [bookshelf.ts](./src/data/bookshelf.ts):
 
 ```ts
+import cultureMapCover from '../images/bookshelf/covers/the-culture-map.jpg';
+
 // in `books`
 {
   title: 'The Culture Map',
   author: 'Erin Meyer',
-  isbn: '9781610392501', // finds the cover and builds the Amazon link
+  isbn: '9781610392501', // fallback cover lookup and Goodreads search link
+  cover: cultureMapCover, // local cover: fast in dev and no build-time download
+  url: 'https://www.goodreads.com/book/show/22085568-the-culture-map', // optional direct link
   review: 'One line on why you recommend it.',
 },
 
@@ -166,13 +170,19 @@ episodes". To add buttons for the whole show, set the show's own `spotifyUrl` or
 round "Top pick!" sticker on its cover, like the ones on records in a shop, and
 its note says "Michelle's top pick".
 
-Book covers come from [Open Library](https://openlibrary.org/) by ISBN.
+Save each book cover in
+[src/images/bookshelf/covers/](./src/images/bookshelf/covers/) (about 480px wide
+is plenty), import it in `bookshelf.ts`, and set the book's `cover`. Local covers
+show up right away in `npm run dev`; remote covers are re-fetched and resized
+there on every request. A book without `cover` falls back to
+[Open Library](https://openlibrary.org/) by ISBN, which is slow and sometimes
+returns a scanned title page instead of the cover.
 Podcast artwork comes from the show's link, or else its first episode's: Spotify
-first, then Apple Podcasts. Both are downloaded and optimized when the site builds.
-If a cover is missing or wrong, set `cover` (books) or `artwork` (podcasts) to an
-image URL or an image imported from `src/images/`, and set a book's `url` to
-link somewhere other than Amazon. If a lookup fails, the build still succeeds
-and draws a plain stand-in cover.
+first, then Apple Podcasts, and is downloaded and optimized when the site builds.
+If artwork is missing or wrong, set the podcast's `artwork` to an image URL or an
+image imported from `src/images/`. If a lookup fails, the build
+still succeeds and draws a plain stand-in cover. Set a book's `url` to link
+directly to its Goodreads page or another site instead of searching by ISBN.
 
 Covers shrink a little as a shelf fills up. When the window can't fit all of a
 shelf's picks, even at their smallest, a wooden crate stands at the end of the

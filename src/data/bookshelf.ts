@@ -1,4 +1,8 @@
 import type { ImageMetadata } from 'astro';
+import atomicHabitsCover from '../images/bookshelf/covers/atomic-habits.jpg';
+import behaveCover from '../images/bookshelf/covers/behave.jpg';
+import permissionToFeelCover from '../images/bookshelf/covers/permission-to-feel.jpg';
+import cultureMapCover from '../images/bookshelf/covers/the-culture-map.jpg';
 
 /** An optional P.S. at the bottom of a note, with optional links, e.g. to related episodes. */
 export interface PostScript {
@@ -9,11 +13,11 @@ export interface PostScript {
 export interface Book {
   title: string;
   author: string;
-  /** ISBN-10 or ISBN-13. Finds the cover on Open Library and builds the Amazon link. */
+  /** ISBN-10 or ISBN-13. Finds a fallback cover on Open Library and builds the Goodreads search link. */
   isbn?: string;
-  /** Optional cover: an image URL, or an image imported from `src/images/`. */
+  /** Optional cover, ideally imported from `src/images/bookshelf/covers/`, or an image URL. */
   cover?: string | ImageMetadata;
-  /** Optional link, e.g. a specific edition. Defaults to Amazon, found by ISBN. */
+  /** Optional direct link. Defaults to a Goodreads search by ISBN. */
   url?: string;
   /** A line or two on why you recommend it. Shown in the note when someone picks the book. */
   review: string;
@@ -57,16 +61,36 @@ export interface Podcast {
  */
 export const books: Book[] = [
   {
+    title: 'Permission to Feel',
+    author: 'Marc Brackett',
+    isbn: '9781250212849',
+    cover: permissionToFeelCover,
+    url: 'https://www.goodreads.com/book/show/43782400-permission-to-feel',
+    review: 'A practical guide to recognizing, naming, and working with emotions instead of pushing them aside.',
+  },
+  {
+    title: 'Atomic Habits',
+    author: 'James Clear',
+    isbn: '9780735211292',
+    cover: atomicHabitsCover,
+    url: 'https://www.goodreads.com/book/show/40121378-atomic-habits',
+    review: 'How to make good habits easier to start and stick with by changing the cues and routines around them.',
+  },
+  {
+    title: 'BEHAVE',
+    author: 'Robert M. Sapolsky',
+    isbn: '9781594205071',
+    cover: behaveCover,
+    url: 'https://www.goodreads.com/book/show/31170723-behave',
+    review: 'What makes us act the way we do, from what happens in the brain a second before a decision to what evolution set in motion long ago.',
+  },
+  {
     title: 'The Culture Map',
     author: 'Erin Meyer',
     isbn: '9781610392501',
-    review: '[One line on why you recommend it.]',
-  },
-  {
-    title: 'Daring Greatly',
-    author: 'Brené Brown',
-    isbn: '9781592408412',
-    review: '[One line on why you recommend it.]',
+    cover: cultureMapCover,
+    url: 'https://www.goodreads.com/book/show/22085568-the-culture-map',
+    review: 'A guide to how people across cultures give feedback, build trust, and make decisions at work.',
   },
 ];
 
