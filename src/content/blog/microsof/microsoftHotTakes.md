@@ -19,15 +19,8 @@ I remember being so nervous for my Microsoft interview, definitely experiencing 
 
 When I started working at Microsoft, I was surprised the amount of cold pings I got in teams from individuals asking for referrals to certain Microsoft jobs. 
 
-
-## Titles are **to a degree** meaningless
-I'll ruffle a few traditional feathers with this one, but hear me out. From an outside perspective, your company-specific job title may affect people's perception of you on LinkedIn, but it doesn't tell the whole story. 
-
-For example, most people outside of Microsoft don't know that each Software Engineer job title contains levels inside of it that only the manager and employee are aware of. You might have the same "title" as someone else, i.e. "Senior Software Engineer", but your specific numerical "level" is really what defines your compensation range and performance expectations.  
-
-![Microsoft engineering titles and levels: Software Engineer covers levels 59 and 60, Software Engineer II covers 61 and 62, and Senior Software Engineer covers 63 and 64.](../../../images/graphics/microsoft-levels.svg "Everyone sees your title. Only you and your manager see your level.")
-
-Msft titles vs other companies, in band promos, ai leveling the playing field more between titles
+## Despite all the claims from HR and LT that our compensation is market-competitive, the data doesn't agree
+https://www.levels.fyi/blog/big-tech-engineering-levels-compared.html
 
 
 ---
