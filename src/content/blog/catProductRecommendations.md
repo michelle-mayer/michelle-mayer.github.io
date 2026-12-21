@@ -38,12 +38,15 @@ setup.
 
 
 - **How I use it:** I have a Litter Robot 4 that I purchased about 4 years ago. It's still running strong, thankfully! They've since come out with many other models. 
-- **What I love:** The globular litter sifting mechanism is a pretty brilliant design. No more daily scooping! 🙌 It's expensive but I've heard that most self-cleaning boxes with linear sifting mechanisms don't work well (get waste stuck). The Litter Robot is great for brief periods where I'm out of town and can't scoop. It's also probably best litter box option for containing smell (although, **no** option is ever 100% odorless). I honestly love the setup I created in my apartment.(pic here later). I removed the actual door to my coat closet (stashed it elsewhere 😂) and hung up an industrial-style/blackout curtain rod. This way, my cats can go in and out as they please, but the curtain visually conceals the kitty toilet 🚽. 
+- **What I love:** The globular litter sifting mechanism is a pretty brilliant design. No more daily scooping! 🙌 It's expensive but I've heard that most more affordable self-cleaning boxes have linear sifting mechanisms that don't work well (get waste stuck). The Litter Robot is great for brief periods where I'm out of town and can't scoop. It's also probably best litter box option for containing smell (although, **no** option is ever 100% odorless 😂). I honestly love the setup I created in my apartment.(pic here later). I removed the door to my coat closet and hung up an industrial-style/blackout curtain rod. This way, my cats can go in and out as they please, but the curtain visually conceals the kitty toilet 🚽. 
 
 - **What I don't love:** Obviously, the price is very high (especially in this economy 😭). Also, the website advertises that the larger models are "suitable for up to 4 or 5 cats". Respectfully, no... As someone with 2 cats, they fill up the waste drawer of my Litter Robot 4 every 5-7 days. Emptying the drawer is an unpleasant (extremely smelly) experience. With tons of cats, you'd have to empty it so often that the benefits of not scooping aren't worth it anymore, especially for the price. Plus, feline experts recommend 1-2 litter boxes PER CAT. Otherwise some cats can become anxious or territorial. 
 
-- **Great for**: Those with mobility limitations who struggle with daily bending and scooping. People with small spaces who struggle to contain litter box smell/visibility. Those who travel often. Or those who struggle with habits/executive function.
-- **Skip it if**: You have an elderly or super skittish cat. Or you have a REALLY tiny place (while great for containing smell in small spaces, the profile of the Robot is bigger than you'd think!). Or if you prefer non-clumping litter, since the sifting mechanism only works on *clumping* versions. 
+> [!GREAT-FOR]
+> Those with mobility limitations who struggle with daily bending and scooping. People with small spaces who struggle to contain litter box smell/visibility. Those who travel often. Or those who struggle with habits/executive function.
+
+> [!SKIP-IT-IF]
+> You have an elderly or super skittish cat. Or you have a REALLY tiny place (while great for containing smell in small spaces, the profile of the Robot is bigger than you'd think!). Or if you prefer non-clumping litter, since the sifting mechanism only works on *clumping* versions. Also note that you will still have to DEEP clean the interior of the machine every 1-2 months to prevent smell buildup.
 
 ## The best litter mat
 
@@ -54,17 +57,10 @@ setup.
 <figcaption><a href="https://www.amazon.com/dp/B07NJ5SR5G">Shop the Pieviev litter mat on Amazon</a> &middot; [Price TBD]</figcaption>
 </figure>
 
-[Why this mat is part of your litter-box setup.]
+- **What I love:** You need **something** to reduce litter tracking, and this is the best option I've found.
+- **What I don't love:** It's not a miracle worker-- my cats still manage to track some litter. Also, skip it if your cats often track wet litter clumps or 💩 everywhere. If a wet substance gets stuck in the tiny hexagonal pattern, it is basically **impossible** to clean.
 
-- **Size and color:** 24" x 15", gray.
-- **How I use it:** [Where you place it and how you empty or wash it.]
-- **What I love:** [Your experience with catching litter and keeping the floor clean.]
-- **What I don't love:** [Any cleanup, durability, or placement frustrations.]
-- **Caveat:** [Size considerations, litter types, and whether your cats like walking on it.]
-
-**My verdict:** [This helps with ___, but don't expect ___.]
-
-## The travel prep: FELIWAY Classic calming spray
+## For the sour patch kids 😾: FELIWAY Classic calming spray
 
 <figure class="image-figure paper-blend">
 
@@ -73,13 +69,7 @@ setup.
 <figcaption><a href="https://www.amazon.com/dp/B018BVZFG8">Shop FELIWAY Classic spray on Amazon</a> &middot; [Price TBD]</figcaption>
 </figure>
 
-[When you reach for this spray and what you've actually observed with your cats.]
-
-- **Size:** 60 ml.
-- **How I use it:** [Where and when you apply it, following the product's directions, and how long a bottle lasts.]
-- **What I love:** [The specific situations where you've found it helpful.]
-- **What I don't love:** [Any limitations, inconvenience, or cost.]
-- **Caveat:** [How your cats' responses differ, application precautions, and when you seek veterinary advice instead.]
+- **How I use it:** asdfasdf
 
 **My verdict:** [I reach for this when ___; it isn't a substitute for ___.]
 
