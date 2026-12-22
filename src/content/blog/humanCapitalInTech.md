@@ -5,6 +5,8 @@ pubDate: "2026-11-08"
 featured: true
 featuredRank: 5
 category: "tech"
+heroImage: "../../images/burnout-employee-of-the-month.jpg"
+heroImageAlt: "An exhausted calico works late at a laptop beside a robot's gold-framed Employee of the Month portrait."
 tags: ["tech", "ai", "mentalHealth", "teamCulture"]
 ---
 
@@ -50,6 +52,8 @@ I am writing from my own perspective, not on behalf of my employer.
 Layoffs, performance improvement plans (PIPs), and reorganizations are different
 things, but each can introduce uncertainty. A reorg can also break up
 relationships and routines that took time to build.
+
+![A lonely calico sits at the head of a conference table with a box of untouched doughnuts. Every other seat is filled by a robot.](../../images/graphics/team-doughnuts.svg)
 
 When those changes keep arriving, I worry that people can move from a
 collaboration mindset into a scarcity mindset:

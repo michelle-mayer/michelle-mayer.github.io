@@ -298,8 +298,9 @@ heroImage: "../../images/my-cover.jpg"
 heroImageAlt: "Describe what the cover image shows."
 ```
 
-Replace `my-cover.jpg` with a real image before adding these fields. Cards crop
-covers to a widescreen frame, so keep the important subject near the center.
+Replace `my-cover.jpg` with a real image before adding these fields. Cards use
+a 16:9 crop with a category badge in the top-right corner. The original file
+also serves as the social preview, but the post body does not repeat the cover.
 Homepage and blog archive cards use the cover image first, an embedded video's
 thumbnail next, or a category-colored cover when neither exists. Tag-result cards
 use an image or category color; videos keep their existing Watch link instead of
