@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="catfooding" viewBox="0 0 600 400">
+  <style>
+    .catfooding { max-width: 600px; margin-inline: auto; }
+    .catfooding text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    :where(.dark) .catfooding .bg { stroke: var(--color-gray-700, #483e36); stroke-width: 1.5; }
+  </style>
+  <defs>
+    <clipPath id="catfooding-head"><path d="M -50 -150 C -52 -198 52 -198 50 -150 C 50 -118 -50 -118 -50 -150 Z"/></clipPath>
+    <clipPath id="catfooding-body"><path d="M -30 -126 C -48 -100 -50 -58 -40 -4 L 62 -4 C 88 -8 94 -60 66 -96 C 56 -110 44 -120 30 -128 Z"/></clipPath>
+    <filter id="catfooding-shadow" x="-20%" y="-30%" width="140%" height="190%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#462c1b" flood-opacity=".18"/></filter>
+  </defs>
+  <rect class="bg" width="600" height="400" rx="18" fill="#fdf5e8"/>
+  <circle cx="380" cy="236" r="164" fill="#feeae4"/>
+  <path d="M 548 62 Q 550.16 71.84 560 74 Q 550.16 76.16 548 86 Q 545.84 76.16 536 74 Q 545.84 71.84 548 62 Z" fill="#e99786"/><path d="M 574 106 Q 575.08 110.92 580 112 Q 575.08 113.08 574 118 Q 572.92 113.08 568 112 Q 572.92 110.92 574 106 Z" fill="#f6b7a9"/><path d="M 60 241 Q 61.62 248.38 69 250 Q 61.62 251.62 60 259 Q 58.38 251.62 51 250 Q 58.38 248.38 60 241 Z" fill="#f6b7a9"/>
+  <ellipse cx="196" cy="337" rx="96" ry="9" fill="#ebdcc8"/><ellipse cx="444" cy="337" rx="92" ry="9" fill="#ebdcc8"/>
+  <g transform="translate(196 334)" stroke="#462c1b" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M -44 -90 q 6 -7 0 -14 q -6 -7 0 -14 M 0 -94 q 6 -7 0 -14 q -6 -7 0 -14 q 6 -7 0 -14 M 44 -90 q 6 -7 0 -14 q -6 -7 0 -14" fill="none" stroke="#e99786" stroke-width="3.5"/>
+    <ellipse cx="0" cy="-52" rx="84" ry="15" fill="#9f3b32"/>
+    <path d="M -68 -54 q 7 -13 15 0 q 7 -15 15 0 q 7 -12 15 0 q 7 -15 15 0 q 7 -13 15 0 q 7 -15 15 0 q 7 -12 15 0 q 7 -14 15 0 q 7 -12 15 0 Z" fill="#a8693f" stroke-width="3.5"/>
+    <g transform="translate(-50 -68) rotate(-14) scale(1.15)" stroke-width="2.26"><path d="M -11 -4 Q -11 -9 -6 -9 H 6 Q 11 -9 11 -4 V 2 Q 11 7 6 7 H -2 L -8 12 L -7 7 Q -11 7 -11 2 Z" fill="#7378cf"/><g fill="#fff" stroke="none"><circle cx="-5" cy="-1" r="1.6"/><circle cx="0" cy="-1" r="1.6"/><circle cx="5" cy="-1" r="1.6"/></g></g><g transform="translate(-12 -72) rotate(8) scale(1.15)" stroke-width="2.26"><rect x="-10" y="-9" width="20" height="18" rx="3" fill="#2e9a62"/><path d="M -10 -3 H 10 M -10 3 H 10 M -3 -9 V 9" fill="none" stroke="#fff" stroke-width="1.8"/></g><g transform="translate(24 -68) rotate(-8) scale(1.15)" stroke-width="2.26"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2f7bcf"/><path d="M -9 -5 L 0 2 L 9 -5" fill="none" stroke="#fff" stroke-width="2"/></g><g transform="translate(56 -66) rotate(10) scale(1.15)" stroke-width="2.26"><path d="M -9 6 Q -14 6 -14 1 Q -14 -4 -8 -4 Q -6 -10 1 -10 Q 8 -10 9 -3 Q 14 -3 14 2 Q 14 6 9 6 Z" fill="#4ea6e0"/></g>
+    <path d="M -84 -52 L -68 -4 Q 0 6 68 -4 L 84 -52 A 84 15 0 0 1 -84 -52 Z" fill="#b64d3f"/>
+    <text x="0" y="-15" text-anchor="middle" font-size="17" font-weight="800" letter-spacing="2.5" fill="#fffcf7" stroke="none">DOGFOOD</text>
+  </g>
+  <g transform="translate(436 334)" stroke="#462c1b" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 60 -8 C 112 -6 130 -52 110 -80 C 100 -94 84 -86 92 -74" fill="none" stroke-width="19"/>
+    <path d="M 60 -8 C 112 -6 130 -52 110 -80 C 100 -94 84 -86 92 -74" fill="none" stroke="#fffcf7" stroke-width="10"/>
+    <path d="M -30 -126 C -48 -100 -50 -58 -40 -4 L 62 -4 C 88 -8 94 -60 66 -96 C 56 -110 44 -120 30 -128 Z" fill="#fffcf7"/>
+    <g clip-path="url(#catfooding-body)" stroke="none"><ellipse cx="66" cy="-60" rx="38" ry="34" fill="#e99786"/></g>
+    <path d="M -30 -126 C -48 -100 -50 -58 -40 -4 L 62 -4 C 88 -8 94 -60 66 -96 C 56 -110 44 -120 30 -128 Z" fill="none"/>
+    <path d="M 60 -6 C 44 -14 40 -50 64 -64 M -14 -62 L -14 -10" fill="none" stroke-width="3.5"/>
+    <ellipse cx="-28" cy="-5" rx="14" ry="7" fill="#fffcf7"/><ellipse cx="0" cy="-5" rx="14" ry="7" fill="#fffcf7"/>
+    <g transform="rotate(5 0 -128)">
+    <g transform="rotate(-14 -10 -186)"><path d="M -46 -164 L -42 -208 L -10 -186 Z" fill="#fffcf7"/><path d="M -39 -172 L -37 -197 L -19 -184 Z" fill="#f6b7a9" stroke="none"/></g>
+    <g transform="rotate(14 10 -186)"><path d="M 10 -186 L 42 -210 L 46 -164 Z" fill="#e99786"/><path d="M 19 -184 L 37 -198 L 39 -172 Z" fill="#f6b7a9" stroke="none"/></g>
+    <path d="M -50 -150 C -52 -198 52 -198 50 -150 C 50 -118 -50 -118 -50 -150 Z" fill="#fffcf7"/>
+    <g clip-path="url(#catfooding-head)" stroke="none"><ellipse cx="40" cy="-184" rx="32" ry="24" fill="#e99786"/></g>
+    <path d="M -50 -150 C -52 -198 52 -198 50 -150 C 50 -118 -50 -118 -50 -150 Z" fill="none"/>
+    <circle cx="-20" cy="-158" r="9" fill="#fff" stroke-width="3.5"/><circle cx="20" cy="-158" r="9" fill="#fff" stroke-width="3.5"/>
+    <circle cx="-24.5" cy="-156.5" r="4.4" fill="#462c1b" stroke="none"/><circle cx="15.5" cy="-156.5" r="4.4" fill="#462c1b" stroke="none"/>
+    <path d="M -30 -172 L -11 -172 M 11 -176 Q 21 -184 31 -176" fill="none" stroke-width="3.5"/><path d="M -4.5 -148 L 4.5 -148 L 0 -143 Z" fill="#db7b6b" stroke-width="2.5"/>
+    <path d="M -10 -135 q 2.5 -2.6 5 0 t 5 0 t 5 0 t 5 0" fill="none" stroke-width="3"/>
+    <path d="M -34 -146 L -70 -140 M -34 -140 L -70 -130 M 34 -146 L 70 -140 M 34 -140 L 70 -130" fill="none" stroke-width="2.5"/>
+    </g>
+  </g>
+  <path d="M 199 46 H 391 Q 420 46 420 75 V 94 Q 420 102 427 106 Q 412 109 404 104 H 199 Q 170 104 170 75 V 75 Q 170 46 199 46 Z" fill="#fffcf7" filter="url(#catfooding-shadow)"/>
+  <text x="295" y="83" text-anchor="middle" font-size="22" font-weight="600" fill="#462c1b">I’ll wait for GA.</text>
+</svg>

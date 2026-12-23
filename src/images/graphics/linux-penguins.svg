@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="linux-penguins" viewBox="0 0 600 400">
+  <style>
+    .linux-penguins { max-width: 600px; margin-inline: auto; }
+    .linux-penguins text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    :where(.dark) .linux-penguins .bg { stroke: var(--color-gray-700, #483e36); stroke-width: 1.5; }
+  </style>
+  <defs><filter id="linux-penguins-shadow" x="-20%" y="-30%" width="140%" height="190%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#462c1b" flood-opacity=".18"/></filter></defs>
+  <rect class="bg" width="600" height="400" rx="18" fill="#fdf5e8"/>
+  <circle cx="330" cy="274" r="176" fill="#feeae4"/>
+  <path d="M 60 106 Q 62.16 115.84 72 118 Q 62.16 120.16 60 130 Q 57.84 120.16 48 118 Q 57.84 115.84 60 106 Z" fill="#e99786"/><path d="M 96 76 Q 97.08 80.92 102 82 Q 97.08 83.08 96 88 Q 94.92 83.08 90 82 Q 94.92 80.92 96 76 Z" fill="#f6b7a9"/><path d="M 576 228 Q 577.44 234.56 584 236 Q 577.44 237.44 576 244 Q 574.56 237.44 568 236 Q 574.56 234.56 576 228 Z" fill="#f6b7a9"/>
+  <ellipse cx="128" cy="364" rx="52" ry="8" fill="#ebdcc8"/><ellipse cx="352" cy="364" rx="56" ry="8" fill="#ebdcc8"/><ellipse cx="484" cy="364" rx="56" ry="8" fill="#ebdcc8"/>
+  <g transform="translate(128 362) scale(1.04)" stroke="#2e1d12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 16 -150 C 46 -158 54 -126 40 -104 C 38 -120 32 -134 18 -138 Z" fill="#4a2c1d" stroke-width="3.5"/>
+    <rect x="-15" y="-54" width="13" height="52" rx="6.5" fill="#5f4331"/><rect x="2" y="-54" width="13" height="52" rx="6.5" fill="#5f4331"/>
+    <ellipse cx="-10" cy="-3" rx="11" ry="5.5" fill="#2e1d12"/><ellipse cx="10" cy="-3" rx="11" ry="5.5" fill="#2e1d12"/>
+    <path d="M -20 -98 Q -32 -80 -30 -58 M 20 -98 Q 32 -80 30 -58" fill="none" stroke-width="15"/>
+    <path d="M -20 -98 Q -32 -80 -30 -58 M 20 -98 Q 32 -80 30 -58" fill="none" stroke="#f6d3bf" stroke-width="8"/>
+    <path d="M -24 -104 Q -27 -70 -23 -48 L 23 -48 Q 27 -70 24 -104 Q 0 -114 -24 -104 Z" fill="#fdd6cb"/>
+    <path d="M -9 -107 L 0 -92 L 9 -107" fill="none" stroke="#2f6fbd" stroke-width="3"/>
+    <rect x="-13" y="-92" width="26" height="32" rx="4" fill="#2f6fbd" stroke-width="3"/>
+    <circle cx="0" cy="-80" r="5.5" fill="#fff" stroke="none"/>
+    <path d="M -6 -68 H 6" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <g transform="translate(31 -58)">
+      <path d="M -10 -16 L -8 8 Q 0 11 8 8 L 10 -16 Z" fill="#fffcf7" stroke-width="3.5"/>
+      <path d="M -9.4 -8 H 9.4 L 9 -1 H -9 Z" fill="#b64d3f" stroke="none"/>
+      <rect x="-12" y="-21" width="24" height="6" rx="3" fill="#9f3b32" stroke-width="3"/>
+    </g>
+    <rect x="-6" y="-114" width="12" height="10" fill="#f6d3bf" stroke="none"/>
+    <circle cx="0" cy="-134" r="25" fill="#f6d3bf"/>
+    <path d="M -26 -132 C -30 -166 28 -170 26 -136 C 18 -150 2 -156 -8 -150 C -16 -146 -22 -140 -26 -132 Z" fill="#4a2c1d" stroke-width="3.5"/>
+    <circle cx="20" cy="-150" r="4.5" fill="#b64d3f" stroke-width="2.5"/>
+    <ellipse cx="-6" cy="-129" rx="2.6" ry="3.4" fill="#2e1d12" stroke="none"/><ellipse cx="12" cy="-129" rx="2.6" ry="3.4" fill="#2e1d12" stroke="none"/>
+    <path d="M -2 -117 Q 4 -114 10 -118" fill="none" stroke-width="2.5"/>
+  </g>
+  <g transform="translate(352 362) scale(0.68)" stroke="#2e1d12" stroke-width="5.29" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="-26" cy="-2" rx="18" ry="7" fill="#f2b230"/><ellipse cx="20" cy="-2" rx="18" ry="7" fill="#f2b230"/>
+    <path d="M -64 -116 C -92 -92 -96 -58 -82 -44 C -76 -62 -70 -86 -62 -100 Z M 64 -116 C 92 -94 96 -62 84 -48 C 76 -64 72 -88 62 -100 Z M 0 -196 C 54 -196 74 -116 70 -62 C 66 -12 38 0 0 0 C -38 0 -66 -12 -70 -62 C -74 -116 -54 -196 0 -196 Z" fill="#3a2a21"/>
+    <path d="M -6 -124 C 26 -124 42 -90 40 -56 C 38 -20 20 -8 -6 -8 C -32 -8 -50 -20 -52 -56 C -54 -90 -38 -124 -6 -124 Z" fill="#fffcf7"/>
+    
+    <circle cx="-22" cy="-146" r="10.5" fill="#fff" stroke="none"/><circle cx="16" cy="-146" r="10.5" fill="#fff" stroke="none"/>
+    <circle cx="-25.5" cy="-142.5" r="4.5" fill="#2e1d12" stroke="none"/><circle cx="-27.1" cy="-143.9" r="1.3" fill="#fff" stroke="none"/><circle cx="12.5" cy="-142.5" r="4.5" fill="#2e1d12" stroke="none"/><circle cx="10.9" cy="-143.9" r="1.3" fill="#fff" stroke="none"/>
+    <path d="M -32.5 -146 A 10.5 10.5 0 0 1 -11.5 -146 Z M 5.5 -146 A 10.5 10.5 0 0 1 26.5 -146 Z" fill="#3a2a21" stroke="none"/>
+    <path d="M -33 -146 H -11 M 5 -146 H 27" fill="none"/>
+    <g fill="none" stroke="#fffcf7"><circle cx="-22" cy="-146" r="15"/><circle cx="16" cy="-146" r="15"/><path d="M -7 -146 Q -3 -150 1 -146 M -37 -147 L -50 -152 M 31 -147 L 46 -152"/></g>
+    <path d="M -2 -134 L -36 -125 L -2 -116 Z" fill="#f2b230"/>
+    <path d="M -46 -176 C -46 -224 46 -224 46 -176 Z" fill="#b64d3f"/>
+       <path d="M -24 -184 L -20 -206 M 0 -184 L 0 -212 M 24 -184 L 20 -206" fill="none" stroke="#9f3b32"/>
+       <rect x="-50" y="-182" width="100" height="16" rx="8" fill="#9f3b32"/>
+       <circle cx="0" cy="-218" r="10" fill="#fdd6cb"/>
+  </g>
+  <g transform="translate(484 362) scale(0.68)" stroke="#2e1d12" stroke-width="5.29" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="-26" cy="-2" rx="18" ry="7" fill="#f2b230"/><ellipse cx="20" cy="-2" rx="18" ry="7" fill="#f2b230"/>
+    <path d="M -64 -116 C -92 -92 -96 -58 -82 -44 C -76 -62 -70 -86 -62 -100 Z M 64 -116 C 92 -94 96 -62 84 -48 C 76 -64 72 -88 62 -100 Z M 0 -196 C 54 -196 74 -116 70 -62 C 66 -12 38 0 0 0 C -38 0 -66 -12 -70 -62 C -74 -116 -54 -196 0 -196 Z" fill="#3a2a21"/>
+    <path d="M -6 -124 C 26 -124 42 -90 40 -56 C 38 -20 20 -8 -6 -8 C -32 -8 -50 -20 -52 -56 C -54 -90 -38 -124 -6 -124 Z" fill="#fffcf7"/>
+    
+    <circle cx="-22" cy="-146" r="10.5" fill="#fff" stroke="none"/><circle cx="16" cy="-146" r="10.5" fill="#fff" stroke="none"/>
+    <circle cx="-25.5" cy="-142.5" r="4.5" fill="#2e1d12" stroke="none"/><circle cx="-27.1" cy="-143.9" r="1.3" fill="#fff" stroke="none"/><circle cx="12.5" cy="-142.5" r="4.5" fill="#2e1d12" stroke="none"/><circle cx="10.9" cy="-143.9" r="1.3" fill="#fff" stroke="none"/>
+    <path d="M -32.5 -146 A 10.5 10.5 0 0 1 -11.5 -146 Z M 5.5 -146 A 10.5 10.5 0 0 1 26.5 -146 Z" fill="#3a2a21" stroke="none"/>
+    <path d="M -33 -146 H -11 M 5 -146 H 27" fill="none"/>
+    <g fill="none" stroke="#fffcf7"><circle cx="-22" cy="-146" r="15"/><circle cx="16" cy="-146" r="15"/><path d="M -7 -146 Q -3 -150 1 -146 M -37 -147 L -50 -152 M 31 -147 L 46 -152"/></g>
+    <path d="M -2 -134 L -36 -125 L -2 -116 Z" fill="#f2b230"/>
+    <path d="M -56 -146 C -56 -228 56 -228 56 -146" fill="none" stroke-width="22.06"/>
+       <path d="M -56 -146 C -56 -228 56 -228 56 -146" fill="none" stroke="#b64d3f" stroke-width="11.76"/>
+       <rect x="-68" y="-168" width="22" height="40" rx="10" fill="#b64d3f"/>
+       <rect x="46" y="-168" width="22" height="40" rx="10" fill="#b64d3f"/>
+  </g>
+  <g transform="translate(526 298) rotate(-6)" stroke="#2e1d12" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 9 -7 q -4 -6 0 -12 M 20 -7 q -4 -6 0 -12" fill="none" stroke="#e99786" stroke-width="2.6"/>
+    <path d="M 28 8 q 11 0 11 10 q 0 10 -11 10" fill="none"/>
+    <rect x="0" y="0" width="30" height="34" rx="5" fill="#fffcf7"/>
+    <text x="15" y="21.5" text-anchor="middle" font-size="10" font-weight="800" fill="#b64d3f" stroke="none">sudo</text>
+  </g>
+  <path d="M 200 52 H 448 Q 472 52 472 76 V 82 Q 472 106 448 106 H 338 L 344 202 L 318 106 H 200 Q 176 106 176 82 V 76 Q 176 52 200 52 Z" fill="#fffcf7" filter="url(#linux-penguins-shadow)"/>
+  <path d="M 388 122 H 564 Q 588 122 588 146 V 150 Q 588 174 564 174 H 474 L 474 214 L 456 174 H 388 Q 364 174 364 150 V 146 Q 364 122 388 122 Z" fill="#fffcf7" filter="url(#linux-penguins-shadow)"/>
+  <text x="324" y="85.5" text-anchor="middle" font-size="18" font-weight="600" fill="#462c1b">Oh… you work at Microsoft?</text>
+  <text x="476" y="154.5" text-anchor="middle" font-size="18" font-weight="600" fill="#462c1b">We’re Linux people.</text>
+</svg>

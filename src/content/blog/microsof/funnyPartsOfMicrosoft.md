@@ -6,6 +6,8 @@ pubDate: "2026-11-12"
 featured: true
 featuredRank: 2
 category: "tech"
+coverImage: "../../../images/graphics/funnypartsofmicrosoft-thumbnail.png"
+coverImageAlt: "A fake iPhone group chat named Family during an outage. Auntie texts “is outlook down??” and “can u fix it,” and Dad asks whether the Microsoft news was me. A banner shows two missed calls from Dad, and pop-ups show a cousin texting “lol teams is down. did u break it,” Uncle Rick asking for a free Xbox, and Mom asking if her computer password is still the cat’s name."
 tags: ["bigTech", "perspectives"]
 sectionNav: "h2"
 numberedHeadings: true
@@ -22,10 +24,14 @@ A hilarious and true story from my senior year at university. I've just accepted
 
 That's an extreme example, but there have been many more tame moments where I mention I work at Microsoft and the instant response is "Oh... Not gonna lie, I'm a Linux fan..." 
 
+![Holding my coffee and wearing a blue work badge, I face two judgy penguins: one in a beanie, and one in headphones holding a “sudo” mug. The first says, “Oh… you work at Microsoft?” The second says, “We’re Linux people.”](../../../images/graphics/linux-penguins.svg)
+
 ## People will think you are ride-or-die for all things Microsoft
 One of my favorite interactions was when volunteering with Microsoft at a local middle school. We were helping students with block-coding exercises 
 
 ## Getting frustrated "dog-fooding" your own products 🐶🦴
+
+![A queasy, skeptical cat leans away from a bowl labeled DOGFOOD, filled with kibble shaped like chat bubbles, envelopes, clouds, and spreadsheets, and says, “I’ll wait for GA.”](../../../images/graphics/catfooding.svg)
 
 
 ## People will think you're rich
