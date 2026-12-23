@@ -289,16 +289,19 @@ Blog source files can live in subfolders for internal organization, such as
 its public URL with `slug: "existing-post-id"` in its frontmatter, and update
 relative image paths for the new location.
 
-Cover images are optional. Save your image under `src/images/` and add its path
-relative to the post, plus descriptive alt text, to the Markdown frontmatter:
+Cover images are optional. Save new covers under `src/images/` with lowercase
+kebab-case filenames such as `job-title-thumbnail.png` (the post slug plus
+`-thumbnail`). Use lowercase kebab-case for other image filenames too. Add the
+cover's path relative to the post, plus descriptive alt text, to the Markdown
+frontmatter:
 
 ```yaml
 category: "tech"
-heroImage: "../../images/my-cover.jpg"
-heroImageAlt: "Describe what the cover image shows."
+coverImage: "../../images/example-post-thumbnail.jpg"
+coverImageAlt: "Describe what the cover image shows."
 ```
 
-Replace `my-cover.jpg` with a real image before adding these fields. Cards use
+Replace `example-post-thumbnail.jpg` with the actual image path. Cards use
 a 16:9 crop with a category badge in the top-right corner. The original file
 also serves as the social preview, but the post body does not repeat the cover.
 Homepage and blog archive cards use the cover image first, an embedded video's

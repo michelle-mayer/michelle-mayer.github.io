@@ -5,8 +5,8 @@ pubDate: "2026-11-08"
 featured: true
 featuredRank: 5
 category: "tech"
-heroImage: "../../images/burnout-employee-of-the-month.jpg"
-heroImageAlt: "An exhausted calico works late at a laptop beside a robot's gold-framed Employee of the Month portrait."
+coverImage: "../../images/burnout-employee-of-the-month.jpg"
+coverImageAlt: "An exhausted calico works late at a laptop beside a robot's gold-framed Employee of the Month portrait."
 tags: ["tech", "ai", "mentalHealth", "teamCulture"]
 ---
 

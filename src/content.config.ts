@@ -46,8 +46,8 @@ const blog = defineCollection({
 			featured: z.boolean().optional(),
 			featuredRank: z.number().int().positive().optional(),
 			category: z.enum(BLOG_CATEGORIES),
-			heroImage: image().optional(),
-			heroImageAlt: z.string().optional(),
+			coverImage: image().optional(),
+			coverImageAlt: z.string().optional(),
 			author: z.string().optional().default(siteConfig.author.name),
 			// Tags are required, at least one tag must be provided
 			tags: z.array(z.string()).min(1, "At least one tag is required"),

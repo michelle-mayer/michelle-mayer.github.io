@@ -46,8 +46,8 @@ const {
   description,
   pubDate,
   updatedDate,
-  heroImage,
-  heroImageAlt,
+  coverImage,
+  coverImageAlt,
   category,
   tags,
   author = themeConfig.author.name,
@@ -92,14 +92,14 @@ const blogSections = resolveBlogSections(
   return n ? { ...sec, label: `${n}. ${sec.label}` } : sec;
 });
 
-const ogImage = heroImage || (id ? `/og/blog/${id}.jpg` : '/og/blog.jpg');
+const ogImage = coverImage || (id ? `/og/blog/${id}.jpg` : '/og/blog.jpg');
 ---
 
 <BaseLayout
   pageTitle={`${themeConfig.site.title} - ${title}`}
   description={description}
   image={ogImage}
-  imageAlt={heroImageAlt || title}
+  imageAlt={coverImageAlt || title}
   type="article"
   publishedTime={pubDate}
   modifiedTime={updatedDate}

@@ -32,7 +32,7 @@ I wanted to share my experiences with the positive and negative ways that AI has
 ## Gripes
 
 ### The "move faster or fall behind" pressure
-![A hamster running as fast as it can on a wheel](../../images/hamsterWheel.gif "[How it feels trying to keep up with expectations in an AI world]")
+![A hamster running as fast as it can on a wheel](../../images/hamster-wheel.gif "[How it feels trying to keep up with expectations in an AI world]")
 
 The message I keep hearing is the same: use AI, ship more, or you will fall behind. Employees who can't get on the train will, frankly, be let go... I do appreciate the managers who give realistic advice to prevent people from being blindsided with negative performance reviews and job eliminations... Unfortunately, individual devs and lower-level managers have no control over broad company strategy. Even C-suite employees have to answer to the board who demands ROI from the *insane* amount of AI buildout expenditure. However, ==simply demanding a certain level of ROI doesn't automatically mean these new AI tools enable it.==
 

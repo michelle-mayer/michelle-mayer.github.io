@@ -69,8 +69,8 @@ export function computeBlogCacheKey(
   hash.update(String(post.data.pubDate?.valueOf() || ''));
   hash.update(String(post.data.updatedDate?.valueOf() || ''));
   hash.update((post.data.tags || []).join(','));
-  hash.update(post.data.heroImage ? JSON.stringify(post.data.heroImage) : '');
-  hash.update(post.data.heroImageAlt || '');
+  hash.update(post.data.coverImage ? JSON.stringify(post.data.coverImage) : '');
+  hash.update(post.data.coverImageAlt || '');
   hash.update(post.data.disclaimer || '');
   hash.update(JSON.stringify(post.data.tldr ?? null));
   hash.update(

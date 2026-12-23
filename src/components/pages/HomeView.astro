@@ -45,7 +45,7 @@ const featuredBlogPosts = showBlog
     )
   : [];
 
-const hasVideoInFeatured = featuredBlogPosts.some(({ post, video }) => Boolean(video) && !post.data.heroImage);
+const hasVideoInFeatured = featuredBlogPosts.some(({ post, video }) => Boolean(video) && !post.data.coverImage);
 
 const rawLogEntries = showLog ? await getCollection('log') : [];
 const changelogEntries = showLog ? await getChangelogEntries() : [];
@@ -333,7 +333,7 @@ const showSetupGuide = Boolean(
                             {post.data.title}
                           </a>
                         </h3>
-                        {(!video || post.data.heroImage) && (
+                        {(!video || post.data.coverImage) && (
                           <p class:list={[
                             'mt-4 text-sm/6 text-gray-600 dark:text-gray-300',
                             hasVideoInFeatured ? 'line-clamp-6 lg:line-clamp-7' : 'line-clamp-3',

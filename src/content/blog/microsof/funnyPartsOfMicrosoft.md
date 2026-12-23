@@ -11,7 +11,7 @@ sectionNav: "h2"
 numberedHeadings: true
 ---
 Curious about what it's like to work at Microsoft? Here's 
-![A hamster running as fast as it can on a wheel](../../../images/SteveBallmer.gif "[How it feels trying to keep up with expectations in an AI world]")
+![A hamster running as fast as it can on a wheel](../../../images/steve-ballmer.gif "[How it feels trying to keep up with expectations in an AI world]")
 
 ## Congratulations, you're now everyone's Microsoft support contact
 < image here of relative texting about outage>

@@ -249,8 +249,8 @@ export function computeTagCacheKey(slug: string, data: TagArchiveData): string {
     hash.update(post.data?.title || '');
     hash.update(post.data?.description || '');
     hash.update(post.data.category);
-    hash.update(post.data.heroImage ? JSON.stringify(post.data.heroImage) : '');
-    hash.update(post.data.heroImageAlt || '');
+    hash.update(post.data.coverImage ? JSON.stringify(post.data.coverImage) : '');
+    hash.update(post.data.coverImageAlt || '');
   }
 
   for (const log of data.logs || []) {

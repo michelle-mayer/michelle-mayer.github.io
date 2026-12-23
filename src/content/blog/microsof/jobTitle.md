@@ -4,6 +4,8 @@ slug: "job-title"
 description: "todo"
 pubDate: "2026-11-12"
 category: "tech"
+coverImage: "../../../images/graphics/job-title-thumbnail.png"
+coverImageAlt: "An airport-style title board compares equivalent software engineer levels at Amazon, Google, and Microsoft, with a shrug beside Senior."
 tags: ["career", "bigTech", "teamCulture", "advice"]
 sectionNav: "h2"
 numberedHeadings: true
@@ -20,11 +22,13 @@ Microsoft's Software Engineer II (61–62) lines up with Google L4, which Google
 
 A title tells you where someone sits on their company's ladder, not where they'd land on yours.(levels.fyi is basically the exchange-rate chart.)
 
+![Airport-style currency exchange board for job titles, rates subject to change. Amazon SDE I trades for Google SWE II. Google SWE II trades for Microsoft SDE. Amazon SDE III trades for Microsoft Senior SDE. "Senior" trades for a shrug. Source: levels.fyi, US software engineer levels.](../../../images/graphics/title-exchange.svg "Same level, different numeral. Rates per levels.fyi.")
+
 When I started at Microsoft, I met SWE IIs with 15+ years of experience. On paper, they were one title above me, a brand-new grad. 
 
 ## Levels within levels
 
-![Animated GIF of nested dolls](../../../images/NestingDolls.gif)
+![Animated GIF of nested dolls](../../../images/nesting-dolls.gif)
 
 Even within one company, two people with the same title aren't necessarily at the same level. At Microsoft, it gets even murkier, because the title everyone sees isn't the full picture. Each software engineer job title contains levels inside of it that *only the manager and employee* are aware of. You might have the same "title" in Teams as someone else ("Senior Software Engineer"), but your specific numerical level within that senior band ("64") is really what defines your compensation range and performance expectations.  
 

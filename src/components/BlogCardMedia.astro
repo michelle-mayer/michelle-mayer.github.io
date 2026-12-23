@@ -22,19 +22,19 @@ const {
   badgeLabel = 'Video Article',
   playButtonSize = 'md',
 } = Astro.props;
-const { category, heroImage, heroImageAlt, title } = post.data;
+const { category, coverImage, coverImageAlt, title } = post.data;
 const details = BLOG_CATEGORY_DETAILS[category];
 ---
 
 <div
   class:list={['blog-card-media relative w-full shrink-0 overflow-hidden', aspectClass]}
-  data-blog-cover={heroImage ? 'image' : video ? 'video' : 'color'}
+  data-blog-cover={coverImage ? 'image' : video ? 'video' : 'color'}
   data-blog-category={category}
 >
-  {heroImage ? (
+  {coverImage ? (
     <Image
-      src={heroImage}
-      alt={heroImageAlt ?? title}
+      src={coverImage}
+      alt={coverImageAlt ?? title}
       width={960}
       height={540}
       widths={[480, 960]}
