@@ -1,10 +1,12 @@
 ---
-title: "[Draft] Tips for people pleasers in tech"
+title: "Tips for people pleasers in tech"
 description: "For the engineers who say yes before checking their calendar and re-read messages for tone."
 pubDate: "2026-11-17"
 featured: true
 featuredRank: 3
 category: "tech"
+coverImage: "../../images/graphics/peoplepleasersintech-thumbnail.png"
+coverImageAlt: "A calico cat, seen from behind, reads a work chat on a monitor. A long, friendly message asks Sam Ortiz to review a PR, and Sam replies, “left comments.” The cat's thought bubble shows a worried, wide-eyed emoji and reads, “are they mad?? or just busy??”"
 tags: ["career", "mentalHealth", "teamCulture", "tips"]
 sectionNav: "h2"
 numberedHeadings: true

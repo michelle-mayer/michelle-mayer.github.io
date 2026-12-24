@@ -29,7 +29,7 @@ Repo-wide task tracker. Check items off with `[x]`. Move done items to **Done** 
 - [ ] Finish "[Draft] Hot takes from my time at Microsoft" ([microsoftHotTakes.md](./src/content/blog/microsof/microsoftHotTakes.md)).
 - [ ] Finish "[Draft] Words of Wisdom from a Zillennial in Tech" (`wisdomForNewGrads.md`).
 - [ ] Finish "[Draft] A Software Engineer's Perspective: AI Gripes and Praises" (`aiGripesAndPraises.md`).
-- [ ] Finish "[Draft] Tips for people pleasers in tech" (`peoplePleasersInTech.md`).
+- [ ] Finish "Tips for people pleasers in tech" (`peoplePleasersInTech.md`).
 
 ## Bookshelf
 

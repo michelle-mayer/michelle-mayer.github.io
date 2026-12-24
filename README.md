@@ -591,3 +591,7 @@ Credit is also included in the site's global description and footer.
 
 The homepage animation is played by [ascii.rest](https://github.com/bas3line/ascii)
 (MIT license); the typing-cat drawing itself is original to this site.
+
+The emoji in the "Tips for people pleasers in tech" cover are adapted from Microsoft's
+[Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT license, copyright
+Microsoft Corporation).
