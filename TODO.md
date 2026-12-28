@@ -1,17 +1,14 @@
 # The Scratching Post | TODO
 
-**Now: M1.5** | Waiting: owner approval to commit, replace the public history and force-push.
+**Now: M2.1** | 15 minutes: one Playwright smoke test that Home has no sideways scroll at phone width.
 
 **Must** = before sharing publicly. **Next** = worth doing soon. **Later** = when needed.
 `M2.3` means milestone 2, task 3, not priority. Rate each milestone and task separately. Only **Must** tasks block launch.
 
-<details open>
-<summary><strong>Milestone 1 | Draft privacy</strong> | Must</summary>
+<details>
+<summary><strong>Milestone 1 | Draft privacy</strong> | Must | Done</summary>
 
-Unpublished posts and their images live in the private `scratching-post-drafts` repo. See [Private drafts](./README.md#private-drafts).
-
-- [ ] **M1.2** Must | Move private posts, their exclusive images and draft-only pages to the private repo; remove them here. Done locally after a verified backup and byte-for-byte copy check. Waiting: approval to commit.
-- [ ] **M1.5** Must | Back up the old history privately, then replace this repo's history with one clean commit and force-push. Owner: approve first. Then check the deploy, live site and `llms-full.txt`.
+Unpublished posts and their images live in the private `scratching-post-drafts` repo. See [Private drafts](./README.md#private-drafts). All tasks are in [Done](#done).
 
 </details>
 
@@ -32,7 +29,7 @@ Unpublished posts and their images live in the private `scratching-post-drafts` 
 
 **Deployment**
 
-- [ ] **M2.7** Must | Review dependency alerts, pinned Actions and minimal deploy permissions. Owner: confirm 2FA, recovery and repository protections.
+- [ ] **M2.7** Must | Review dependency alerts, pinned Actions and minimal deploy permissions. Switch **Settings > Pages > Source** to GitHub Actions; the legacy branch build fails on every push. Owner: confirm 2FA, recovery and repository protections.
 - [ ] **M2.8** Next | Run fast public-safe checks in CI with `npm test`, `npm run check` and `npm run build`. Prove a broken fixture stops upload.
 
 </details>
@@ -123,6 +120,8 @@ W1-W8 = M2.6, M2.5, M8.1, M8.2, M2.3, M9.1, M9.2, M4.5. -->
 - [x] **M1.1** Owner decided which work stays public: one draft stays; the rest moved to the private drafts repo (2026-12-27). Evidence: verified backup bundle and byte-for-byte copies in the private repo.
 - [x] **M1.3** `npm run dev` previews private drafts with a card label, a page notice and no comments; `npm run publish-draft` copies a draft with its images and never commits (2026-12-27). Evidence: 16 unit tests; in dev, every draft listed with its label, and private covers, images and inline SVGs loaded.
 - [x] **M1.4** Production build excludes private drafts (2026-12-27). Evidence: with the drafts repo present, `npm run build` produced only the public post; no private titles, slugs or image names in any of 91 output files, including feeds, sitemap, cards and `llms*`.
+- [x] **M1.2** Moved private posts, their exclusive images and draft-only pages to the private repo and removed them here (2026-12-27). Evidence: byte-for-byte copy check before removal; private repo pushed.
+- [x] **M1.5** Replaced the public history with one clean commit, `Launch The Scratching Post` (2026-12-27). Evidence: old history backed up to a private archive branch first; deploy succeeded; live pages, feeds, sitemap and `llms*` have no private content; old draft URLs return 404; old Actions runs deleted.
 - [x] Approved the analytics plan.
 - [x] Set up Giscus comments (Discussions enabled, app installed, IDs configured). Only Giscus and maintainers start `Announcements` threads. `linkedinUrl` adds a "Discuss on LinkedIn" link.
 - [x] Renamed the site to The Scratching Post, with the curly-cat logo and favicon (2026-12-13).
