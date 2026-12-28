@@ -1,0 +1,30 @@
+node_modules
+node_modules/
+.astro/
+.cache/
+.npm/
+dist/
+.DS_Store
+.venv/
+credentials.json
+token.json
+*.token
+*.pickle
+raw_photos/
+
+# Retired local tracker; private planning lives in the scratching-post-drafts repo
+/TODO.local.md
+
+# AI & Assistant Directives / Tooling
+AGENTS.md
+GEMINI.md
+CLAUDE.md
+# Only the root import of the shared repository instructions is public.
+!/CLAUDE.md
+/CLAUDE.local.md
+.gemini/
+.cursor/
+.claude/
+.restricted-patterns
+scripts/*.mjs
+!/scripts/publish-draft.mjs

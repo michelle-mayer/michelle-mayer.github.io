@@ -1,0 +1,80 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import BlogPost from '../../layouts/BlogPost.astro';
+import { getReadingTime } from '../../utils/readingTime';
+import { hasVideoEmbed } from '../../utils/postVideo';
+import { computeBlogCacheKey, type AdjacentPost } from '../../utils/blogCache';
+import { isFeatureEnabled } from '../../utils/features';
+import { isPrivateDraftPath } from '../../utils/privateDrafts.mjs';
+
+export async function getStaticPaths() {
+	if (!isFeatureEnabled('blog')) {
+		return [];
+	}
+	const posts = (await getCollection('blog')).sort(
+		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+	);
+	return posts.map((post, index) => {
+		// In descending chronological order:
+		// index - 1 is newer (next)
+		// index + 1 is older (previous)
+		const nextPost: AdjacentPost = index > 0
+			? {
+					id: posts[index - 1].id,
+					title: posts[index - 1].data.title,
+					description: posts[index - 1].data.description,
+				}
+			: null;
+		const prevPost: AdjacentPost = index < posts.length - 1
+			? {
+					id: posts[index + 1].id,
+					title: posts[index + 1].data.title,
+					description: posts[index + 1].data.description,
+				}
+			: null;
+
+		return {
+			params: { slug: post.id },
+			props: {
+				post,
+				nextPost,
+				prevPost,
+			},
+			cacheKey: computeBlogCacheKey(post, nextPost, prevPost),
+		};
+	});
+}
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+	nextPost: AdjacentPost;
+	prevPost: AdjacentPost;
+}
+
+const { post, nextPost, prevPost } = Astro.props;
+const { Content, headings } = await render(post);
+const readingTime = getReadingTime(post.body);
+const hasMermaid = /```mermaid\b/.test(post.body ?? '');
+const hasYouTube = hasVideoEmbed(post.body);
+// Giscus would open a public Discussion for a private draft, so local previews skip comments.
+const isPrivateDraft = import.meta.env.DEV && isPrivateDraftPath(post.filePath);
+---
+
+<BlogPost
+	{...post.data}
+	id={post.id}
+	readingTime={readingTime}
+	nextPost={nextPost}
+	prevPost={prevPost}
+	headings={headings}
+	hasMermaid={hasMermaid}
+	hasYouTube={hasYouTube}
+	comments={isPrivateDraft ? false : post.data.comments}
+>
+	{isPrivateDraft && (
+		<p class="not-prose mb-8 rounded-lg bg-amber-100 px-4 py-3 text-sm text-amber-950 ring-1 ring-amber-300 dark:bg-amber-950/40 dark:text-amber-100 dark:ring-amber-800">
+			<strong>Private draft.</strong> Loaded from scratching-post-drafts, so only local dev shows it. Comments are off.
+		</p>
+	)}
+	<Content />
+</BlogPost>
