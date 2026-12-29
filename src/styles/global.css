@@ -116,6 +116,30 @@
   }
 }
 
+/* Scale the header and articles together, not the whole page. The shop fills the
+   space below the 4rem navigation bar and its unscaled bottom border. */
+:root {
+  --reading-scale: 1;
+  --site-header-height: calc(4rem * var(--reading-scale) + 1px);
+}
+
+@media screen and (min-width: 2048px) {
+  :root { --reading-scale: 1.125; }
+}
+
+@media screen and (min-width: 2560px) {
+  :root { --reading-scale: 1.25; }
+}
+
+@media screen and (min-width: 3520px) {
+  :root { --reading-scale: 1.375; }
+}
+
+.site-nav,
+.blog-post {
+  zoom: var(--reading-scale);
+}
+
 /* The typography plugin compiles fixed gray values, so point prose at the gray scale to follow
    the palette. Prose in dark mode always uses `dark:prose-invert`. */
 .prose,

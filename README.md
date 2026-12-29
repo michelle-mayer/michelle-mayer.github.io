@@ -18,19 +18,18 @@ Contact forms and analytics are disabled.
 
 ## Run locally
 
-Use Node.js 24 or newer. These commands work in Windows PowerShell without
-changing its script execution policy:
+Use Node.js 24 or newer. Run these commands from the repository root:
 
-```powershell
-Set-Location 'C:\source\website\michelle-mayer.github.io'
-npm.cmd ci
-npx.cmd playwright install chromium
-npm.cmd run dev
+```sh
+npm ci
+npx playwright install chromium
+npm run dev
 ```
 
 Open <http://localhost:4321>. Stop the server with Ctrl+C.
-On other shells, use `npm` and `npx` instead of `npm.cmd` and `npx.cmd`.
-Chromium is used to render Mermaid diagrams at build time, not by site visitors.
+If PowerShell blocks scripts, run the same commands in Command Prompt.
+Chromium is used for the browser tests and to render Mermaid diagrams at build
+time, not by site visitors.
 
 ## Make it yours
 
@@ -194,6 +193,15 @@ crate. The page works this out in the browser from how much of each shelf shows,
 and again whenever the window changes size. Each shelf's name hangs from the board
 above it on a tiny gold-trimmed walnut sign like the shop sign; if it would hang
 behind the shop sign, its chains let out until it hangs below.
+
+Starting at 2048px wide, the closed shop keeps at least 7% burgundy on each
+side. A wider aspect ratio can leave more. Opening a note uses that space
+instead of leaving a gap for the right lamp. The note's text and artwork grow
+together when there is enough height. Closing it restores the lamp. Phones
+and portrait touch tablets have 12px trim, a larger subtitle and a note below
+the window. On the narrowest crates the count moves above the arrows to keep
+both buttons at least 24px wide.
+
 The day and night paintings in [src/images/bookshelf/](./src/images/bookshelf/)
 switch with the site theme, and so does the OPEN sign in the window: at night it
 reads CLOSED, and clicking it switches between day and night. On phones nothing
@@ -288,17 +296,17 @@ C:\source\website\
   scratching-post-drafts\      private drafts, same src\content\blog and src\images layout
 ```
 
-`npm.cmd run dev` also loads the drafts repository's posts and images. Their
+`npm run dev` also loads the drafts repository's posts and images. Their
 cards show a **Private draft** label, and their pages have a notice and no
-comments, so a preview never opens a public Discussion. `npm.cmd run build`, CI and
+comments, so a preview never opens a public Discussion. `npm run build`, CI and
 the live site never read the drafts repository. If a post exists in both
 repositories, the public copy wins.
 
 To publish a draft, preview the copy first, then publish:
 
 ```powershell
-npm.cmd run publish-draft -- myPost --dry-run
-npm.cmd run publish-draft -- myPost
+npm run publish-draft -- myPost --dry-run
+npm run publish-draft -- myPost
 ```
 
 The helper copies the post and the images it references from `src/images/` into
@@ -481,8 +489,13 @@ optimizes it. Add `paper-blend` to the figure only when the photo needs it.
 
 Inline photos automatically use the shared responsive sizing in
 [global.css](./src/styles/global.css): centered, uncropped, and capped at
-200-300px as the screen grows (or smaller when their container requires it).
+200-300px before large-screen scaling (or smaller when their container requires it).
 This applies with or without a caption; no post-specific wrapper is needed.
+Starting at a 2048px viewport, `--reading-scale` in [global.css](./src/styles/global.css)
+scales the main navigation and article (including photos and captions) together
+in steps up to 137.5%. The reading column stays 42em wide so lines don't get
+longer. At 3840px, navigation links are 19.25px and article text is 22px
+with the default browser font size.
 
 For the same behavior in an Astro template, add `class="responsive-photo"` to
 an existing `Image`, `Picture`, or `img`. Galleries, hero images, covers, avatars,
@@ -572,11 +585,54 @@ Before publishing v1:
 ## Validate a production build
 
 ```powershell
-npm.cmd test
-npm.cmd run check
-npm.cmd run build
-npm.cmd run preview
+npm test
+npm run check
+npm run test:layout
+npm run preview
 ```
+
+`npm run test:layout` builds the public site, starts its own preview on
+`127.0.0.1:4322` and stops it after the tests. **The layout gallery opens
+automatically in your default browser** when a local Playwright run saves
+screenshots, including filtered runs. You can also Ctrl+click the **Layout review**
+HTTP link in the VS Code terminal. Opening the HTML file in the editor shows
+its source instead.
+
+The gallery runs on this computer only, leaves your terminal free, and stops
+after 30 minutes without a request. **Run `npm run review:layout` to reopen
+the last gallery** without rebuilding or rerunning tests. `npm test` runs only
+unit tests. CI saves the gallery without starting the viewer or a browser.
+
+To print the link without opening a tab, set `$env:LAYOUT_OPEN = '0'` in
+PowerShell; `Remove-Item Env:LAYOUT_OPEN` restores automatic opening.
+
+Switch between pages, scroll inside a screenshot, use **Actual size (1:1)**
+to inspect text and image sizes without shrinking a big monitor to a thumbnail,
+or click a view for the original PNG. The gallery stays local, outside `dist/`,
+and is replaced by the next run. It is a visual review, not a pixel-diff test.
+
+Playwright uses Chromium with reduced motion at seven viewport sizes in CSS pixels:
+
+| Touch screens | Monitors |
+| --- | --- |
+| `compact` 320 x 568 | `desktop` 1440 x 900 |
+| `phone` 360 x 800 | `ultrawide` 3440 x 1440 |
+| `large-phone` 430 x 932 | `4k` 3840 x 2160 |
+| `tablet` 820 x 1180 | |
+
+Home, About, Blog and the featured article get navigation, keyboard focus and
+horizontal overflow checks. Tests also double the root font size to check
+header navigation and verify the shop trim, sign clearance and crate buttons.
+**Bookshelf** shows the shelf and bin counts;
+**Note** shows the last record open and its panel width. Tests open every pick,
+flip through bins, resize the phone window and check that the note sits beside
+the frame without a gap for the lamp. **Photo** shows the first inline image in the cat
+products post relative to its text column. All inline photos in that post must
+load, fit and keep their proportions; the preferred size is a design decision.
+
+Against an existing build, run `npx playwright test --project=phone` or
+`npx playwright test --project=ultrawide --project=4k` for a smaller gallery.
+For a build without browser tests, use `npm run build`.
 
 Open <http://localhost:4321> to review the generated site. Static output is written
 to `dist/`; do not commit `dist/`, dependencies, or caches.

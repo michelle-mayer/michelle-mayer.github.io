@@ -1,6 +1,6 @@
 # The Scratching Post | TODO
 
-**Now: M2.1** | 15 minutes: one Playwright smoke test that Home has no sideways scroll at phone width.
+**Now: M2.2** | 15 minutes: check that Home follows the system theme and remembers a manual switch after reload.
 
 **Must** = before sharing publicly. **Next** = worth doing soon. **Later** = when needed.
 `M2.3` means milestone 2, task 3, not priority. Rate each milestone and task separately. Only **Must** tasks block launch.
@@ -17,9 +17,8 @@ Unpublished posts and their images live in the private `scratching-post-drafts` 
 
 **Reader experience**
 
-- [ ] **M2.1** Must | Playwright: test navigation, focus and overflow on Home, Blog, About and a post at phone and desktop widths.
 - [ ] **M2.2** Must | Automate light and dark modes: system default, toggle, reload, contrast and readable links, quotes and code.
-- [ ] **M2.3** Next | Visual regression: compare stable screenshots at both widths in both themes. Freeze motion, verify a deliberate change fails and review baseline updates.
+- [ ] **M2.3** Next | Visual regression: add automated screenshot comparisons for representative phone and desktop sizes in both themes. Freeze motion, verify a deliberate change fails and review baseline updates.
 - [ ] **M2.4** Must | Check built links, fragments, images and filename case. Fail on broken internal targets; report external timeouts separately.
 
 **Writing and risk**
@@ -117,6 +116,7 @@ W1-W8 = M2.6, M2.5, M8.1, M8.2, M2.3, M9.1, M9.2, M4.5. -->
 <details>
 <summary>Completed work</summary>
 
+- [x] **M2.1** Playwright checks navigation at normal and doubled root font sizes, focus, overflow, shop framing, bins, note placement, article scaling and photo proportions (2026-12-28). Evidence: `npm run test:layout` passed 49 checks at seven sizes from compact phone to 4K; verified 49 screenshots in the [local gallery](./README.md#validate-a-production-build). A temporary 80px overflow failed as expected.
 - [x] **M1.1** Owner decided which work stays public: one draft stays; the rest moved to the private drafts repo (2026-12-27). Evidence: verified backup bundle and byte-for-byte copies in the private repo.
 - [x] **M1.3** `npm run dev` previews private drafts with a card label, a page notice and no comments; `npm run publish-draft` copies a draft with its images and never commits (2026-12-27). Evidence: 16 unit tests; in dev, every draft listed with its label, and private covers, images and inline SVGs loaded.
 - [x] **M1.4** Production build excludes private drafts (2026-12-27). Evidence: with the drafts repo present, `npm run build` produced only the public post; no private titles, slugs or image names in any of 91 output files, including feeds, sitemap, cards and `llms*`.

@@ -902,16 +902,21 @@ const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringi
     --sill: 34px;
     --frame: 14px;
     --glass-h: calc(100cqh - var(--awning) - var(--sill));
-    --note-room: clamp(320px, 27vw, 400px);
+    --note-scale: 1;
+    --note-room: clamp(320px, 27vw, 400px * var(--note-scale));
     --note-h-room: 0px;
-    --px: min(var(--glass-h) / (var(--win-bottom) - var(--win-top)), (100cqw - 2 * var(--frame) - var(--note-w)) / var(--win-min-w));
+    --glass-limit: 100cqw;
+    --closed-room: min(var(--glass-limit), 100cqw - 2 * var(--frame));
+    --glass-room: min(var(--closed-room), 100cqw - 2 * var(--frame) - var(--note-w));
+    --px: min(var(--glass-h) / (var(--win-bottom) - var(--win-top)), var(--glass-room) / var(--win-min-w));
     --sw: calc(var(--px) * 1536);
-    --glass-w: min(var(--sw), 100cqw - 2 * var(--frame) - var(--note-w));
+    --glass-w: min(var(--sw), var(--glass-room));
     container: storefront / size;
     position: relative;
     /* Fills the screen below the site header (h-16 and its border), or shrinks so a narrow window
        still shows the whole bookcase. */
-    height: max(30rem, min(100svh - 65px, var(--awning) + var(--sill) + (100cqw - 2 * var(--frame)) * (1024 - var(--win-top)) / var(--win-min-w)));
+    min-height: 480px;
+    height: min(100svh - var(--site-header-height), var(--awning) + var(--sill) + var(--closed-room) * (1024 - var(--win-top)) / var(--win-min-w));
     overflow: hidden;
     background:
       linear-gradient(180deg, rgb(20 10 5 / 0.18), transparent 22%),
@@ -925,6 +930,33 @@ const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringi
   .storefront.has-note {
     --note-w: var(--note-room);
     --note-h: var(--note-h-room);
+  }
+
+  /* Leave at least 7% of the shop on each side, but let the open note use
+     that space instead of reserving a second strip of wall beside it. */
+  @media screen and (min-width: 2048px) {
+    .storefront {
+      --glass-limit: 86cqw;
+      --sill: clamp(34px, 2.6svh, 56px);
+    }
+  }
+
+  /* Keep the board and its lettering in proportion. A wide but short window
+     needs the smaller note so there's still room to read it. */
+  @media screen and (min-width: 2048px) and (min-height: 1080px) {
+    .storefront { --note-scale: 1.375; }
+  }
+
+  @media screen and (min-width: 2688px) and (min-height: 1280px) {
+    .storefront { --note-scale: 1.75; }
+  }
+
+  @media screen and (min-width: 3072px) and (min-height: 1600px) {
+    .storefront { --note-scale: 2; }
+  }
+
+  @media screen and (min-width: 3520px) and (min-height: 1920px) {
+    .storefront { --note-scale: 2.35; }
   }
 
   :global(.dark) .storefront {
@@ -1410,16 +1442,18 @@ const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringi
     position: absolute;
     z-index: 51;
     inset: 0;
+    container: knobs / inline-size;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 7%;
+    padding: 0 clamp(0px, (100% - 88px) / 2, 7%);
     pointer-events: none;
   }
 
   .crate-btn {
     --knob: max(24px, var(--crate-h) * 0.2);
     display: grid;
+    flex: none;
     place-items: center;
     width: var(--knob);
     height: var(--knob);
@@ -1458,6 +1492,16 @@ const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringi
     color: #f4efe6;
     font: 700 max(12px, var(--crate-h) * 0.12) / 1 Caveat, 'Segoe Print', 'Bradley Hand', cursive;
     white-space: nowrap;
+  }
+
+  /* On the smallest crates, raise the count instead of squeezing the tap targets. */
+  @container knobs (width < 88px) {
+    .crate-count {
+      position: absolute;
+      bottom: calc(100% + 1px);
+      left: 50%;
+      translate: -50% 0;
+    }
   }
 
   /* A pick in a crate stands at the crate's middle, posed by --d (set by the script): the ones behind
@@ -1547,7 +1591,8 @@ const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringi
     position: absolute;
     z-index: 4;
     top: calc(var(--awning) + 26px);
-    right: 0;
+    /* Follow the frame, not the far edge of an ultrawide screen. */
+    left: calc((100% - var(--note-w) + var(--glass-w)) / 2 + var(--frame));
     bottom: calc(var(--sill) + 18px);
     display: flex;
     flex-direction: column;
@@ -1574,6 +1619,7 @@ const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringi
   }
 
   .note-board {
+    zoom: var(--note-scale);
     --chalk: #eef1ec;
     --chalk-yellow: #f3d98b;
     --chalk-pink: #f2b5a7;
@@ -1901,7 +1947,11 @@ const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringi
   }
 
   .facade-right {
-    right: var(--note-w);
+    right: 0;
+  }
+
+  .storefront.has-note .facade-right {
+    visibility: hidden;
   }
 
   .sconce {
@@ -1910,6 +1960,7 @@ const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringi
     left: 50%;
     width: 22px;
     height: 36px;
+    zoom: clamp(1, var(--note-scale), 2);
     translate: -50% 0;
   }
 
@@ -2020,7 +2071,7 @@ const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringi
     background: linear-gradient(#f3dc9c, #c99f4e 55%, #e7c97f);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 1px 2px rgb(0 0 0 / 0.45);
     color: #3b2a12;
-    font: 700 10.5px / 1.4 ui-sans-serif, system-ui, sans-serif;
+    font: 700 clamp(12px, var(--sill) * 0.36, 20px) / 1.4 ui-sans-serif, system-ui, sans-serif;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -2141,7 +2192,7 @@ const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringi
     justify-content: center;
     gap: 0.7em;
     margin-top: 0.35em;
-    font-size: 0.95em;
+    font-size: max(12px, 0.95em);
     font-weight: 650;
     letter-spacing: 0.24em;
     text-transform: uppercase;
@@ -2249,6 +2300,12 @@ const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringi
     }
   }
 
+  @container storefront (aspect-ratio < 2.15) {
+    .storefront.has-note .open-sign {
+      display: none;
+    }
+  }
+
   /* Phones, and tablets held upright, keep the painting's full height, in two slices: the top shelf
      ends just past Chester and the bottom shelf starts at Milo, so both cats show and nothing
      scrolls sideways. A window with room for more shows more of the painting's left side, but never
@@ -2257,11 +2314,12 @@ const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringi
      its width, cropping the painting's floor. */
   @media (max-width: 767px), (orientation: portrait) and (pointer: coarse) {
     .storefront {
-      --frame: 6px;
+      --frame: 12px;
       --sill: 30px;
+      --note-scale: 1;
       --note-room: 0px;
       --note-h-room: min(52svh, 440px);
-      height: max(30rem, 100svh - 65px);
+      height: calc(100svh - var(--site-header-height));
     }
 
     .shop-window {
@@ -2307,10 +2365,13 @@ const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringi
       translate: calc(-1 * var(--top-shift)) 0;
     }
 
-    /* Crates are big enough to flip with a thumb. */
+    /* Hang Books over Chester, clear of the crate. Leave room below the
+       shop sign for the backs of the books peeking out of the crate. */
     .shelf-books {
+      --label-x: 1080;
       --crate-min: 12.5;
-      --crate-peeks: 3;
+      --crate-peeks: 2;
+      --crate-peek: calc(var(--crate-h) * 0.05);
     }
 
     .shelf-podcasts {
@@ -2350,13 +2411,19 @@ const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringi
     }
 
     .shop-sign-board {
-      padding: 0.8em 1.7em 0.9em;
+      padding: 0.72em 1.7em;
     }
 
     .shop-sign-sub {
-      font-size: 0.8em;
-      letter-spacing: 0.14em;
+      font-size: clamp(12px, min(3.3vw, 2.2cqh), 16px);
+      line-height: 1.15;
+      letter-spacing: 0.015em;
+      text-transform: none;
       white-space: nowrap;
+    }
+
+    .shop-plaque {
+      letter-spacing: 0.1em;
     }
 
     .shop-sign-sub::before,
@@ -2367,6 +2434,7 @@ const shelfPlan = (shelf: Shelf, { max, min, gap, span }: Sizes) => JSON.stringi
     .shelf-note {
       top: auto;
       left: 0;
+      right: 0;
       width: auto;
       height: var(--note-h-room);
       bottom: var(--sill);

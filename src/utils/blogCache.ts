@@ -9,6 +9,8 @@ const BLOG_TEMPLATE_DIGEST = (() => {
     'astro.config.mjs',
     'src/layouts/BlogPost.astro',
     'src/layouts/BaseLayout.astro',
+    'src/components/Navigation.astro',
+    'src/components/Logo.astro',
     'src/components/Footer.astro',
     'src/theme.config.ts',
     'src/utils/blogCategories.ts',

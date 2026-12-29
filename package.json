@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "test": "node --test",
+    "test:layout": "npm run build && playwright test",
+    "review:layout": "node tests/browser/layout-review.mjs",
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview",

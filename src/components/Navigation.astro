@@ -7,8 +7,9 @@ import { themeConfig } from '../theme.config';
 const navLinks = getNavLinks(Astro.url.pathname);
 ---
 
-<header class="relative z-30 bg-paper dark:bg-gray-900 border-b border-gray-200/75 dark:border-gray-800 shadow-2xs dark:shadow-none transition-colors">
-  <nav aria-label="Main navigation" class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+<!-- Rem-based container queries also switch to the drawer when the reader enlarges text. -->
+<header class="@container/header relative z-30 bg-paper dark:bg-gray-900 border-b border-gray-200/75 dark:border-gray-800 shadow-2xs dark:shadow-none transition-colors">
+  <nav aria-label="Main navigation" class="site-nav mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 @[40rem]/header:px-6 @[64rem]/header:px-8">
     <div class="flex min-w-0 items-center gap-8">
       <a
         href="/"
@@ -19,7 +20,7 @@ const navLinks = getNavLinks(Astro.url.pathname);
         <Logo class="max-w-full transition-opacity group-hover:opacity-80" />
       </a>
 
-      <ul class="hidden md:flex md:h-16 md:items-stretch md:gap-5 lg:gap-7">
+      <ul class="hidden @[48rem]/header:flex h-16 items-stretch gap-5 @[64rem]/header:gap-7">
         {navLinks.map((item) => (
           <li class="flex items-stretch">
             <a
@@ -48,7 +49,7 @@ const navLinks = getNavLinks(Astro.url.pathname);
         aria-controls="nav-mobile-drawer"
         aria-expanded="false"
         aria-label="Toggle navigation menu"
-        class="nav-drawer-btn inline-flex md:hidden items-center justify-center rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200 transition-colors cursor-pointer"
+        class="nav-drawer-btn inline-flex @[48rem]/header:hidden items-center justify-center rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200 transition-colors cursor-pointer"
       >
         <svg class="nav-icon-bars size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
           <line x1="4" y1="6.75" x2="20" y2="6.75" />
@@ -66,7 +67,7 @@ const navLinks = getNavLinks(Astro.url.pathname);
   <div
     id="nav-mobile-drawer"
     hidden
-    class="hidden md:hidden border-t border-gray-200/80 dark:border-gray-800 bg-paper dark:bg-gray-900"
+    class="hidden @[48rem]/header:hidden border-t border-gray-200/80 dark:border-gray-800 bg-paper dark:bg-gray-900"
   >
     <ul class="space-y-1 py-2.5">
       {navLinks.map((item) => (

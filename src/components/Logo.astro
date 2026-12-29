@@ -34,9 +34,9 @@ const { class: className = '', text = themeConfig.logo.text, size = 'md' } = Ast
   </svg>
   <span
     class:list={[
-      'whitespace-nowrap font-mono font-semibold leading-none tracking-[-0.01em]',
+      'font-mono font-semibold leading-none tracking-[-0.01em]',
       // Narrow phones show just the cat; the wordmark stays readable to screen readers.
-      size === 'sm' ? 'text-sm' : 'text-[15.5px] max-[359px]:sr-only',
+      size === 'sm' ? 'text-sm' : 'whitespace-nowrap text-[0.96875rem] @max-[22.5rem]/header:sr-only',
     ]}
   >{text}</span>
 </span>
